@@ -187,9 +187,9 @@
           </div>
 
           <!-- Multi-Service Availability Search Widget -->
-          <div class="mt-7 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/50 overflow-hidden">
+          <div class="mt-7 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/50 relative z-30">
             <!-- Service Tabs Bar -->
-            <div id="portalServiceTabs" class="bg-ocean-900 px-3 sm:px-5 pt-2.5 flex items-center gap-1 sm:gap-2 overflow-x-auto">
+            <div id="portalServiceTabs" class="bg-ocean-900 rounded-t-2xl px-3 sm:px-5 pt-2.5 flex items-center gap-1 sm:gap-2 overflow-x-auto">
               <button type="button" data-portal-tab="flights"
                 class="portal-tab flex items-center gap-1.5 px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-white text-ocean-900 whitespace-nowrap transition-colors">
                 <i data-lucide="plane" class="w-4 h-4 text-terracotta-500"></i>
@@ -239,30 +239,21 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-stretch">
                 <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2 relative">
-                  <div class="px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
+                  <div class="relative px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
                     <label for="flightFrom" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700">From</label>
-                    <select id="flightFrom" class="w-full bg-transparent text-sm font-semibold text-ocean-900 focus:outline-none mt-0.5">
-                      <option value="Dubai (DXB)">Dubai (DXB)</option>
-                      <option value="Abu Dhabi (AUH)">Abu Dhabi (AUH)</option>
-                      <option value="Sharjah (SHJ)">Sharjah (SHJ)</option>
-                      <option value="Cochin (COK)">Cochin (COK)</option>
-                      <option value="London (LHR)">London (LHR)</option>
-                    </select>
+                    <input id="flightFrom" type="text" value="Dubai (DXB)" placeholder="City or airport code..." autocomplete="off"
+                      class="w-full bg-transparent text-sm font-semibold text-ocean-900 placeholder:text-ocean-700/50 focus:outline-none mt-0.5" />
+                    <div id="flightFromList" class="hidden absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-xl shadow-xl border border-sand-200 max-h-60 overflow-y-auto"></div>
                   </div>
                   <button id="swapAirportsBtn" type="button" aria-label="Swap origin and destination"
-                    class="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white border border-sand-200 shadow-sm items-center justify-center text-ocean-900 hover:bg-sand-100">
+                    class="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white border border-sand-200 shadow-sm items-center justify-center text-ocean-900 hover:bg-sand-100">
                     <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
                   </button>
-                  <div class="px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
+                  <div class="relative px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
                     <label for="flightTo" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700">To</label>
-                    <select id="flightTo" class="w-full bg-transparent text-sm font-semibold text-ocean-900 focus:outline-none mt-0.5">
-                      <option value="Cochin (COK)">Cochin (COK)</option>
-                      <option value="London (LHR)">London (LHR)</option>
-                      <option value="Toronto (YYZ)">Toronto (YYZ)</option>
-                      <option value="Kyoto / Osaka (KIX)">Osaka / Kyoto (KIX)</option>
-                      <option value="Zurich (ZRH)">Zurich (ZRH)</option>
-                      <option value="Dubai (DXB)">Dubai (DXB)</option>
-                    </select>
+                    <input id="flightTo" type="text" value="Cochin (COK)" placeholder="City or airport code..." autocomplete="off"
+                      class="w-full bg-transparent text-sm font-semibold text-ocean-900 placeholder:text-ocean-700/50 focus:outline-none mt-0.5" />
+                    <div id="flightToList" class="hidden absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-xl shadow-xl border border-sand-200 max-h-60 overflow-y-auto"></div>
                   </div>
                 </div>
 
@@ -299,15 +290,11 @@
             <!-- Tab 2: Hotels Availability -->
             <form id="hotelSearchForm" class="portal-panel hidden p-4 sm:p-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-stretch">
-                <div class="px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
+                <div class="relative px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
                   <label for="hotelCity" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700">City / Destination</label>
-                  <select id="hotelCity" class="w-full bg-transparent text-sm font-semibold text-ocean-900 focus:outline-none mt-0.5">
-                    <option value="Dubai, UAE">Dubai, UAE</option>
-                    <option value="Cochin, India">Cochin, India</option>
-                    <option value="Kyoto, Japan">Kyoto, Japan</option>
-                    <option value="Amalfi Coast, Italy">Amalfi Coast, Italy</option>
-                    <option value="Toronto, Canada">Toronto, Canada</option>
-                  </select>
+                  <input id="hotelCity" type="text" value="Dubai, UAE" placeholder="Type any city..." autocomplete="off"
+                    class="w-full bg-transparent text-sm font-semibold text-ocean-900 placeholder:text-ocean-700/50 focus:outline-none mt-0.5" />
+                  <div id="hotelCityList" class="hidden absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-xl shadow-xl border border-sand-200 max-h-60 overflow-y-auto"></div>
                 </div>
                 <div class="px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
                   <label for="hotelCheckIn" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700">Check-In</label>
@@ -1971,16 +1958,189 @@
       }
     });
 
-    document.getElementById('swapAirportsBtn').addEventListener('click', () => {
-      const fromSel = document.getElementById('flightFrom');
-      const toSel = document.getElementById('flightTo');
-      const temp = fromSel.value;
-      if ([...toSel.options].some(o => o.value === temp) && [...fromSel.options].some(o => o.value === toSel.value)) {
-        fromSel.value = toSel.value;
-        toSel.value = temp;
-      } else {
-        showToast('Updated route direction');
+    const WORLD_AIRPORTS = [
+      // UAE & GCC
+      { code: 'DXB', city: 'Dubai', country: 'UAE', name: 'Dubai International Airport' },
+      { code: 'DWC', city: 'Dubai', country: 'UAE', name: 'Al Maktoum International Airport' },
+      { code: 'AUH', city: 'Abu Dhabi', country: 'UAE', name: 'Zayed International Airport' },
+      { code: 'SHJ', city: 'Sharjah', country: 'UAE', name: 'Sharjah International Airport' },
+      { code: 'RKT', city: 'Ras Al Khaimah', country: 'UAE', name: 'Ras Al Khaimah International' },
+      { code: 'DOH', city: 'Doha', country: 'Qatar', name: 'Hamad International Airport' },
+      { code: 'RUH', city: 'Riyadh', country: 'Saudi Arabia', name: 'King Khalid International' },
+      { code: 'JED', city: 'Jeddah', country: 'Saudi Arabia', name: 'King Abdulaziz International' },
+      { code: 'DMM', city: 'Dammam', country: 'Saudi Arabia', name: 'King Fahd International' },
+      { code: 'MED', city: 'Madinah', country: 'Saudi Arabia', name: 'Prince Mohammad Bin Abdulaziz' },
+      { code: 'KWI', city: 'Kuwait City', country: 'Kuwait', name: 'Kuwait International Airport' },
+      { code: 'BAH', city: 'Manama', country: 'Bahrain', name: 'Bahrain International Airport' },
+      { code: 'MCT', city: 'Muscat', country: 'Oman', name: 'Muscat International Airport' },
+      { code: 'SLL', city: 'Salalah', country: 'Oman', name: 'Salalah Airport' },
+      // India & South Asia
+      { code: 'COK', city: 'Cochin (Kochi)', country: 'India', name: 'Cochin International Airport' },
+      { code: 'CCJ', city: 'Kozhikode (Calicut)', country: 'India', name: 'Calicut International Airport' },
+      { code: 'TRV', city: 'Thiruvananthapuram', country: 'India', name: 'Trivandrum International' },
+      { code: 'CNN', city: 'Kannur', country: 'India', name: 'Kannur International Airport' },
+      { code: 'BOM', city: 'Mumbai', country: 'India', name: 'Chhatrapati Shivaji Maharaj Intl' },
+      { code: 'DEL', city: 'New Delhi', country: 'India', name: 'Indira Gandhi International' },
+      { code: 'BLR', city: 'Bengaluru', country: 'India', name: 'Kempegowda International' },
+      { code: 'MAA', city: 'Chennai', country: 'India', name: 'Chennai International Airport' },
+      { code: 'HYD', city: 'Hyderabad', country: 'India', name: 'Rajiv Gandhi International' },
+      { code: 'AMD', city: 'Ahmedabad', country: 'India', name: 'Sardar Vallabhbhai Patel Intl' },
+      { code: 'GOI', city: 'Goa', country: 'India', name: 'Dabolim / Mopa Airport' },
+      { code: 'DAC', city: 'Dhaka', country: 'Bangladesh', name: 'Hazrat Shahjalal International' },
+      { code: 'CGP', city: 'Chattogram', country: 'Bangladesh', name: 'Shah Amanat International' },
+      { code: 'ISB', city: 'Islamabad', country: 'Pakistan', name: 'Islamabad International Airport' },
+      { code: 'LHE', city: 'Lahore', country: 'Pakistan', name: 'Allama Iqbal International' },
+      { code: 'KHI', city: 'Karachi', country: 'Pakistan', name: 'Jinnah International Airport' },
+      { code: 'CMB', city: 'Colombo', country: 'Sri Lanka', name: 'Bandaranaike International' },
+      { code: 'KTM', city: 'Kathmandu', country: 'Nepal', name: 'Tribhuvan International Airport' },
+      { code: 'MLE', city: 'Male', country: 'Maldives', name: 'Velana International Airport' },
+      // Canada & North America
+      { code: 'YYZ', city: 'Toronto', country: 'Canada', name: 'Toronto Pearson International' },
+      { code: 'YVR', city: 'Vancouver', country: 'Canada', name: 'Vancouver International Airport' },
+      { code: 'YUL', city: 'Montreal', country: 'Canada', name: 'Montreal-Trudeau International' },
+      { code: 'YYC', city: 'Calgary', country: 'Canada', name: 'Calgary International Airport' },
+      { code: 'YOW', city: 'Ottawa', country: 'Canada', name: 'Ottawa Macdonald-Cartier Intl' },
+      { code: 'YEG', city: 'Edmonton', country: 'Canada', name: 'Edmonton International Airport' },
+      { code: 'JFK', city: 'New York', country: 'USA', name: 'John F. Kennedy International' },
+      { code: 'EWR', city: 'Newark / New York', country: 'USA', name: 'Newark Liberty International' },
+      { code: 'LAX', city: 'Los Angeles', country: 'USA', name: 'Los Angeles International' },
+      { code: 'ORD', city: 'Chicago', country: 'USA', name: "O'Hare International Airport" },
+      { code: 'SFO', city: 'San Francisco', country: 'USA', name: 'San Francisco International' },
+      { code: 'MIA', city: 'Miami', country: 'USA', name: 'Miami International Airport' },
+      { code: 'IAD', city: 'Washington D.C.', country: 'USA', name: 'Dulles International Airport' },
+      { code: 'DFW', city: 'Dallas', country: 'USA', name: 'Dallas/Fort Worth International' },
+      { code: 'BOS', city: 'Boston', country: 'USA', name: 'Logan International Airport' },
+      { code: 'MEX', city: 'Mexico City', country: 'Mexico', name: 'Benito Juarez International' },
+      // UK & Europe
+      { code: 'LHR', city: 'London', country: 'UK', name: 'Heathrow Airport' },
+      { code: 'LGW', city: 'London', country: 'UK', name: 'Gatwick Airport' },
+      { code: 'MAN', city: 'Manchester', country: 'UK', name: 'Manchester Airport' },
+      { code: 'BHX', city: 'Birmingham', country: 'UK', name: 'Birmingham Airport' },
+      { code: 'EDI', city: 'Edinburgh', country: 'UK', name: 'Edinburgh Airport' },
+      { code: 'CDG', city: 'Paris', country: 'France', name: 'Charles de Gaulle Airport' },
+      { code: 'NCE', city: 'Nice', country: 'France', name: 'Nice Cote d Azur Airport' },
+      { code: 'FRA', city: 'Frankfurt', country: 'Germany', name: 'Frankfurt Airport' },
+      { code: 'MUC', city: 'Munich', country: 'Germany', name: 'Munich Airport' },
+      { code: 'AMS', city: 'Amsterdam', country: 'Netherlands', name: 'Schiphol Airport' },
+      { code: 'FCO', city: 'Rome', country: 'Italy', name: 'Leonardo da Vinci-Fiumicino' },
+      { code: 'MXP', city: 'Milan', country: 'Italy', name: 'Malpensa Airport' },
+      { code: 'NAP', city: 'Naples / Amalfi', country: 'Italy', name: 'Naples International Airport' },
+      { code: 'ZRH', city: 'Zurich', country: 'Switzerland', name: 'Zurich Airport' },
+      { code: 'GVA', city: 'Geneva', country: 'Switzerland', name: 'Geneva Airport' },
+      { code: 'MAD', city: 'Madrid', country: 'Spain', name: 'Adolfo Suarez Madrid-Barajas' },
+      { code: 'BCN', city: 'Barcelona', country: 'Spain', name: 'Barcelona-El Prat Airport' },
+      { code: 'LIS', city: 'Lisbon', country: 'Portugal', name: 'Humberto Delgado Airport' },
+      { code: 'ATH', city: 'Athens', country: 'Greece', name: 'Athens International Airport' },
+      { code: 'JTR', city: 'Santorini', country: 'Greece', name: 'Santorini National Airport' },
+      { code: 'IST', city: 'Istanbul', country: 'Turkey', name: 'Istanbul Airport' },
+      { code: 'SAW', city: 'Istanbul', country: 'Turkey', name: 'Sabiha Gokcen International' },
+      { code: 'VIE', city: 'Vienna', country: 'Austria', name: 'Vienna International Airport' },
+      { code: 'PRG', city: 'Prague', country: 'Czechia', name: 'Vaclav Havel Airport' },
+      { code: 'TBS', city: 'Tbilisi', country: 'Georgia', name: 'Shota Rustaveli Tbilisi Intl' },
+      { code: 'EVN', city: 'Yerevan', country: 'Armenia', name: 'Zvartnots International Airport' },
+      { code: 'GYD', city: 'Baku', country: 'Azerbaijan', name: 'Heydar Aliyev International' },
+      { code: 'DUB', city: 'Dublin', country: 'Ireland', name: 'Dublin Airport' },
+      { code: 'CPH', city: 'Copenhagen', country: 'Denmark', name: 'Copenhagen Airport' },
+      // Asia Pacific & Oceania
+      { code: 'SIN', city: 'Singapore', country: 'Singapore', name: 'Changi Airport' },
+      { code: 'KUL', city: 'Kuala Lumpur', country: 'Malaysia', name: 'Kuala Lumpur International' },
+      { code: 'BKK', city: 'Bangkok', country: 'Thailand', name: 'Suvarnabhumi Airport' },
+      { code: 'HKT', city: 'Phuket', country: 'Thailand', name: 'Phuket International Airport' },
+      { code: 'DPS', city: 'Bali (Denpasar)', country: 'Indonesia', name: 'Ngurah Rai International' },
+      { code: 'CGK', city: 'Jakarta', country: 'Indonesia', name: 'Soekarno-Hatta International' },
+      { code: 'MNL', city: 'Manila', country: 'Philippines', name: 'Ninoy Aquino International' },
+      { code: 'NRT', city: 'Tokyo', country: 'Japan', name: 'Narita International Airport' },
+      { code: 'HND', city: 'Tokyo', country: 'Japan', name: 'Haneda Airport' },
+      { code: 'KIX', city: 'Osaka / Kyoto', country: 'Japan', name: 'Kansai International Airport' },
+      { code: 'ICN', city: 'Seoul', country: 'South Korea', name: 'Incheon International Airport' },
+      { code: 'HKG', city: 'Hong Kong', country: 'Hong Kong', name: 'Hong Kong International' },
+      { code: 'PEK', city: 'Beijing', country: 'China', name: 'Beijing Capital International' },
+      { code: 'PVG', city: 'Shanghai', country: 'China', name: 'Shanghai Pudong International' },
+      { code: 'SGN', city: 'Ho Chi Minh City', country: 'Vietnam', name: 'Tan Son Nhat International' },
+      { code: 'SYD', city: 'Sydney', country: 'Australia', name: 'Sydney Kingsford Smith' },
+      { code: 'MEL', city: 'Melbourne', country: 'Australia', name: 'Melbourne Airport' },
+      { code: 'AKL', city: 'Auckland', country: 'New Zealand', name: 'Auckland Airport' },
+      // Africa & South America
+      { code: 'CAI', city: 'Cairo', country: 'Egypt', name: 'Cairo International Airport' },
+      { code: 'SSH', city: 'Sharm El Sheikh', country: 'Egypt', name: 'Sharm El Sheikh International' },
+      { code: 'CMN', city: 'Casablanca', country: 'Morocco', name: 'Mohammed V International' },
+      { code: 'AMM', city: 'Amman', country: 'Jordan', name: 'Queen Alia International' },
+      { code: 'BEY', city: 'Beirut', country: 'Lebanon', name: 'Rafic Hariri International' },
+      { code: 'NBO', city: 'Nairobi', country: 'Kenya', name: 'Jomo Kenyatta International' },
+      { code: 'JNB', city: 'Johannesburg', country: 'South Africa', name: 'O.R. Tambo International' },
+      { code: 'CPT', city: 'Cape Town', country: 'South Africa', name: 'Cape Town International' },
+      { code: 'ADD', city: 'Addis Ababa', country: 'Ethiopia', name: 'Bole International Airport' },
+      { code: 'LOS', city: 'Lagos', country: 'Nigeria', name: 'Murtala Muhammed International' },
+      { code: 'GRU', city: 'Sao Paulo', country: 'Brazil', name: 'Guarulhos International Airport' },
+      { code: 'EZE', city: 'Buenos Aires', country: 'Argentina', name: 'Ministro Pistarini International' }
+    ];
+
+    function setupAutocomplete(inputId, listId, mode) {
+      const input = document.getElementById(inputId);
+      const listEl = document.getElementById(listId);
+
+      function renderMatches(query) {
+        const q = (query || '').trim().toLowerCase();
+        const matches = q
+          ? WORLD_AIRPORTS.filter(a =>
+              a.code.toLowerCase().includes(q) ||
+              a.city.toLowerCase().includes(q) ||
+              a.country.toLowerCase().includes(q) ||
+              a.name.toLowerCase().includes(q)
+            ).slice(0, 20)
+          : WORLD_AIRPORTS.slice(0, 15);
+
+        if (!matches.length) {
+          listEl.innerHTML = `<div class="px-3.5 py-2.5 text-xs text-ocean-700">No preset match — you can still search "${query}"</div>`;
+        } else {
+          listEl.innerHTML = matches.map(a => {
+            const val = mode === 'hotel' ? `${a.city}, ${a.country}` : `${a.city} (${a.code})`;
+            return `
+              <button type="button" data-val="${val}"
+                class="ac-item w-full text-left px-3.5 py-2.5 hover:bg-sand-100 border-b border-sand-100 last:border-0 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-semibold text-ocean-900 truncate">${a.city}, ${a.country}</p>
+                  <p class="text-[11px] text-ocean-700 truncate">${a.name}</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-ocean-900/10 text-ocean-900 text-xs font-bold shrink-0">${a.code}</span>
+              </button>`;
+          }).join('');
+        }
+        listEl.classList.remove('hidden');
       }
+
+      input.addEventListener('focus', () => {
+        renderMatches('');
+      });
+      input.addEventListener('click', () => {
+        renderMatches('');
+      });
+      input.addEventListener('input', (e) => {
+        renderMatches(e.target.value);
+      });
+      listEl.addEventListener('click', (e) => {
+        const item = e.target.closest('.ac-item');
+        if (!item) return;
+        input.value = item.dataset.val;
+        listEl.classList.add('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!input.contains(e.target) && !listEl.contains(e.target)) {
+          listEl.classList.add('hidden');
+        }
+      });
+    }
+
+    setupAutocomplete('flightFrom', 'flightFromList', 'flight');
+    setupAutocomplete('flightTo', 'flightToList', 'flight');
+    setupAutocomplete('hotelCity', 'hotelCityList', 'hotel');
+
+    document.getElementById('swapAirportsBtn').addEventListener('click', () => {
+      const fromInp = document.getElementById('flightFrom');
+      const toInp = document.getElementById('flightTo');
+      const temp = fromInp.value;
+      fromInp.value = toInp.value;
+      toInp.value = temp;
     });
 
     function showFlightAvailability() {
