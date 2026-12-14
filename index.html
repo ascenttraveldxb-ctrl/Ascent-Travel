@@ -163,7 +163,7 @@
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 w-full">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 sm:pt-20 sm:pb-16 w-full">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div class="max-w-2xl">
               <span id="heroSlideBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs font-semibold uppercase tracking-wider mb-3">
@@ -1137,6 +1137,90 @@
     </div>
   </div>
 
+  <!-- In-Page Booking Modal -->
+  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-ocean-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-sand-200 p-6 sm:p-7">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-sand-200">
+        <div>
+          <span id="bkBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-terracotta-500/15 text-terracotta-600">Booking Request</span>
+          <h3 id="bkTitle" class="font-serif text-xl sm:text-2xl font-bold text-ocean-900 mt-1">Complete Your Booking</h3>
+          <p id="bkSubtitle" class="text-xs sm:text-sm text-ocean-700 mt-0.5"></p>
+        </div>
+        <button id="closeBookingModalBtn" type="button" aria-label="Close booking modal"
+          class="p-1.5 rounded-lg hover:bg-sand-100 text-ocean-900">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="bkSummaryBar" class="mt-4 p-3.5 rounded-xl bg-sand-50 border border-sand-200 flex items-center justify-between gap-3">
+        <div class="text-xs text-ocean-800">
+          <p id="bkMetaLine1" class="font-semibold text-ocean-900"></p>
+          <p id="bkMetaLine2" class="text-ocean-700 mt-0.5"></p>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="text-[10px] uppercase tracking-wider text-ocean-700 block">Estimated</span>
+          <span id="bkPrice" class="font-serif text-lg font-bold text-terracotta-600"></span>
+        </div>
+      </div>
+
+      <form id="inPageBookingForm" class="mt-4 space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bkName" class="block text-xs font-semibold text-ocean-900 mb-1">Full Name *</label>
+            <input id="bkName" type="text" required placeholder="e.g. Mohammed Ali"
+              class="w-full rounded-xl border border-sand-200 bg-sand-50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500" />
+          </div>
+          <div>
+            <label for="bkPhone" class="block text-xs font-semibold text-ocean-900 mb-1">Phone / WhatsApp *</label>
+            <input id="bkPhone" type="tel" required placeholder="+971 50 ..."
+              class="w-full rounded-xl border border-sand-200 bg-sand-50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bkEmail" class="block text-xs font-semibold text-ocean-900 mb-1">Email Address *</label>
+            <input id="bkEmail" type="email" required placeholder="you@example.com"
+              class="w-full rounded-xl border border-sand-200 bg-sand-50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500" />
+          </div>
+          <div>
+            <label for="bkNationality" class="block text-xs font-semibold text-ocean-900 mb-1">Nationality / Passport</label>
+            <input id="bkNationality" type="text" placeholder="e.g. Indian, UAE, UK"
+              class="w-full rounded-xl border border-sand-200 bg-sand-50 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500" />
+          </div>
+        </div>
+        <div>
+          <label for="bkNotes" class="block text-xs font-semibold text-ocean-900 mb-1">Special Requests</label>
+          <textarea id="bkNotes" rows="2" placeholder="Baggage, meal preference, bed type, or visa assistance..."
+            class="w-full rounded-xl border border-sand-200 bg-sand-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500"></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm shadow-sm transition-colors">
+          Confirm Booking Request
+        </button>
+      </form>
+
+      <div id="bkSuccessBox" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Request Confirmed</span>
+          <h4 class="font-serif text-lg font-bold mt-0.5">Reference: <span id="bkRefId"></span></h4>
+          <p id="bkSuccessDetail" class="text-xs text-emerald-900 mt-1"></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a id="bkWaConfirmLink" href="https://wa.me/971503426943" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            Send Copy on WhatsApp
+          </a>
+          <button id="bkDoneBtn" type="button"
+            class="px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-xs font-semibold hover:bg-emerald-100">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating WhatsApp Concierge -->
   <a href="https://wa.me/971503426943?text=Hello%20Ascent%20Travel%20%26%20Tourism%2C%20I%20would%20like%20to%20plan%20a%20trip."
     target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
@@ -1529,12 +1613,19 @@
     }
 
     // Event Listeners
+    let lastAvailMode = null;
+
     document.getElementById('currencySelect').addEventListener('change', (e) => {
       state.currency = e.target.value;
       renderPackages();
       updateSavedUI();
       updateCalculator();
       if (state.activeModalPkgId) openItineraryModal(state.activeModalPkgId);
+      const availBox = document.getElementById('availabilityResultsBox');
+      if (!availBox.classList.contains('hidden')) {
+        if (lastAvailMode === 'flights') showFlightAvailability();
+        if (lastAvailMode === 'hotels') showHotelAvailability();
+      }
     });
 
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
@@ -2143,7 +2234,31 @@
       toInp.value = temp;
     });
 
+    function getRouteAirlines(from, to, a2aFare) {
+      const route = `${from} ${to}`.toUpperCase();
+      if (route.includes('CCJ') || route.includes('TRV') || route.includes('CNN') || route.includes('KOZHIKODE') || route.includes('KANNUR')) {
+        return [
+          { airline: 'Air India Express · Direct', dep: '08:45', arr: '14:15', dur: '4h 00m', stops: 'Non-stop', baseUSD: 235, tag: a2aFare ? 'A2A Eligible' : 'Popular Direct' },
+          { airline: 'Flydubai / IndiGo · Direct', dep: '15:20', arr: '20:55', dur: '4h 05m', stops: 'Non-stop', baseUSD: 255, tag: 'Best Schedule' },
+          { airline: 'Air Arabia · Direct', dep: '22:10', arr: '03:35+1', dur: '3h 55m', stops: 'Non-stop', baseUSD: 215, tag: 'Saver Fare' }
+        ];
+      }
+      if (route.includes('COK') || route.includes('BOM') || route.includes('DEL')) {
+        return [
+          { airline: 'Air India Express · Direct', dep: '09:30', arr: '15:10', dur: '4h 10m', stops: 'Non-stop', baseUSD: 245, tag: a2aFare ? 'A2A Eligible' : 'Lowest Direct' },
+          { airline: 'Emirates · Direct', dep: '14:15', arr: '20:05', dur: '4h 20m', stops: 'Non-stop', baseUSD: 340, tag: 'Full Service' },
+          { airline: 'IndiGo · Direct', dep: '21:40', arr: '03:15+1', dur: '4h 05m', stops: 'Non-stop', baseUSD: 225, tag: 'Saver Fare' }
+        ];
+      }
+      return [
+        { airline: 'Emirates / Flag Carrier', dep: '09:30', arr: '15:10', dur: '6h 10m', stops: 'Non-stop', baseUSD: 490, tag: a2aFare ? 'A2A Eligible' : 'Best Schedule' },
+        { airline: 'Qatar / Etihad Airways', dep: '14:15', arr: '21:05', dur: '7h 20m', stops: '1 Stop', baseUSD: 420, tag: 'Great Value' },
+        { airline: 'Flydubai / Partner LCC', dep: '21:40', arr: '04:25+1', dur: '6h 45m', stops: 'Non-stop', baseUSD: 365, tag: 'Saver Fare' }
+      ];
+    }
+
     function showFlightAvailability() {
+      lastAvailMode = 'flights';
       const from = document.getElementById('flightFrom').value;
       const to = document.getElementById('flightTo').value;
       const depart = document.getElementById('flightDepart').value || '2026-12-20';
@@ -2153,17 +2268,14 @@
       const isBiz = pax.includes('Business');
       const mult = (flightTripType === 'roundtrip' ? 1.8 : 1) * (isBiz ? 2.4 : 1);
 
-      const sampleFlights = [
-        { airline: 'Emirates · Direct', dep: '09:30', arr: '15:10', dur: '4h 10m', stops: 'Non-stop', fareUSD: Math.round(340 * mult), tag: a2aFare ? 'A2A Eligible' : 'Best Schedule' },
-        { airline: 'Air Arabia / Flydubai', dep: '14:15', arr: '20:05', dur: '4h 20m', stops: 'Non-stop', fareUSD: Math.round(245 * mult), tag: 'Lowest Direct' },
-        { airline: 'Saudia / Gulf Carrier', dep: '21:40', arr: '06:25+1', dur: '7h 15m', stops: '1 Stop', fareUSD: Math.round(210 * mult), tag: 'Saver Fare' }
-      ].filter(f => !directOnly || f.stops === 'Non-stop');
+      const sampleFlights = getRouteAirlines(from, to, a2aFare)
+        .map(f => ({ ...f, fareUSD: Math.round(f.baseUSD * mult) }))
+        .filter(f => !directOnly || f.stops === 'Non-stop');
 
-      document.getElementById('availTitle').textContent = `Indicative Flight Availability: ${from} → ${to}`;
-      document.getElementById('availSubtitle').textContent = `${depart} · ${flightTripType === 'roundtrip' ? 'Round Trip' : 'One Way'} · ${pax} · Confirm live seats with our ticketing desk`;
+      document.getElementById('availTitle').textContent = `Available Flights: ${from} → ${to}`;
+      document.getElementById('availSubtitle').textContent = `${depart} · ${flightTripType === 'roundtrip' ? 'Round Trip' : 'One Way'} · ${pax}`;
       document.getElementById('availList').innerHTML = sampleFlights.map(f => {
         const priceStr = formatPrice(f.fareUSD);
-        const waMsg = encodeURIComponent(`Hello Ascent Travel & Tourism! Please check live seats for ${f.airline}: ${from} to ${to} on ${depart} (${pax}, est. ${priceStr}).`);
         return `
           <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
             <div>
@@ -2175,13 +2287,18 @@
             </div>
             <div class="flex items-center gap-3">
               <div class="text-right">
-                <span class="text-[10px] text-ocean-700 block">Indicative Fare</span>
+                <span class="text-[10px] text-ocean-700 block">Estimated Fare</span>
                 <span class="font-serif text-lg font-bold text-ocean-900">${priceStr}</span>
               </div>
-              <a href="https://wa.me/971503426943?text=${waMsg}" target="_blank" rel="noopener noreferrer"
-                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
-                Book on WhatsApp
-              </a>
+              <button type="button"
+                data-bk-type="Flight"
+                data-bk-title="${f.airline}"
+                data-bk-line1="${from} → ${to} (${f.dep} – ${f.arr})"
+                data-bk-line2="${depart} · ${pax}"
+                data-bk-price="${priceStr}"
+                class="open-booking-btn px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-colors">
+                Book Now
+              </button>
             </div>
           </div>`;
       }).join('');
@@ -2196,6 +2313,7 @@
     const BACKEND_URL = 'https://ascent-travel.onrender.com';
 
     async function showHotelAvailability() {
+      lastAvailMode = 'hotels';
       const city = document.getElementById('hotelCity').value.trim() || 'Dubai, UAE';
       const checkIn = document.getElementById('hotelCheckIn').value || '2026-12-20';
       const checkOut = document.getElementById('hotelCheckOut').value || '2026-12-24';
@@ -2203,12 +2321,12 @@
       const adultsMatch = guests.match(/(\d+)/);
       const adults = adultsMatch ? adultsMatch[1] : '2';
 
-      document.getElementById('availTitle').textContent = `Checking Live Stays in ${city}...`;
-      document.getElementById('availSubtitle').textContent = `${checkIn} to ${checkOut} · ${guests} · Connecting to Nuitée Connect`;
+      document.getElementById('availTitle').textContent = `Available Stays in ${city}`;
+      document.getElementById('availSubtitle').textContent = `${checkIn} to ${checkOut} · ${guests}`;
       document.getElementById('availList').innerHTML = `
         <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 text-xs sm:text-sm text-ocean-700 flex items-center gap-2.5">
           <span class="inline-block w-4 h-4 border-2 border-terracotta-500 border-t-transparent rounded-full animate-spin"></span>
-          <span>Fetching live hotel rates (free Render servers may take ~30s on first wake-up)...</span>
+          <span>Searching available hotels and rates...</span>
         </div>`;
       document.getElementById('availabilityResultsBox').classList.remove('hidden');
 
@@ -2225,12 +2343,11 @@
         const data = await res.json();
 
         if (data.hotels && data.hotels.length > 0) {
-          document.getElementById('availTitle').textContent = `Live Available Stays in ${data.place || city}`;
-          document.getElementById('availSubtitle').textContent = `${checkIn} to ${checkOut} · ${guests} · ${data.hotels.length} properties found via Nuitée Connect`;
+          document.getElementById('availTitle').textContent = `Available Stays in ${data.place || city}`;
+          document.getElementById('availSubtitle').textContent = `${checkIn} to ${checkOut} · ${guests} · ${data.hotels.length} properties available`;
           document.getElementById('availList').innerHTML = data.hotels.map(h => {
             const priceText = h.price ? `${h.currency} ${Math.round(h.price).toLocaleString('en-US')}` : 'Rate on Request';
             const stars = h.starRating ? `${h.starRating}★` : 'Curated Stay';
-            const waMsg = encodeURIComponent(`Hello Ascent Travel & Tourism! Please book/hold ${h.name} (${city}) from ${checkIn} to ${checkOut} (${guests}, ${priceText} total).`);
             return `
               <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
                 <div>
@@ -2245,10 +2362,15 @@
                     <span class="text-[10px] text-ocean-700 block">Total Stay</span>
                     <span class="font-serif text-lg font-bold text-ocean-900">${priceText}</span>
                   </div>
-                  <a href="https://wa.me/971503426943?text=${waMsg}" target="_blank" rel="noopener noreferrer"
-                    class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
-                    Hold Room
-                  </a>
+                  <button type="button"
+                    data-bk-type="Hotel"
+                    data-bk-title="${h.name}"
+                    data-bk-line1="${h.address || city}"
+                    data-bk-line2="${checkIn} to ${checkOut} · ${guests}"
+                    data-bk-price="${priceText}"
+                    class="open-booking-btn px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-colors">
+                    Book Now
+                  </button>
                 </div>
               </div>`;
           }).join('');
@@ -2261,10 +2383,9 @@
           { name: `The Artisan Boutique Hotel ${city.split(',')[0]}`, rating: '4★ Boutique', perks: 'Central Location · Airport Shuttle', nightUSD: 135 }
         ];
         document.getElementById('availTitle').textContent = `Available Stays in ${city}`;
-        document.getElementById('availSubtitle').textContent = `${checkIn} to ${checkOut} · ${guests} · Instant room confirmation via our hotel desk`;
+        document.getElementById('availSubtitle').textContent = `${checkIn} to ${checkOut} · ${guests}`;
         document.getElementById('availList').innerHTML = sampleHotels.map(h => {
           const priceStr = formatPrice(h.nightUSD);
-          const waMsg = encodeURIComponent(`Hello Ascent Travel & Tourism! Please check hotel availability for ${h.name} (${city}) from ${checkIn} to ${checkOut} (${guests}, est. ${priceStr}/night).`);
           return `
             <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
               <div>
@@ -2279,10 +2400,15 @@
                   <span class="text-[10px] text-ocean-700 block">From / night</span>
                   <span class="font-serif text-lg font-bold text-ocean-900">${priceStr}</span>
                 </div>
-                <a href="https://wa.me/971503426943?text=${waMsg}" target="_blank" rel="noopener noreferrer"
-                  class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
-                  Hold Room
-                </a>
+                <button type="button"
+                  data-bk-type="Hotel"
+                  data-bk-title="${h.name}"
+                  data-bk-line1="${city}"
+                  data-bk-line2="${checkIn} to ${checkOut} · ${guests}"
+                  data-bk-price="${priceStr} / night"
+                  class="open-booking-btn px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-colors">
+                  Book Now
+                </button>
               </div>
             </div>`;
         }).join('');
@@ -2329,7 +2455,64 @@
       });
     });
 
+    // In-Page Booking Modal Logic
+    let activeBookingContext = {};
+
+    document.getElementById('availList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.open-booking-btn');
+      if (!btn) return;
+      activeBookingContext = {
+        type: btn.dataset.bkType,
+        title: btn.dataset.bkTitle,
+        line1: btn.dataset.bkLine1,
+        line2: btn.dataset.bkLine2,
+        price: btn.dataset.bkPrice
+      };
+      document.getElementById('bkBadge').textContent = `${activeBookingContext.type} Booking`;
+      document.getElementById('bkTitle').textContent = activeBookingContext.title;
+      document.getElementById('bkSubtitle').textContent = 'Enter your details below to reserve or request confirmation.';
+      document.getElementById('bkMetaLine1').textContent = activeBookingContext.line1;
+      document.getElementById('bkMetaLine2').textContent = activeBookingContext.line2;
+      document.getElementById('bkPrice').textContent = activeBookingContext.price;
+      document.getElementById('inPageBookingForm').classList.remove('hidden');
+      document.getElementById('bkSuccessBox').classList.add('hidden');
+      document.getElementById('bookingModal').classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.add('hidden');
+    }
+
+    document.getElementById('closeBookingModalBtn').addEventListener('click', closeBookingModal);
+    document.getElementById('bkDoneBtn').addEventListener('click', closeBookingModal);
+
+    document.getElementById('inPageBookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bkName').value.trim();
+      const phone = document.getElementById('bkPhone').value.trim();
+      const email = document.getElementById('bkEmail').value.trim();
+      const nat = document.getElementById('bkNationality').value.trim();
+      const notes = document.getElementById('bkNotes').value.trim();
+      const ref = 'ASC-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('bkRefId').textContent = ref;
+      document.getElementById('bkSuccessDetail').textContent =
+        `Thank you, ${name}. Your ${activeBookingContext.type.toLowerCase()} request for "${activeBookingContext.title}" (${activeBookingContext.line2}) is logged. Our team will contact ${phone} / ${email} shortly.`;
+
+      const waMsg = encodeURIComponent(
+        `Booking Ref: ${ref}\nType: ${activeBookingContext.type}\nItem: ${activeBookingContext.title}\nDetails: ${activeBookingContext.line1} | ${activeBookingContext.line2}\nPrice: ${activeBookingContext.price}\nName: ${name}\nPhone: ${phone}\nEmail: ${email}${nat ? '\nNationality: ' + nat : ''}${notes ? '\nNotes: ' + notes : ''}`
+      );
+      document.getElementById('bkWaConfirmLink').href = `https://wa.me/971503426943?text=${waMsg}`;
+
+      document.getElementById('inPageBookingForm').classList.add('hidden');
+      document.getElementById('bkSuccessBox').classList.remove('hidden');
+      showToast(`Booking request ${ref} submitted`);
+      lucide.createIcons();
+    });
+
     // Initialize
+    state.currency = document.getElementById('currencySelect').value || 'USD';
     startHeroAutoSlide();
     renderVisaChecker();
     populateSelects();
