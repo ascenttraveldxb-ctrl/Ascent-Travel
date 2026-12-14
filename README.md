@@ -1,17 +1,20 @@
-# Ascent Travel & Tourism — Nuitée Connect Backend Proxy
+# Ascent Travel & Tourism — Multi-API Backend Proxy
 
-This server keeps your `NUITEE_API_KEY` (`sand_...` or `prod_...`) safely on the server so it is never exposed in `index.html`.
+Unified Node.js + Express backend proxy for **Ascent Travel & Tourism** (`https://ascenttraveldxb-ctrl.github.io/Ascent-Travel/`). Keeps all API keys safely in Render Environment Variables—never in `index.html`.
 
-## Setup on Render (Free Node.js Hosting)
+## Connected APIs
+1. **Hotels (`/api/hotels`)** — Nuitée Connect (`NUITEE_API_KEY`)
+2. **Experiences & Tours (`/api/experiences`)** — Nuitée Connect Experiences (`NUITEE_API_KEY`)
+3. **Flights (`/api/flights`)** — Duffel (`DUFFEL_ACCESS_TOKEN`, primary) or Travelpayouts (`TRAVELPAYOUTS_TOKEN`, optional fallback)
 
-1. Replace `server.js`, `package.json`, `.env.example`, and `README.md` in your `Ascent-Travel` GitHub repository.
-2. Go to [Render](https://render.com) → **New → Web Service** → connect `ascenttraveldxb-ctrl/Ascent-Travel`.
-3. Set:
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-4. Add **Environment Variables** in Render:
-   - `NUITEE_API_KEY` = your Nuitée Connect API key (`sand_...` for testing, `prod_...` for live)
-   - `ALLOWED_ORIGIN` = `https://ascenttraveldxb-ctrl.github.io`
-5. Deploy and test:
-   - `https://YOUR-RENDER-URL.onrender.com/api/health`
-   - `https://YOUR-RENDER-URL.onrender.com/api/hotels?city=Dubai&checkin=2026-12-20&checkout=2026-12-24&adults=2&currency=AED`
+## Render Environment Variables
+- `NUITEE_API_KEY` = your Nuitée Connect key (`sand_...` or `prod_...`)
+- `DUFFEL_ACCESS_TOKEN` = your Duffel token (`duffel_test_...` or `duffel_live_...` from https://duffel.com)
+- `TRAVELPAYOUTS_TOKEN` = *(optional)* your Travelpayouts API token
+- `ALLOWED_ORIGIN` = `https://ascenttraveldxb-ctrl.github.io`
+
+## Verify Live Endpoints
+- `https://ascent-travel.onrender.com/api/health`
+- `https://ascent-travel.onrender.com/api/hotels?city=Dubai&checkin=2026-12-20&checkout=2026-12-24&adults=2&currency=AED`
+- `https://ascent-travel.onrender.com/api/flights?origin=DXB&destination=COK&departureDate=2026-12-20&adults=1&cabin=economy&currency=AED`
+- `https://ascent-travel.onrender.com/api/experiences?city=Dubai&date=2026-12-20&currency=AED`
