@@ -2193,44 +2193,100 @@
       showFlightAvailability();
     });
 
-    function showHotelAvailability() {
-      const city = document.getElementById('hotelCity').value;
+    const BACKEND_URL = 'https://ascent-travel.onrender.com';
+
+    async function showHotelAvailability() {
+      const city = document.getElementById('hotelCity').value.trim() || 'Dubai, UAE';
       const checkIn = document.getElementById('hotelCheckIn').value || '2026-12-20';
       const checkOut = document.getElementById('hotelCheckOut').value || '2026-12-24';
       const guests = document.getElementById('hotelGuests').value;
+      const adultsMatch = guests.match(/(\d+)/);
+      const adults = adultsMatch ? adultsMatch[1] : '2';
 
-      const sampleHotels = [
-        { name: `${city.split(',')[0]} Grand Harbour Suites`, rating: '5★ Luxury', perks: 'Breakfast Included · Free Cancellation', nightUSD: 220 },
-        { name: `The Artisan Boutique Hotel ${city.split(',')[0]}`, rating: '4★ Boutique', perks: 'Central Location · Airport Shuttle', nightUSD: 135 }
-      ];
-
-      document.getElementById('availTitle').textContent = `Available Stays in ${city}`;
-      document.getElementById('availSubtitle').textContent = `${checkIn} to ${checkOut} · ${guests} · Instant room confirmation via our hotel desk`;
-      document.getElementById('availList').innerHTML = sampleHotels.map(h => {
-        const priceStr = formatPrice(h.nightUSD);
-        const waMsg = encodeURIComponent(`Hello Ascent Travel & Tourism! Please check hotel availability for ${h.name} (${city}) from ${checkIn} to ${checkOut} (${guests}, est. ${priceStr}/night).`);
-        return `
-          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-sm text-ocean-900">${h.name}</span>
-                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-semibold">${h.rating}</span>
-              </div>
-              <p class="text-xs text-ocean-700 mt-0.5">${h.perks}</p>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="text-right">
-                <span class="text-[10px] text-ocean-700 block">From / night</span>
-                <span class="font-serif text-lg font-bold text-ocean-900">${priceStr}</span>
-              </div>
-              <a href="https://wa.me/971503426943?text=${waMsg}" target="_blank" rel="noopener noreferrer"
-                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
-                Hold Room
-              </a>
-            </div>
-          </div>`;
-      }).join('');
+      document.getElementById('availTitle').textContent = `Checking Live Stays in ${city}...`;
+      document.getElementById('availSubtitle').textContent = `${checkIn} to ${checkOut} · ${guests} · Connecting to Nuitée Connect`;
+      document.getElementById('availList').innerHTML = `
+        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 text-xs sm:text-sm text-ocean-700 flex items-center gap-2.5">
+          <span class="inline-block w-4 h-4 border-2 border-terracotta-500 border-t-transparent rounded-full animate-spin"></span>
+          <span>Fetching live hotel rates (free Render servers may take ~30s on first wake-up)...</span>
+        </div>`;
       document.getElementById('availabilityResultsBox').classList.remove('hidden');
+
+      try {
+        const params = new URLSearchParams({
+          city: city.split(',')[0].trim(),
+          checkin: checkIn,
+          checkout: checkOut,
+          adults,
+          currency: state.currency
+        });
+        const res = await fetch(`${BACKEND_URL}/api/hotels?${params.toString()}`);
+        if (!res.ok) throw new Error('Backend error');
+        const data = await res.json();
+
+        if (data.hotels && data.hotels.length > 0) {
+          document.getElementById('availTitle').textContent = `Live Available Stays in ${data.place || city}`;
+          document.getElementById('availSubtitle').textContent = `${checkIn} to ${checkOut} · ${guests} · ${data.hotels.length} properties found via Nuitée Connect`;
+          document.getElementById('availList').innerHTML = data.hotels.map(h => {
+            const priceText = h.price ? `${h.currency} ${Math.round(h.price).toLocaleString('en-US')}` : 'Rate on Request';
+            const stars = h.starRating ? `${h.starRating}★` : 'Curated Stay';
+            const waMsg = encodeURIComponent(`Hello Ascent Travel & Tourism! Please book/hold ${h.name} (${city}) from ${checkIn} to ${checkOut} (${guests}, ${priceText} total).`);
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-ocean-900">${h.name}</span>
+                    <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-semibold">${stars}</span>
+                  </div>
+                  <p class="text-xs text-ocean-700 mt-0.5">${h.address || city}</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="text-right">
+                    <span class="text-[10px] text-ocean-700 block">Total Stay</span>
+                    <span class="font-serif text-lg font-bold text-ocean-900">${priceText}</span>
+                  </div>
+                  <a href="https://wa.me/971503426943?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                    Hold Room
+                  </a>
+                </div>
+              </div>`;
+          }).join('');
+          return;
+        }
+        throw new Error('No live hotels returned');
+      } catch (err) {
+        const sampleHotels = [
+          { name: `${city.split(',')[0]} Grand Harbour Suites`, rating: '5★ Luxury', perks: 'Breakfast Included · Free Cancellation', nightUSD: 220 },
+          { name: `The Artisan Boutique Hotel ${city.split(',')[0]}`, rating: '4★ Boutique', perks: 'Central Location · Airport Shuttle', nightUSD: 135 }
+        ];
+        document.getElementById('availTitle').textContent = `Available Stays in ${city}`;
+        document.getElementById('availSubtitle').textContent = `${checkIn} to ${checkOut} · ${guests} · Instant room confirmation via our hotel desk`;
+        document.getElementById('availList').innerHTML = sampleHotels.map(h => {
+          const priceStr = formatPrice(h.nightUSD);
+          const waMsg = encodeURIComponent(`Hello Ascent Travel & Tourism! Please check hotel availability for ${h.name} (${city}) from ${checkIn} to ${checkOut} (${guests}, est. ${priceStr}/night).`);
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-ocean-900">${h.name}</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-semibold">${h.rating}</span>
+                </div>
+                <p class="text-xs text-ocean-700 mt-0.5">${h.perks}</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="text-right">
+                  <span class="text-[10px] text-ocean-700 block">From / night</span>
+                  <span class="font-serif text-lg font-bold text-ocean-900">${priceStr}</span>
+                </div>
+                <a href="https://wa.me/971503426943?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                  class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                  Hold Room
+                </a>
+              </div>
+            </div>`;
+        }).join('');
+      }
     }
 
     document.getElementById('hotelSearchForm').addEventListener('submit', (e) => {
