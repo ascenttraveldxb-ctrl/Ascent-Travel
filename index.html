@@ -213,8 +213,8 @@
               </button>
               <button type="button" data-portal-tab="transfers"
                 class="portal-tab flex items-center gap-1.5 px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-white/85 hover:text-white hover:bg-white/10 whitespace-nowrap transition-colors">
-                <i data-lucide="car" class="w-4 h-4"></i>
-                Transfers &amp; Insurance
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                Experiences &amp; Transfers
               </button>
             </div>
 
@@ -384,25 +384,31 @@
               </button>
             </div>
 
-            <!-- Tab 5: Transfers & Insurance -->
-            <div id="portalTransferPanel" class="portal-panel hidden p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+            <!-- Tab 5: Experiences, Transfers & Insurance -->
+            <div id="portalTransferPanel" class="portal-panel hidden p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-center">
               <div class="px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
                 <label for="transferServiceType" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700">Service</label>
                 <select id="transferServiceType" class="w-full bg-transparent text-sm font-semibold text-ocean-900 focus:outline-none mt-0.5">
-                  <option value="Private Airport Chauffeur (Dubai / UAE)">Private Airport Chauffeur (Dubai / UAE)</option>
+                  <option value="experiences">Tours &amp; Experiences</option>
+                  <option value="Private Airport Chauffeur (Dubai / UAE)">Private Airport Chauffeur</option>
                   <option value="Car Rental (Daily / Weekly)">Car Rental (Daily / Weekly)</option>
-                  <option value="Inbound &amp; Outbound Travel Insurance">Inbound &amp; Outbound Travel Insurance</option>
-                  <option value="Corporate MICE Group Transport">Corporate MICE Group Transport</option>
+                  <option value="Inbound &amp; Outbound Travel Insurance">Travel Insurance</option>
+                  <option value="Corporate MICE Group Transport">Corporate MICE Transport</option>
                 </select>
               </div>
               <div class="px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
-                <label for="transferDate" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700">Pickup / Start Date</label>
+                <label for="expCityInput" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700">City / Location</label>
+                <input id="expCityInput" type="text" value="Dubai" placeholder="Dubai, London, Paris..."
+                  class="w-full bg-transparent text-sm font-semibold text-ocean-900 focus:outline-none mt-0.5" />
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-sand-50 border border-sand-200">
+                <label for="transferDate" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700">Date</label>
                 <input id="transferDate" type="date" value="2026-12-20"
                   class="w-full bg-transparent text-sm font-semibold text-ocean-900 focus:outline-none mt-0.5" />
               </div>
               <button id="transferQuoteBtn" type="button"
                 class="h-full inline-flex items-center justify-center gap-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm px-5 py-3 transition-colors shadow-sm">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <i data-lucide="search" class="w-4 h-4"></i>
                 Check Availability
               </button>
             </div>
@@ -2257,52 +2263,124 @@
       ];
     }
 
-    function showFlightAvailability() {
+    function extractIata(val, fallback) {
+      const m = String(val || '').match(/\(([A-Z]{3})\)/);
+      if (m) return m[1];
+      const exact = String(val || '').trim().toUpperCase();
+      if (/^[A-Z]{3}$/.test(exact)) return exact;
+      return fallback;
+    }
+
+    async function showFlightAvailability() {
       lastAvailMode = 'flights';
       const from = document.getElementById('flightFrom').value;
       const to = document.getElementById('flightTo').value;
+      const originCode = extractIata(from, 'DXB');
+      const destCode = extractIata(to, 'COK');
       const depart = document.getElementById('flightDepart').value || '2026-12-20';
+      const returnDate = flightTripType === 'roundtrip' ? (document.getElementById('flightReturn').value || '') : '';
       const pax = document.getElementById('flightPassengers').value;
       const directOnly = document.getElementById('flightDirectOnly').checked;
       const a2aFare = document.getElementById('flightA2AFare').checked;
+      const adultsMatch = pax.match(/(\d+)/);
+      const adults = adultsMatch ? adultsMatch[1] : '1';
       const isBiz = pax.includes('Business');
-      const mult = (flightTripType === 'roundtrip' ? 1.8 : 1) * (isBiz ? 2.4 : 1);
-
-      const sampleFlights = getRouteAirlines(from, to, a2aFare)
-        .map(f => ({ ...f, fareUSD: Math.round(f.baseUSD * mult) }))
-        .filter(f => !directOnly || f.stops === 'Non-stop');
+      const cabin = isBiz ? 'business' : 'economy';
 
       document.getElementById('availTitle').textContent = `Available Flights: ${from} → ${to}`;
       document.getElementById('availSubtitle').textContent = `${depart} · ${flightTripType === 'roundtrip' ? 'Round Trip' : 'One Way'} · ${pax}`;
-      document.getElementById('availList').innerHTML = sampleFlights.map(f => {
-        const priceStr = formatPrice(f.fareUSD);
-        return `
-          <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-sm text-ocean-900">${f.airline}</span>
-                <span class="px-2 py-0.5 rounded bg-ocean-900/10 text-ocean-900 text-[10px] font-semibold">${f.tag}</span>
-              </div>
-              <p class="text-xs text-ocean-700 mt-0.5">${f.dep} – ${f.arr} · ${f.dur} (${f.stops})</p>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="text-right">
-                <span class="text-[10px] text-ocean-700 block">Estimated Fare</span>
-                <span class="font-serif text-lg font-bold text-ocean-900">${priceStr}</span>
-              </div>
-              <button type="button"
-                data-bk-type="Flight"
-                data-bk-title="${f.airline}"
-                data-bk-line1="${from} → ${to} (${f.dep} – ${f.arr})"
-                data-bk-line2="${depart} · ${pax}"
-                data-bk-price="${priceStr}"
-                class="open-booking-btn px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-colors">
-                Book Now
-              </button>
-            </div>
-          </div>`;
-      }).join('');
+      document.getElementById('availList').innerHTML = `
+        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 text-xs sm:text-sm text-ocean-700 flex items-center gap-2.5">
+          <span class="inline-block w-4 h-4 border-2 border-terracotta-500 border-t-transparent rounded-full animate-spin"></span>
+          <span>Searching available flights and fares...</span>
+        </div>`;
       document.getElementById('availabilityResultsBox').classList.remove('hidden');
+
+      try {
+        const params = new URLSearchParams({
+          origin: originCode,
+          destination: destCode,
+          departureDate: depart,
+          adults,
+          cabin,
+          currency: state.currency,
+          direct: directOnly ? 'true' : 'false'
+        });
+        if (returnDate) params.set('returnDate', returnDate);
+
+        const res = await fetch(`${BACKEND_URL}/api/flights?${params.toString()}`);
+        if (!res.ok) throw new Error('Flight lookup failed');
+        const data = await res.json();
+
+        if (data.flights && data.flights.length > 0) {
+          document.getElementById('availSubtitle').textContent = `${depart} · ${flightTripType === 'roundtrip' ? 'Round Trip' : 'One Way'} · ${pax} · ${data.flights.length} options found`;
+          document.getElementById('availList').innerHTML = data.flights.map(f => {
+            const priceText = f.price ? `${f.currency} ${Math.round(f.price).toLocaleString('en-US')}` : 'Fare on Request';
+            const title = f.flightNumber ? `${f.airline} (${f.flightNumber})` : f.airline;
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-ocean-900">${title}</span>
+                    <span class="px-2 py-0.5 rounded bg-ocean-900/10 text-ocean-900 text-[10px] font-semibold">${f.stops}</span>
+                  </div>
+                  <p class="text-xs text-ocean-700 mt-0.5">${f.departureTime} – ${f.arrivalTime} · ${f.duration || 'Scheduled'}</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="text-right">
+                    <span class="text-[10px] text-ocean-700 block">Total Fare</span>
+                    <span class="font-serif text-lg font-bold text-ocean-900">${priceText}</span>
+                  </div>
+                  <button type="button"
+                    data-bk-type="Flight"
+                    data-bk-title="${title}"
+                    data-bk-line1="${from} → ${to} (${f.departureTime} – ${f.arrivalTime})"
+                    data-bk-line2="${depart} · ${pax}"
+                    data-bk-price="${priceText}"
+                    class="open-booking-btn px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-colors">
+                    Book Now
+                  </button>
+                </div>
+              </div>`;
+          }).join('');
+          return;
+        }
+        throw new Error('Fallback to route fares');
+      } catch (_err) {
+        const mult = (flightTripType === 'roundtrip' ? 1.8 : 1) * (isBiz ? 2.4 : 1);
+        const sampleFlights = getRouteAirlines(from, to, a2aFare)
+          .map(f => ({ ...f, fareUSD: Math.round(f.baseUSD * mult) }))
+          .filter(f => !directOnly || f.stops === 'Non-stop');
+
+        document.getElementById('availList').innerHTML = sampleFlights.map(f => {
+          const priceStr = formatPrice(f.fareUSD);
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-ocean-900">${f.airline}</span>
+                  <span class="px-2 py-0.5 rounded bg-ocean-900/10 text-ocean-900 text-[10px] font-semibold">${f.tag}</span>
+                </div>
+                <p class="text-xs text-ocean-700 mt-0.5">${f.dep} – ${f.arr} · ${f.dur} (${f.stops})</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="text-right">
+                  <span class="text-[10px] text-ocean-700 block">Estimated Fare</span>
+                  <span class="font-serif text-lg font-bold text-ocean-900">${priceStr}</span>
+                </div>
+                <button type="button"
+                  data-bk-type="Flight"
+                  data-bk-title="${f.airline}"
+                  data-bk-line1="${from} → ${to} (${f.dep} – ${f.arr})"
+                  data-bk-line2="${depart} · ${pax}"
+                  data-bk-price="${priceStr}"
+                  class="open-booking-btn px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-colors">
+                  Book Now
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
     }
 
     document.getElementById('flightSearchForm').addEventListener('submit', (e) => {
@@ -2431,10 +2509,129 @@
       document.getElementById('visas').scrollIntoView({ behavior: 'smooth' });
     });
 
+    async function showExperienceAvailability(city, dt) {
+      lastAvailMode = 'experiences';
+      document.getElementById('availTitle').textContent = `Experiences & Tours in ${city}`;
+      document.getElementById('availSubtitle').textContent = `Starting ${dt} · Instant booking request`;
+      document.getElementById('availList').innerHTML = `
+        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 text-xs sm:text-sm text-ocean-700 flex items-center gap-2.5">
+          <span class="inline-block w-4 h-4 border-2 border-terracotta-500 border-t-transparent rounded-full animate-spin"></span>
+          <span>Searching available tours and experiences...</span>
+        </div>`;
+      document.getElementById('availabilityResultsBox').classList.remove('hidden');
+
+      try {
+        const params = new URLSearchParams({ city, date: dt, currency: state.currency });
+        const res = await fetch(`${BACKEND_URL}/api/experiences?${params.toString()}`);
+        if (!res.ok) throw new Error('Experiences lookup failed');
+        const data = await res.json();
+
+        if (data.experiences && data.experiences.length > 0) {
+          document.getElementById('availSubtitle').textContent = `Starting ${dt} · ${data.experiences.length} experiences available`;
+          document.getElementById('availList').innerHTML = data.experiences.map(ex => {
+            const priceText = ex.price ? `${ex.currency} ${Math.round(ex.price).toLocaleString('en-US')}` : 'Rate on Request';
+            const ratingBadge = ex.rating ? `${ex.rating}★` : 'Curated Tour';
+            return `
+              <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+                <div class="max-w-xl">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-ocean-900">${ex.title}</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-semibold">${ratingBadge}</span>
+                  </div>
+                  <p class="text-xs text-ocean-700 mt-0.5">${ex.duration || 'Flexible'} · ${ex.description || city}</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="text-right">
+                    <span class="text-[10px] text-ocean-700 block">From</span>
+                    <span class="font-serif text-lg font-bold text-ocean-900">${priceText}</span>
+                  </div>
+                  <button type="button"
+                    data-bk-type="Experience"
+                    data-bk-title="${ex.title}"
+                    data-bk-line1="${city} · ${ex.duration || 'Curated Tour'}"
+                    data-bk-line2="Date: ${dt}"
+                    data-bk-price="${priceText}"
+                    class="open-booking-btn px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-colors">
+                    Book Now
+                  </button>
+                </div>
+              </div>`;
+          }).join('');
+          return;
+        }
+        throw new Error('Fallback to curated experiences');
+      } catch (_err) {
+        const fallbackExp = [
+          { title: `${city} Premium Desert Safari & BBQ Dinner`, dur: '6 Hours · Hotel Pickup', usd: 65 },
+          { title: `${city} Half-Day Guided City & Landmark Tour`, dur: '4 Hours · Private Guide', usd: 85 }
+        ];
+        document.getElementById('availList').innerHTML = fallbackExp.map(ex => {
+          const priceStr = formatPrice(ex.usd);
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-ocean-900">${ex.title}</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-semibold">Popular</span>
+                </div>
+                <p class="text-xs text-ocean-700 mt-0.5">${ex.dur}</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="text-right">
+                  <span class="text-[10px] text-ocean-700 block">From</span>
+                  <span class="font-serif text-lg font-bold text-ocean-900">${priceStr}</span>
+                </div>
+                <button type="button"
+                  data-bk-type="Experience"
+                  data-bk-title="${ex.title}"
+                  data-bk-line1="${city} · ${ex.dur}"
+                  data-bk-line2="Date: ${dt}"
+                  data-bk-price="${priceStr}"
+                  class="open-booking-btn px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-colors">
+                  Book Now
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
     document.getElementById('transferQuoteBtn').addEventListener('click', () => {
       const svc = document.getElementById('transferServiceType').value;
-      const dt = document.getElementById('transferDate').value;
-      jumpToInquiry('custom', `Availability Check: ${svc} starting ${dt}.`);
+      const city = document.getElementById('expCityInput').value.trim() || 'Dubai';
+      const dt = document.getElementById('transferDate').value || '2026-12-20';
+      if (svc === 'experiences') {
+        showExperienceAvailability(city, dt);
+        return;
+      }
+      lastAvailMode = 'transfers';
+      const estUSD = svc.includes('Chauffeur') ? 55 : svc.includes('Car Rental') ? 45 : svc.includes('Insurance') ? 25 : 180;
+      const priceStr = formatPrice(estUSD);
+      document.getElementById('availTitle').textContent = `${svc} — ${city}`;
+      document.getElementById('availSubtitle').textContent = `Start Date: ${dt} · Instant in-page booking`;
+      document.getElementById('availList').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-sand-50 border border-sand-200">
+          <div>
+            <span class="font-bold text-sm text-ocean-900">${svc}</span>
+            <p class="text-xs text-ocean-700 mt-0.5">${city} · Confirmed pickup &amp; 24/7 support</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <span class="text-[10px] text-ocean-700 block">Starting From</span>
+              <span class="font-serif text-lg font-bold text-ocean-900">${priceStr}</span>
+            </div>
+            <button type="button"
+              data-bk-type="Transfer / Service"
+              data-bk-title="${svc}"
+              data-bk-line1="${city}"
+              data-bk-line2="Start Date: ${dt}"
+              data-bk-price="${priceStr}"
+              class="open-booking-btn px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition-colors">
+              Book Now
+            </button>
+          </div>
+        </div>`;
+      document.getElementById('availabilityResultsBox').classList.remove('hidden');
     });
 
     document.querySelectorAll('.quick-promo-flight').forEach(btn => {
