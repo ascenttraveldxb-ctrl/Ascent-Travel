@@ -1,7 +1,7 @@
 {
-  "name": "ascent-travel-amadeus-proxy",
+  "name": "ascent-travel-nuitee-proxy",
   "version": "1.0.0",
-  "description": "Secure backend proxy for Ascent Travel & Tourism using Amadeus Self-Service APIs",
+  "description": "Secure backend proxy for Ascent Travel & Tourism using Nuitée Connect (LiteAPI)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
