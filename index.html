@@ -502,6 +502,16 @@
                 </div>
                 <i data-lucide="file-check-2" class="w-8 h-8 opacity-85 shrink-0"></i>
               </a>
+
+              <a href="#popularActivitiesSection"
+                class="min-w-[260px] sm:min-w-[290px] flex-1 bg-gradient-to-r from-[#0F2E54] to-[#1D518F] text-white rounded-xl p-3.5 shadow-md border border-white/15 hover:brightness-110 transition-all flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-400/25 text-amber-200 px-2 py-0.5 rounded">Activities &amp; Escapes</span>
+                  <p class="font-bold text-sm mt-1">Safaris, Parks &amp; Island Escapes</p>
+                  <p class="text-[11px] text-sand-200">Dubai, Maldives, Makkah &amp; Global</p>
+                </div>
+                <i data-lucide="compass" class="w-8 h-8 text-amber-300 shrink-0"></i>
+              </a>
             </div>
           </div>
         </div>
@@ -719,17 +729,18 @@
         </div>
 
         <!-- Popular Activities & Experiences Catalog -->
-        <div class="mt-14 pt-12 border-t border-white/15">
+        <div id="popularActivitiesSection" class="mt-14 pt-12 border-t border-white/15">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
-              <span class="text-xs font-semibold uppercase tracking-widest text-amber-300">Attractions, Safaris &amp; Cruises</span>
+              <span class="text-xs font-semibold uppercase tracking-widest text-amber-300">Attractions, Safaris, Cruises &amp; Escapes</span>
               <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Best-Selling Activities &amp; Experiences</h3>
             </div>
             <div id="activityRegionFilters" class="flex flex-wrap gap-2">
               <button type="button" data-act-region="all" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-ocean-900">All</button>
-              <button type="button" data-act-region="uae" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20">UAE (Dubai &amp; Abu Dhabi)</button>
+              <button type="button" data-act-region="uae" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20">UAE Attractions &amp; Safaris</button>
+              <button type="button" data-act-region="escapes" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20">Island &amp; Regional Escapes</button>
               <button type="button" data-act-region="asia" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20">Singapore, Bali &amp; Thailand</button>
-              <button type="button" data-act-region="global" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20">Turkey &amp; Vietnam</button>
+              <button type="button" data-act-region="global" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20">Turkey, UK &amp; Vietnam</button>
             </div>
           </div>
           <div id="popularActivitiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
@@ -1441,6 +1452,10 @@
       if (t.includes('maldives')) return wrap('<rect width="32" height="20" fill="#D21034"/><rect x="5" y="4" width="22" height="12" fill="#007E3A"/><circle cx="17" cy="10" r="3.5" fill="#FFFFFF"/><circle cx="18.3" cy="10" r="3.2" fill="#007E3A"/>');
       if (t.includes('australia')) return wrap('<rect width="32" height="20" fill="#00008B"/><rect width="14" height="10" fill="#012169"/><rect x="6" width="2" height="10" fill="#FFFFFF"/><rect y="4" width="14" height="2" fill="#FFFFFF"/><circle cx="24" cy="14" r="1.4" fill="#FFFFFF"/>');
       if (t.includes('egypt')) return wrap('<rect width="32" height="6.67" y="0" fill="#CE1126"/><rect width="32" height="6.67" y="6.67" fill="#FFFFFF"/><rect width="32" height="6.67" y="13.33" fill="#000000"/><circle cx="16" cy="10" r="1.5" fill="#C09300"/>');
+      if (t.includes('mauritius')) return wrap('<rect width="32" height="5" y="0" fill="#EA2839"/><rect width="32" height="5" y="5" fill="#1A206D"/><rect width="32" height="5" y="10" fill="#FFD500"/><rect width="32" height="5" y="15" fill="#00A551"/>');
+      if (t.includes('sri lanka')) return wrap('<rect width="32" height="20" fill="#FFBE29"/><rect x="2" y="2" width="4" height="16" fill="#00534E"/><rect x="6" y="2" width="4" height="16" fill="#EB7400"/><rect x="12" y="2" width="18" height="16" fill="#8D153A"/>');
+      if (t.includes('zanzibar') || t.includes('tanzania')) return wrap('<rect width="32" height="20" fill="#1EB53A"/><polygon points="0,20 32,0 32,20" fill="#00A3DD"/><polygon points="0,17 28,0 32,0 32,3 4,20 0,20" fill="#FCD116"/><polygon points="0,18.5 30,0 32,0 32,1.5 2,20 0,20" fill="#000000"/>');
+      if (t.includes('vietnam')) return wrap('<rect width="32" height="20" fill="#DA251D"/><polygon points="16,4.5 17.5,9 22,9 18.4,11.6 19.8,16 16,13.4 12.2,16 13.6,11.6 10,9 14.5,9" fill="#FFFF00"/>');
       return '';
     }
 
@@ -1489,15 +1504,23 @@
       { id: 'act-burj', region: 'uae', city: 'Dubai, UAE', title: 'Burj Khalifa At The Top Tickets', rating: '4.9', dur: '1.5 – 2 Hours · Observation Deck', baseUSD: 50, tag: 'Save 28%' },
       { id: 'act-safari', region: 'uae', city: 'Dubai, UAE', title: 'Evening Desert Safari & BBQ Dinner', rating: '4.6', dur: '6 Hours · Dune Bashing & Camp', baseUSD: 41, tag: 'Best Seller' },
       { id: 'act-atlantis', region: 'uae', city: 'Dubai, UAE', title: 'Atlantis Aquaventure Waterpark', rating: '4.9', dur: 'Full Day · Palm Jumeirah', baseUSD: 61, tag: 'Save 21%' },
+      { id: 'act-marhaba', region: 'uae', city: 'Dubai (DXB), UAE', title: 'Marhaba Airport Meet & Greet + Fast-Track', rating: '4.9', dur: 'Arrival / Departure · VIP Lounge Option', baseUSD: 55, tag: 'VIP Airport' },
       { id: 'act-ferrari', region: 'uae', city: 'Abu Dhabi, UAE', title: 'Ferrari Theme Park Abu Dhabi', rating: '4.9', dur: 'Full Day · Yas Island Pass', baseUSD: 80, tag: 'Family Favorite' },
       { id: 'act-seaworld', region: 'uae', city: 'Abu Dhabi, UAE', title: 'SeaWorld Abu Dhabi', rating: '4.8', dur: 'Full Day · Marine Life Park', baseUSD: 86, tag: 'Popular' },
       { id: 'act-img', region: 'uae', city: 'Dubai, UAE', title: 'IMG Worlds of Adventure', rating: '4.9', dur: 'Full Day · Indoor Theme Park', baseUSD: 19, tag: 'Great Value' },
+      { id: 'act-alwadi', region: 'uae', city: 'Ras Al Khaimah, UAE', title: 'Al Wadi Desert Luxury Staycation & Falconry', rating: '4.9', dur: '2 Days · Desert Reserve Escape', baseUSD: 420, tag: 'UAE Staycation' },
+      { id: 'act-maldives', region: 'escapes', city: 'Maldives', title: 'Maldives Island Escape (3 Nights)', rating: '4.9', dur: '3 Nights · Flights & Resort Transfers', baseUSD: 2407, tag: 'Indian Ocean' },
+      { id: 'act-mauritius', region: 'escapes', city: 'Mauritius', title: 'Mauritius Beachfront Resort Getaway (3 Nights)', rating: '4.8', dur: '3 Nights · Half Board & Transfers', baseUSD: 2847, tag: 'Island Escape' },
+      { id: 'act-makkah', region: 'escapes', city: 'Makkah, Saudi Arabia', title: 'Makkah 3-Night Spiritual & Haramain Stay', rating: '4.9', dur: '3 Nights · Near Al-Masjid al-Haram', baseUSD: 1011, tag: 'Regional Escape' },
+      { id: 'act-srilanka', region: 'escapes', city: 'Sri Lanka', title: 'Sri Lanka Cultural & Coastal Discovery (3 Nights)', rating: '4.8', dur: '3 Nights · Private Chauffeur Guide', baseUSD: 1576, tag: 'Curated Escape' },
       { id: 'act-gardens', region: 'asia', city: 'Singapore', title: 'Gardens by the Bay (Cloud Forest)', rating: '4.8', dur: '3 Hours · Conservatories', baseUSD: 14, tag: 'Save 27%' },
       { id: 'act-nusa', region: 'asia', city: 'Bali, Indonesia', title: 'Nusa Penida Day Tour from Bali', rating: '4.8', dur: 'Full Day · Speedboat & Guide', baseUSD: 52, tag: 'Save 52%' },
       { id: 'act-phiphi', region: 'asia', city: 'Phuket, Thailand', title: 'Phi Phi Island on Speed Boat', rating: '5.0', dur: 'Full Day · Snorkeling & Lunch', baseUSD: 37, tag: 'Top Rated' },
       { id: 'act-petronas', region: 'asia', city: 'Kuala Lumpur, Malaysia', title: 'Petronas Twin Towers Skybridge', rating: '4.8', dur: '1.5 Hours · Observation Deck', baseUSD: 10, tag: 'City Icon' },
       { id: 'act-bosphorus', region: 'global', city: 'Istanbul, Turkey', title: 'Bosphorus Dinner Cruise & Transfers', rating: '4.8', dur: '4 Hours · Dinner & Live Show', baseUSD: 54, tag: 'Evening Cruise' },
-      { id: 'act-halong', region: 'global', city: 'Hanoi, Vietnam', title: 'Halong Bay Day Cruise (La Casta)', rating: '4.9', dur: 'Full Day · Limestone Bay Cruise', baseUSD: 47, tag: 'Scenic Cruise' }
+      { id: 'act-london', region: 'global', city: 'London, UK', title: 'London 3-Night West End & City Break', rating: '4.8', dur: '3 Nights · Central Hotel & Pass', baseUSD: 2130, tag: 'City Break' },
+      { id: 'act-halong', region: 'global', city: 'Hanoi, Vietnam', title: 'Halong Bay Day Cruise (La Casta)', rating: '4.9', dur: 'Full Day · Limestone Bay Cruise', baseUSD: 47, tag: 'Scenic Cruise' },
+      { id: 'act-zanzibar', region: 'escapes', city: 'Zanzibar', title: 'Zanzibar Spice & Turquoise Beach Retreat', rating: '4.8', dur: '3 Nights · Beachfront Resort', baseUSD: 2694, tag: 'Island Retreat' }
     ];
 
     let activeActivityRegion = 'all';
