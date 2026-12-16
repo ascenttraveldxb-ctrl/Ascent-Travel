@@ -717,6 +717,23 @@
             </div>
           </div>
         </div>
+
+        <!-- Popular Activities & Experiences Catalog -->
+        <div class="mt-14 pt-12 border-t border-white/15">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-amber-300">Attractions, Safaris &amp; Cruises</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Best-Selling Activities &amp; Experiences</h3>
+            </div>
+            <div id="activityRegionFilters" class="flex flex-wrap gap-2">
+              <button type="button" data-act-region="all" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-ocean-900">All</button>
+              <button type="button" data-act-region="uae" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20">UAE (Dubai &amp; Abu Dhabi)</button>
+              <button type="button" data-act-region="asia" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20">Singapore, Bali &amp; Thailand</button>
+              <button type="button" data-act-region="global" class="act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20">Turkey &amp; Vietnam</button>
+            </div>
+          </div>
+          <div id="popularActivitiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
       </div>
     </section>
 
@@ -1467,6 +1484,73 @@
       if (state.sort === 'days-asc') list.sort((a, b) => a.days - b.days);
       return list;
     }
+
+    const POPULAR_ACTIVITIES = [
+      { id: 'act-burj', region: 'uae', city: 'Dubai, UAE', title: 'Burj Khalifa At The Top Tickets', rating: '4.9', dur: '1.5 – 2 Hours · Observation Deck', baseUSD: 50, tag: 'Save 28%' },
+      { id: 'act-safari', region: 'uae', city: 'Dubai, UAE', title: 'Evening Desert Safari & BBQ Dinner', rating: '4.6', dur: '6 Hours · Dune Bashing & Camp', baseUSD: 41, tag: 'Best Seller' },
+      { id: 'act-atlantis', region: 'uae', city: 'Dubai, UAE', title: 'Atlantis Aquaventure Waterpark', rating: '4.9', dur: 'Full Day · Palm Jumeirah', baseUSD: 61, tag: 'Save 21%' },
+      { id: 'act-ferrari', region: 'uae', city: 'Abu Dhabi, UAE', title: 'Ferrari Theme Park Abu Dhabi', rating: '4.9', dur: 'Full Day · Yas Island Pass', baseUSD: 80, tag: 'Family Favorite' },
+      { id: 'act-seaworld', region: 'uae', city: 'Abu Dhabi, UAE', title: 'SeaWorld Abu Dhabi', rating: '4.8', dur: 'Full Day · Marine Life Park', baseUSD: 86, tag: 'Popular' },
+      { id: 'act-img', region: 'uae', city: 'Dubai, UAE', title: 'IMG Worlds of Adventure', rating: '4.9', dur: 'Full Day · Indoor Theme Park', baseUSD: 19, tag: 'Great Value' },
+      { id: 'act-gardens', region: 'asia', city: 'Singapore', title: 'Gardens by the Bay (Cloud Forest)', rating: '4.8', dur: '3 Hours · Conservatories', baseUSD: 14, tag: 'Save 27%' },
+      { id: 'act-nusa', region: 'asia', city: 'Bali, Indonesia', title: 'Nusa Penida Day Tour from Bali', rating: '4.8', dur: 'Full Day · Speedboat & Guide', baseUSD: 52, tag: 'Save 52%' },
+      { id: 'act-phiphi', region: 'asia', city: 'Phuket, Thailand', title: 'Phi Phi Island on Speed Boat', rating: '5.0', dur: 'Full Day · Snorkeling & Lunch', baseUSD: 37, tag: 'Top Rated' },
+      { id: 'act-petronas', region: 'asia', city: 'Kuala Lumpur, Malaysia', title: 'Petronas Twin Towers Skybridge', rating: '4.8', dur: '1.5 Hours · Observation Deck', baseUSD: 10, tag: 'City Icon' },
+      { id: 'act-bosphorus', region: 'global', city: 'Istanbul, Turkey', title: 'Bosphorus Dinner Cruise & Transfers', rating: '4.8', dur: '4 Hours · Dinner & Live Show', baseUSD: 54, tag: 'Evening Cruise' },
+      { id: 'act-halong', region: 'global', city: 'Hanoi, Vietnam', title: 'Halong Bay Day Cruise (La Casta)', rating: '4.9', dur: 'Full Day · Limestone Bay Cruise', baseUSD: 47, tag: 'Scenic Cruise' }
+    ];
+
+    let activeActivityRegion = 'all';
+
+    function renderPopularActivities() {
+      const grid = document.getElementById('popularActivitiesGrid');
+      if (!grid) return;
+      const list = activeActivityRegion === 'all'
+        ? POPULAR_ACTIVITIES
+        : POPULAR_ACTIVITIES.filter(a => a.region === activeActivityRegion);
+      grid.innerHTML = list.map(a => {
+        const priceStr = formatPrice(a.baseUSD);
+        return `
+          <div class="bg-white text-ocean-900 rounded-2xl p-4 shadow-md border border-white/20 flex flex-col justify-between gap-3 hover:-translate-y-0.5 transition-transform">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs mb-2">
+                <span class="inline-flex items-center gap-1.5 font-semibold text-ocean-800">${getCountryFlagSvg(a.city, 'w-5 h-3.5')}<span>${a.city}</span></span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]">★ ${a.rating}</span>
+              </div>
+              <h4 class="font-serif text-lg font-bold text-ocean-900 leading-snug">${a.title}</h4>
+              <p class="text-xs text-ocean-700 mt-1">${a.dur}</p>
+            </div>
+            <div class="pt-3 border-t border-sand-200 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-ocean-700 block">${a.tag}</span>
+                <span class="font-serif text-lg font-bold text-ocean-900">${priceStr}</span>
+              </div>
+              <button type="button"
+                data-bk-type="Activity / Experience"
+                data-bk-title="${a.title}"
+                data-bk-line1="${a.city} · ${a.dur}"
+                data-bk-line2="Instant Voucher / Guided Experience"
+                data-bk-price="${priceStr}"
+                class="open-booking-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0C2647] to-[#1A4B84] hover:from-[#081A33] hover:to-[#133A68] text-white text-xs font-semibold transition-colors">
+                Book Now
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('activityRegionFilters')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.act-filter-btn');
+      if (!btn) return;
+      activeActivityRegion = btn.dataset.actRegion;
+      document.querySelectorAll('.act-filter-btn').forEach(b => {
+        const active = b.dataset.actRegion === activeActivityRegion;
+        b.className = active
+          ? 'act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-ocean-900'
+          : 'act-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white hover:bg-white/20';
+      });
+      renderPopularActivities();
+    });
 
     function renderPackages() {
       const grid = document.getElementById('packagesGrid');
@@ -2619,10 +2703,14 @@
         }
         throw new Error('Fallback to curated experiences');
       } catch (_err) {
-        const fallbackExp = [
-          { title: `${city} Premium Desert Safari & BBQ Dinner`, dur: '6 Hours · Hotel Pickup', usd: 65 },
-          { title: `${city} Half-Day Guided City & Landmark Tour`, dur: '4 Hours · Private Guide', usd: 85 }
-        ];
+        const cityLower = city.toLowerCase();
+        const matched = POPULAR_ACTIVITIES.filter(a => a.city.toLowerCase().includes(cityLower) || a.title.toLowerCase().includes(cityLower));
+        const fallbackExp = matched.length
+          ? matched.slice(0, 4).map(a => ({ title: a.title, dur: a.dur, usd: a.baseUSD }))
+          : [
+              { title: `${city} Premium City & Landmark Tour`, dur: '4 Hours · Private Guide', usd: 65 },
+              { title: `${city} Evening Cultural & Dining Experience`, dur: '4 Hours · Hotel Pickup', usd: 75 }
+            ];
         document.getElementById('availList').innerHTML = fallbackExp.map(ex => {
           const priceStr = formatPrice(ex.usd);
           return `
