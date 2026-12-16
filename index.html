@@ -639,6 +639,80 @@
       </div>
     </section>
 
+    <!-- Interactive 3D World Globe Explorer -->
+    <section id="globeExplorerSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+      <div class="rounded-3xl bg-gradient-to-br from-[#EFF7FF] via-white to-[#FFF9EE] border-2 border-sky-200 shadow-lg p-6 sm:p-10">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-ocean-900 text-xs font-semibold uppercase tracking-wider">
+              <i data-lucide="globe-2" class="w-3.5 h-3.5 text-sky-600"></i>
+              Interactive 3D Route Explorer
+            </span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ocean-900 mt-2">
+              Spin the Globe &amp; Discover Your Next Destination
+            </h2>
+            <p class="text-sm text-ocean-700 mt-1">
+              Drag the 3D globe or click any glowing pin to preview visa rules, flight times from Dubai, and curated packages.
+            </p>
+          </div>
+          <div id="globeQuickPins" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- 3D Canvas Globe -->
+          <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
+            <div class="relative w-full max-w-[420px] aspect-square flex items-center justify-center">
+              <canvas id="ascentGlobeCanvas" width="420" height="420" class="w-full h-full cursor-grab active:cursor-grabbing touch-none"></canvas>
+              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-sky-200 text-[11px] font-semibold text-ocean-800 shadow-sm pointer-events-none">
+                Drag to rotate · Click any glowing pin
+              </div>
+            </div>
+          </div>
+
+          <!-- Destination Intelligence Card -->
+          <div class="lg:col-span-6">
+            <div id="globeIntelCard" class="bg-white rounded-2xl border border-sky-200 shadow-xl p-6 sm:p-7">
+              <div class="flex items-center justify-between gap-3 pb-4 border-b border-sand-200">
+                <div class="flex items-center gap-3">
+                  <span id="globeCardFlag"></span>
+                  <div>
+                    <span id="globeCardRegion" class="text-[11px] font-bold uppercase tracking-wider text-sky-700 block"></span>
+                    <h3 id="globeCardTitle" class="font-serif text-2xl font-bold text-ocean-900"></h3>
+                  </div>
+                </div>
+                <span id="globeCardFlightTime" class="px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs font-semibold text-ocean-900"></span>
+              </div>
+
+              <p id="globeCardDesc" class="mt-4 text-sm text-ocean-800 leading-relaxed"></p>
+
+              <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-sand-100 border border-sand-200">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 block">Visa &amp; Entry</span>
+                  <span id="globeCardVisa" class="text-sm font-bold text-ocean-900 mt-0.5 block"></span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">Starting Package / Activity</span>
+                  <span id="globeCardPrice" class="text-lg font-bold text-ocean-900 mt-0.5 block"></span>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-sand-200 flex flex-wrap items-center justify-between gap-3">
+                <button id="globeExploreBtn" type="button"
+                  class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#12345C] to-[#2563EB] hover:from-[#0E294A] hover:to-[#1D4ED8] text-white text-sm font-semibold shadow-sm transition-colors">
+                  Explore Packages &amp; Activities
+                </button>
+                <a id="globeWhatsappBtn" href="https://wa.me/971503426943" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  Ask Specialist
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Experiences & Craftsmanship -->
     <section id="experiences" class="bg-gradient-to-b from-[#EFF8FF] via-[#F7FBFF] to-[#FFF9EE] text-ocean-900 py-16 sm:py-20 border-y border-sky-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -758,6 +832,48 @@
                   <button type="button" data-speed="express" class="visa-speed-btn py-2.5 px-3 rounded-xl text-xs font-semibold bg-white border border-sky-200 text-ocean-800 hover:bg-sky-50">Express (24–48 Hrs)</button>
                 </div>
               </div>
+
+              <!-- Smart Visa Eligibility & Readiness Meter Inputs -->
+              <div class="pt-3 border-t border-sky-200/80 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-ocean-900 flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+                    Smart Visa Readiness Meter
+                  </span>
+                  <span class="text-[11px] font-semibold text-sky-700">Instant Eligibility Score</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="visaPassportGroup" class="block text-[11px] font-semibold text-ocean-800 mb-1">Passport Nationality</label>
+                    <select id="visaPassportGroup" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2 text-xs font-medium text-ocean-900 shadow-sm">
+                      <option value="southasia">India / Pakistan / Nepal / Sri Lanka / PH</option>
+                      <option value="gcc">UAE / GCC Citizen</option>
+                      <option value="western">UK / EU / USA / Canada / Australia</option>
+                      <option value="other">Other Global Passport</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="visaResidencyStatus" class="block text-[11px] font-semibold text-ocean-800 mb-1">Current Status</label>
+                    <select id="visaResidencyStatus" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2 text-xs font-medium text-ocean-900 shadow-sm">
+                      <option value="uae_resident">UAE Resident (Valid Emirates ID)</option>
+                      <option value="uae_visit">Inside UAE on Visit Visa</option>
+                      <option value="outside">Applying from Outside UAE</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="toggleTravelHistory" data-active="true"
+                    class="visa-factor-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-50 border border-emerald-300 text-emerald-900 transition-colors">
+                    ✓ Prior Travel History / Strong Profile
+                  </button>
+                  <button type="button" id="toggleBankReady" data-active="true"
+                    class="visa-factor-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-50 border border-emerald-300 text-emerald-900 transition-colors">
+                    ✓ Bank Statement / Sponsor Ready
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -770,7 +886,26 @@
               <span id="visaTurnaround" class="px-3 py-1 rounded-full bg-sand-100 border border-sand-200 text-xs font-semibold text-ocean-900">3–4 Working Days</span>
             </div>
 
-            <ul id="visaChecklist" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-ocean-800"></ul>
+                        <!-- Live Visa Readiness Gauge -->
+            <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-[#F0F7FF] via-white to-[#F0FDF4] border border-sky-200 flex flex-col sm:flex-row items-center gap-4">
+              <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" fill="none" stroke="#E2E8F0" stroke-width="7" />
+                  <circle id="visaReadinessCircle" cx="40" cy="40" r="34" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round"
+                    stroke-dasharray="213.6" stroke-dashoffset="25" style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;" />
+                </svg>
+                <span id="visaReadinessPct" class="absolute text-base font-bold text-ocean-900">92%</span>
+              </div>
+              <div class="flex-1 text-center sm:text-left">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <span id="visaReadinessLabel" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">High Approval Readiness</span>
+                  <span class="text-[11px] font-semibold text-ocean-700">Live Smart Assessment</span>
+                </div>
+                <p id="visaReadinessInsight" class="text-xs text-ocean-800 mt-1.5 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <ul id="visaChecklist"  class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-ocean-800"></ul>
 
             <div class="mt-6 pt-5 border-t border-sand-200 flex flex-wrap items-center justify-between gap-3">
               <p id="visaNote" class="text-xs text-ocean-700 max-w-sm"></p>
@@ -2872,6 +3007,365 @@
       document.getElementById('bkSuccessBox').classList.remove('hidden');
       showToast(`Booking request ${ref} submitted`);
       lucide.createIcons();
+    });
+
+    // --- Smart Visa Eligibility & Readiness Meter ---
+    let visaTravelHistory = true;
+    let visaBankReady = true;
+
+    function updateVisaReadinessMeter() {
+      const key = document.getElementById('visaServiceSelect')?.value || 'visit30';
+      const passport = document.getElementById('visaPassportGroup')?.value || 'southasia';
+      const residency = document.getElementById('visaResidencyStatus')?.value || 'uae_resident';
+
+      let score = 74;
+      let insight = '';
+
+      if (key === 'canada') {
+        score = 62;
+        if (residency === 'uae_resident') score += 14;
+        if (passport === 'western') score += 18;
+        if (visaTravelHistory) score += 10;
+        if (visaBankReady) score += 10;
+        insight = score >= 85
+          ? 'Strong Canada Multiple-Entry profile. Valid Emirates ID, travel history, and 6-month bank statement support up to passport-expiry validity.'
+          : 'Eligible to apply globally. Adding a strong 6-month bank statement, NOC/trade license, and travel tie-ins will boost approval odds.';
+      } else if (key === 'a2a') {
+        score = residency === 'uae_visit' ? 92 : 84;
+        if (visaBankReady) score += 4;
+        insight = residency === 'uae_visit'
+          ? 'Ideal for same-day A2A airport-to-airport visa change from DXB/SHJ without leaving the region long-term.'
+          : 'Available for visitors currently inside or arriving in the UAE. Confirm current visa expiry date with our WhatsApp desk.';
+      } else if (key === 'visit30' || key === 'visit60') {
+        score = 86;
+        if (passport === 'western' || passport === 'gcc') score += 10;
+        if (visaBankReady) score += 6;
+        if (residency === 'uae_resident') score += 4;
+        insight = 'High approval readiness for UAE Tourist Visa. Colored passport copy and photo are sufficient to start e-visa issuance.';
+      } else {
+        score = 72;
+        if (residency === 'uae_resident') score += 12;
+        if (visaTravelHistory) score += 8;
+        if (visaBankReady) score += 6;
+        insight = 'Ready for outbound Schengen/UK/Global visa filing. Our team handles VFS appointment booking, hotel/flight itinerary, and cover letter.';
+      }
+
+      score = Math.max(55, Math.min(98, score));
+      const pctEl = document.getElementById('visaReadinessPct');
+      const circleEl = document.getElementById('visaReadinessCircle');
+      const labelEl = document.getElementById('visaReadinessLabel');
+      const insightEl = document.getElementById('visaReadinessInsight');
+
+      if (pctEl) pctEl.textContent = `${score}%`;
+      if (circleEl) {
+        const circ = 213.6;
+        circleEl.style.strokeDashoffset = (circ - (circ * score / 100)).toFixed(1);
+        circleEl.style.stroke = score >= 85 ? '#10B981' : score >= 72 ? '#0284C7' : '#F59E0B';
+      }
+      if (labelEl) {
+        if (score >= 85) {
+          labelEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900';
+          labelEl.textContent = 'High Approval Readiness';
+        } else if (score >= 72) {
+          labelEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-900';
+          labelEl.textContent = 'Good Profile · Ready to File';
+        } else {
+          labelEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900';
+          labelEl.textContent = 'Advisor Review Recommended';
+        }
+      }
+      if (insightEl) insightEl.textContent = insight;
+
+      const data = VISA_SERVICES[key];
+      if (data) {
+        const msg = encodeURIComponent(`Hello Ascent Travel & Tourism, I checked my Smart Visa Readiness (${score}% - ${data.badge}, ${visaSpeed === 'express' ? 'Express' : 'Standard'}). Passport: ${passport}, Status: ${residency}. Please assist.`);
+        const waLink = document.getElementById('visaWhatsappLink');
+        if (waLink) waLink.href = `https://wa.me/971503426943?text=${msg}`;
+      }
+    }
+
+    document.getElementById('visaPassportGroup')?.addEventListener('change', updateVisaReadinessMeter);
+    document.getElementById('visaResidencyStatus')?.addEventListener('change', updateVisaReadinessMeter);
+    document.getElementById('toggleTravelHistory')?.addEventListener('click', (e) => {
+      visaTravelHistory = !visaTravelHistory;
+      e.currentTarget.className = visaTravelHistory
+        ? 'visa-factor-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-50 border border-emerald-300 text-emerald-900 transition-colors'
+        : 'visa-factor-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white border border-sky-200 text-ocean-700 transition-colors';
+      e.currentTarget.textContent = visaTravelHistory ? '✓ Prior Travel History / Strong Profile' : '+ Add Prior Travel History';
+      updateVisaReadinessMeter();
+    });
+    document.getElementById('toggleBankReady')?.addEventListener('click', (e) => {
+      visaBankReady = !visaBankReady;
+      e.currentTarget.className = visaBankReady
+        ? 'visa-factor-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-50 border border-emerald-300 text-emerald-900 transition-colors'
+        : 'visa-factor-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white border border-sky-200 text-ocean-700 transition-colors';
+      e.currentTarget.textContent = visaBankReady ? '✓ Bank Statement / Sponsor Ready' : '+ Need Financial / Sponsor Guidance';
+      updateVisaReadinessMeter();
+    });
+
+    const _origRenderVisaChecker = renderVisaChecker;
+    renderVisaChecker = function() {
+      _origRenderVisaChecker();
+      updateVisaReadinessMeter();
+    };
+
+    // --- Interactive 3D Rotating World Globe ---
+    const GLOBE_DESTINATIONS = [
+      { id: 'uae', name: 'Dubai & Abu Dhabi, UAE', region: 'Middle East Hub', lat: 25.2, lon: 55.3, flight: 'Home Hub (DXB)', visa: '30 / 60-Day Visit & A2A', baseUSD: 41, desc: 'Iconic Burj Khalifa views, Evening Desert Safaris, Atlantis Aquaventure, and Abu Dhabi theme parks.', targetSection: '#popularActivitiesSection' },
+      { id: 'canada', name: 'Canada (Multiple-Entry)', region: 'North America', lat: 56.1, lon: -106.3, flight: '~13h 45m from DXB', visa: 'Multiple-Entry (Until Passport Expiry)', baseUSD: 185, desc: 'Apply from anywhere worldwide for a Canada Multiple-Entry Tourist Visa with end-to-end Ascent filing support.', targetSection: '#canada-visa' },
+      { id: 'maldives', name: 'Maldives', region: 'Indian Ocean', lat: 3.2, lon: 73.2, flight: '4h 15m Direct', visa: '30-Day Free Visa on Arrival', baseUSD: 2407, desc: 'Overwater villas, crystal turquoise lagoons, and seamless seaplane or speedboat resort transfers from Dubai.', targetSection: '#popularActivitiesSection' },
+      { id: 'saudi', name: 'Makkah & Riyadh, Saudi Arabia', region: 'GCC & Spiritual', lat: 21.4, lon: 39.8, flight: '2h 50m Direct', visa: 'GCC / Tourist E-Visa & Umrah', baseUSD: 1011, desc: 'Curated Haramain stays near Al-Masjid al-Haram, high-speed train connections, and family group packages.', targetSection: '#popularActivitiesSection' },
+      { id: 'switzerland', name: 'Switzerland (Alpine)', region: 'Europe', lat: 46.8, lon: 8.2, flight: '6h 45m Direct', visa: 'Schengen Tourist Visa', baseUSD: 1890, desc: 'Scenic panoramic trains, Lucerne & Zermatt alpine chalets, and full Schengen visa appointment assistance.', targetSection: '#destinations' },
+      { id: 'japan', name: 'Kyoto & Tokyo, Japan', region: 'East Asia', lat: 35.7, lon: 139.7, flight: '9h 30m Direct', visa: 'Japan Tourist E-Visa / Sticker', baseUSD: 2150, desc: 'Cherry blossoms, bullet trains, ancient temples in Kyoto, and ultra-modern Tokyo luxury stays.', targetSection: '#destinations' },
+      { id: 'turkey', name: 'Istanbul, Turkey', region: 'Eurasia', lat: 41.0, lon: 29.0, flight: '4h 40m Direct', visa: 'Turkey E-Visa / Sticker', baseUSD: 54, desc: 'Bosphorus sunset dinner cruises, Cappadocia hot air balloons, and boutique Sultanahmet stays.', targetSection: '#popularActivitiesSection' },
+      { id: 'uk', name: 'London, United Kingdom', region: 'Europe', lat: 51.5, lon: -0.1, flight: '7h 20m Direct', visa: 'UK Standard Visitor / ETA', baseUSD: 2130, desc: 'West End theatre breaks, central Mayfair hotels, and private Heathrow chauffeur transfers.', targetSection: '#popularActivitiesSection' },
+      { id: 'singapore', name: 'Singapore', region: 'Southeast Asia', lat: 1.3, lon: 103.8, flight: '7h 15m Direct', visa: 'Singapore E-Visa Assistance', baseUSD: 14, desc: 'Gardens by the Bay Cloud Forest, Sentosa family passes, and Marina Bay luxury stays.', targetSection: '#popularActivitiesSection' },
+      { id: 'india', name: 'Cochin & Kerala, India', region: 'South Asia', lat: 10.0, lon: 76.3, flight: '3h 55m Direct', visa: 'E-Tourist Visa / OCI', baseUSD: 290, desc: 'Daily direct DXB–COK flights, Alleppey houseboats, Munnar tea hills, and family holiday packages.', targetSection: '#heroSearchPortal' }
+    ];
+
+    const GLOBE_CONTINENTS = [
+      [[70,-165],[70,-130],[60,-110],[50,-95],[45,-65],[30,-80],[25,-80],[15,-85],[10,-80],[15,-95],[25,-110],[35,-122],[50,-130],[60,-145]],
+      [[10,-75],[5,-52],[-5,-35],[-22,-40],[-40,-62],[-54,-68],[-45,-74],[-20,-70],[-5,-80]],
+      [[36,-9],[43,-9],[48,-4],[55,8],[60,5],[70,25],[65,40],[55,40],[45,35],[40,26],[38,15],[42,5]],
+      [[35,-6],[32,12],[31,32],[12,44],[2,45],[-10,40],[-26,33],[-34,18],[-20,13],[-5,10],[5,-5],[15,-17],[28,-13]],
+      [[42,29],[55,40],[68,60],[72,105],[66,170],[52,140],[40,129],[30,122],[20,108],[10,104],[1,103],[8,98],[22,90],[8,77],[23,68],[25,55],[13,45],[28,35],[36,36]],
+      [[-12,130],[-12,142],[-25,153],[-38,147],[-35,135],[-32,115],[-20,118]]
+    ];
+
+    let activeGlobeId = 'canada';
+    let globeLon = 106.3 * Math.PI / 180;
+    let globeLat = 24 * Math.PI / 180;
+    let targetLon = null;
+    let targetLat = null;
+    let isDraggingGlobe = false;
+    let lastGlobeX = 0;
+    let lastGlobeY = 0;
+    let projectedPins = [];
+
+    function renderGlobeIntelCard(dest) {
+      if (!dest) return;
+      document.getElementById('globeCardFlag').innerHTML = getCountryFlagSvg(dest.name, 'w-8 h-5');
+      document.getElementById('globeCardRegion').textContent = dest.region;
+      document.getElementById('globeCardTitle').textContent = dest.name;
+      document.getElementById('globeCardFlightTime').textContent = dest.flight;
+      document.getElementById('globeCardDesc').textContent = dest.desc;
+      document.getElementById('globeCardVisa').textContent = dest.visa;
+      document.getElementById('globeCardPrice').textContent = `From ${formatPrice(dest.baseUSD)}`;
+      const expBtn = document.getElementById('globeExploreBtn');
+      if (expBtn) {
+        expBtn.onclick = () => {
+          document.querySelector(dest.targetSection)?.scrollIntoView({ behavior: 'smooth' });
+        };
+      }
+      const waBtn = document.getElementById('globeWhatsappBtn');
+      if (waBtn) {
+        waBtn.href = `https://wa.me/971503426943?text=${encodeURIComponent('Hello Ascent Travel & Tourism, I am interested in ' + dest.name + ' (' + dest.visa + ').')}`;
+      }
+      document.querySelectorAll('.globe-pin-pill').forEach(btn => {
+        const active = btn.dataset.globeId === dest.id;
+        btn.className = active
+          ? 'globe-pin-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-[#12345C] to-[#2563EB] text-white shadow-sm transition-all'
+          : 'globe-pin-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-ocean-800 border border-sky-200 hover:bg-sky-50 transition-all';
+      });
+    }
+
+    function selectGlobeDestination(id) {
+      const dest = GLOBE_DESTINATIONS.find(d => d.id === id);
+      if (!dest) return;
+      activeGlobeId = id;
+      targetLon = -dest.lon * Math.PI / 180;
+      targetLat = dest.lat * Math.PI / 180;
+      renderGlobeIntelCard(dest);
+    }
+
+    function initGlobeExplorer() {
+      const canvas = document.getElementById('ascentGlobeCanvas');
+      const pillsWrap = document.getElementById('globeQuickPins');
+      if (!canvas || !pillsWrap) return;
+
+      pillsWrap.innerHTML = GLOBE_DESTINATIONS.map(d => `
+        <button type="button" data-globe-id="${d.id}" class="globe-pin-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-ocean-800 border border-sky-200 hover:bg-sky-50 transition-all">
+          ${getCountryFlagSvg(d.name, 'w-4 h-3')}<span>${d.name.split(',')[0]}</span>
+        </button>
+      `).join('');
+
+      pillsWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('.globe-pin-pill');
+        if (btn) selectGlobeDestination(btn.dataset.globeId);
+      });
+
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const R = 168;
+
+      function project(latDeg, lonDeg) {
+        const lat = latDeg * Math.PI / 180;
+        const lon = lonDeg * Math.PI / 180 + globeLon;
+        const x0 = Math.cos(lat) * Math.sin(lon);
+        const y0 = Math.sin(lat);
+        const z0 = Math.cos(lat) * Math.cos(lon);
+        const cosT = Math.cos(globeLat);
+        const sinT = Math.sin(globeLat);
+        const y1 = y0 * cosT - z0 * sinT;
+        const z1 = y0 * sinT + z0 * cosT;
+        return { x: cx + x0 * R, y: cy - y1 * R, z: z1 };
+      }
+
+      function drawGlobe(ts) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (!isDraggingGlobe) {
+          if (targetLon !== null && targetLat !== null) {
+            let dLon = targetLon - globeLon;
+            while (dLon > Math.PI) dLon -= 2 * Math.PI;
+            while (dLon < -Math.PI) dLon += 2 * Math.PI;
+            globeLon += dLon * 0.08;
+            globeLat += (targetLat - globeLat) * 0.08;
+            if (Math.abs(dLon) < 0.005 && Math.abs(targetLat - globeLat) < 0.005) {
+              targetLon = null;
+              targetLat = null;
+            }
+          } else {
+            globeLon += 0.0022;
+          }
+        }
+
+        const halo = ctx.createRadialGradient(cx, cy, R * 0.85, cx, cy, R * 1.18);
+        halo.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+        halo.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2);
+        ctx.fill();
+
+        const oceanGrad = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.12, cx, cy, R);
+        oceanGrad.addColorStop(0, '#7DD3FC');
+        oceanGrad.addColorStop(0.55, '#0284C7');
+        oceanGrad.addColorStop(1, '#12345C');
+        ctx.fillStyle = oceanGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.clip();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = 0.8;
+        for (let lat = -60; lat <= 60; lat += 30) {
+          ctx.beginPath();
+          let started = false;
+          for (let lon = -180; lon <= 180; lon += 8) {
+            const p = project(lat, lon);
+            if (p.z > 0) {
+              if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+              else ctx.lineTo(p.x, p.y);
+            } else { started = false; }
+          }
+          ctx.stroke();
+        }
+        for (let lon = -180; lon < 180; lon += 30) {
+          ctx.beginPath();
+          let started = false;
+          for (let lat = -85; lat <= 85; lat += 6) {
+            const p = project(lat, lon);
+            if (p.z > 0) {
+              if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+              else ctx.lineTo(p.x, p.y);
+            } else { started = false; }
+          }
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.85)';
+        ctx.strokeStyle = 'rgba(18, 52, 92, 0.25)';
+        ctx.lineWidth = 1;
+        GLOBE_CONTINENTS.forEach(poly => {
+          const pts = poly.map(([la, lo]) => project(la, lo));
+          if (pts.some(p => p.z > 0.05)) {
+            ctx.beginPath();
+            pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+        });
+
+        ctx.restore();
+
+        projectedPins = [];
+        const pulse = (Math.sin((ts || 0) * 0.005) + 1) * 0.5;
+        GLOBE_DESTINATIONS.forEach(d => {
+          const p = project(d.lat, d.lon);
+          if (p.z > 0.05) {
+            projectedPins.push({ id: d.id, x: p.x, y: p.y });
+            const isActive = d.id === activeGlobeId;
+            const ringR = (isActive ? 10 : 6) + pulse * 5;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, ringR, 0, Math.PI * 2);
+            ctx.fillStyle = isActive ? 'rgba(216, 6, 33, 0.28)' : 'rgba(245, 158, 11, 0.28)';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, isActive ? 5.5 : 4, 0, Math.PI * 2);
+            ctx.fillStyle = isActive ? '#D80621' : '#F59E0B';
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.stroke();
+
+            if (isActive || p.z > 0.45) {
+              ctx.font = "bold 11px Constantia, Georgia, serif";
+              const label = d.name.split(',')[0];
+              ctx.fillStyle = '#0E294A';
+              ctx.fillText(label, p.x + 8, p.y + 4);
+            }
+          }
+        });
+
+        requestAnimationFrame(drawGlobe);
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        isDraggingGlobe = true;
+        targetLon = null;
+        targetLat = null;
+        lastGlobeX = e.clientX;
+        lastGlobeY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDraggingGlobe) return;
+        const dx = e.clientX - lastGlobeX;
+        const dy = e.clientY - lastGlobeY;
+        globeLon += dx * 0.007;
+        globeLat = Math.max(-1.1, Math.min(1.1, globeLat + dy * 0.007));
+        lastGlobeX = e.clientX;
+        lastGlobeY = e.clientY;
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        isDraggingGlobe = false;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const mx = (e.clientX - rect.left) * scaleX;
+        const my = (e.clientY - rect.top) * scaleY;
+        const hit = projectedPins.find(pin => Math.hypot(pin.x - mx, pin.y - my) < 18);
+        if (hit) selectGlobeDestination(hit.id);
+      });
+
+      selectGlobeDestination('canada');
+      requestAnimationFrame(drawGlobe);
+    }
+
+    initGlobeExplorer();
+
+    document.getElementById('currencySelect')?.addEventListener('change', () => {
+      const activeDest = GLOBE_DESTINATIONS.find(d => d.id === activeGlobeId);
+      if (activeDest) renderGlobeIntelCard(activeDest);
     });
 
     // Initialize
