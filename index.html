@@ -1786,6 +1786,7 @@
     document.getElementById('currencySelect').addEventListener('change', (e) => {
       state.currency = e.target.value;
       renderPackages();
+      renderPopularActivities();
       updateSavedUI();
       updateCalculator();
       if (state.activeModalPkgId) openItineraryModal(state.activeModalPkgId);
@@ -2883,6 +2884,7 @@
     renderVisaChecker();
     populateSelects();
     renderPackages();
+    renderPopularActivities();
     updateSavedUI();
     renderExperienceTab('transfers');
     updateCalculator();
