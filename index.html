@@ -984,232 +984,321 @@
       </div>
   </section>
 
-  <!-- Passport Renewal Appointment Booking Slot -->
+  <!-- Ascent Consular & Passport Renewal Appointment Portal (4-Step Wizard) -->
   <section id="passport-renewal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
     <div class="rounded-3xl bg-gradient-to-br from-[#EFF8FF] via-white to-[#FFFDF8] border border-sky-200 shadow-xl overflow-hidden">
+      <!-- Portal Header -->
       <div class="bg-gradient-to-r from-[#12345C] via-[#1B497D] to-[#0284C7] px-6 sm:px-10 py-6 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-sky-100 text-[11px] font-bold uppercase tracking-wider">
-            <i data-lucide="calendar-check-2" class="w-3.5 h-3.5"></i>
-            Dubai Express Desk &amp; Doorstep Pickup
+            Ascent Consular &amp; Passport Portal
           </span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">
-            Passport Renewal Appointment Booking
+            Book a Passport &amp; Consular Appointment
           </h2>
           <p class="text-xs sm:text-sm text-sky-100/90 mt-1 max-w-2xl">
-            Reserve a dedicated form-typing, document-check, and embassy submission slot for your country—skip queues and avoid rejections.
+            Select a service, choose a UAE centre, pick a date &amp; time slot, and add applicants — all inside Ascent Travel.
           </p>
         </div>
-        <div id="prActiveBadge" class="hidden shrink-0 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-2.5 text-left text-xs">
-          <span class="block text-sky-200 font-semibold uppercase tracking-wide text-[10px]">Last Booked Slot</span>
-          <span id="prActiveBadgeText" class="font-bold text-white block mt-0.5"></span>
+        <div class="flex flex-col sm:items-end gap-2 shrink-0">
+          <div id="prActiveBadge" class="hidden rounded-xl bg-white/15 backdrop-blur-sm border border-white/25 px-3.5 py-2 text-xs">
+            <span class="block text-sky-200 font-semibold uppercase tracking-wide text-[10px]">Last Booked</span>
+            <span id="prActiveBadgeText" class="font-bold text-white block mt-0.5"></span>
+          </div>
+          <a href="https://consularsevainuae.com/" target="_blank" rel="noopener noreferrer"
+            class="text-[11px] font-semibold text-sky-100 hover:text-white underline">
+            Official India ICAC Portal (consularsevainuae.com) · 04 214 9666
+          </a>
         </div>
       </div>
 
-      <!-- Official Indian Consular Portal (consularsevainuae.com) Quick-Access Strip -->
-      <div class="mx-6 sm:mx-10 mt-6 rounded-2xl bg-gradient-to-r from-amber-50 via-white to-sky-50 border border-amber-200 p-4 sm:p-5 space-y-3">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-[#D80621] text-[10px] font-bold uppercase tracking-wider">
-              Official India Portal in UAE (Alhind ICAC)
-            </span>
-            <p class="text-xs sm:text-sm font-bold text-ocean-900 mt-1">
-              Booking Indian Passport Renewal directly? Official portal: <a href="https://consularsevainuae.com/" target="_blank" rel="noopener noreferrer" class="underline text-[#12345C] hover:text-sky-700">consularsevainuae.com</a> · Call Centre: <a href="tel:042149666" class="underline text-[#12345C]">04 214 9666</a>
-            </p>
-            <p class="text-[11px] text-ocean-700 mt-0.5">
-              Categories: Passport, Visa, Attestation, OCI, Passport Misc · Limits: max 4 active appointments &amp; max 4 applicants per appointment.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2 shrink-0">
-            <a href="https://consularsevainuae.com/book-appointment" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D80621] hover:bg-red-700 text-white text-xs font-bold shadow-sm transition-colors">
-              Book Official Slot →
-            </a>
-            <button type="button" id="toggleIcacCentresBtn"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-sky-300 hover:bg-sky-50 text-ocean-900 text-xs font-bold transition-colors">
-              View All 12 UAE Centres
-            </button>
-          </div>
-        </div>
-
-        <!-- Walk-in Services Advisory -->
-        <div class="rounded-xl bg-white/90 border border-sky-200 px-3.5 py-2.5 text-[11px] text-ocean-800 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
-          <span class="shrink-0 font-bold text-[#12345C]">Walk-In Hours (Mon–Sat, 9:00 AM–1:00 PM):</span>
-          <span>First come, first served for <strong>Tatkal</strong>, <strong>Newborn cases</strong>, <strong>Emergency Certificate (EC)</strong>, <strong>Senior Citizens (60+)</strong>, and <strong>Persons of Determination</strong>.</span>
-        </div>
-
-        <!-- Collapsible 12 Official ICAC Centres Directory -->
-        <div id="icacCentresGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2">
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Abu Dhabi – Al Danah</strong><span class="text-ocean-700">Al Ghaith Tower, 1205 Hamdan Bin Mohammed St, Al Danah, Zone 1</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Abu Dhabi – Bada Zayed</strong><span class="text-ocean-700">Alhind Global Services LLC ICAC, Madinat Zayed, Abu Dhabi</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Abu Dhabi – Ghayathi</strong><span class="text-ocean-700">Shop G15, 16 Alhind Global Services, Ghayathi Mall, Abu Dhabi</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Ajman – Al Jurf</strong><span class="text-ocean-700">Ajman Indian Association, MBR Rd, Al Jerf Industrial 3, Ajman</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Al Ain</strong><span class="text-ocean-700">Al Hind Indian Social Service Centre, Bldg 14, St 1, Al Khibeesi</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Al Fujairah</strong><span class="text-ocean-700">Al Hind Indian Social Club, Al Faseel, Fujairah</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Dubai – Bur Dubai</strong><span class="text-ocean-700">UW Mall Al Mankhool, Khalid Bin Al Waleed Rd, 317-11B St</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Kalba</strong><span class="text-ocean-700">Indian Social and Cultural Club, Kalba, Sharjah</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Khor Fakkan</strong><span class="text-ocean-700">Room 203, Bridi 670 Zarouni Bldg, Shk Khalid Rd, Sharjah</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Ras Al Khaimah</strong><span class="text-ocean-700">Indian Relief Committee, Al Mamourah Rd, Ras Al Khaimah</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Sharjah – Rolla</strong><span class="text-ocean-700">Sharjah Indian Assoc. Bldg, Al Estiqlal St, Al Manakh, Sharjah</span></div>
-          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Umm Al Quwain</strong><span class="text-ocean-700">Alhind CPV Office, Indian Assoc. Compound, Al Ramlah 2, UAQ</span></div>
+      <!-- 4-Step Progress Stepper -->
+      <div class="px-6 sm:px-10 pt-6 pb-2 border-b border-sky-100 bg-white/80">
+        <div class="max-w-2xl mx-auto grid grid-cols-4 gap-2 text-center" id="cpvStepper">
+          <button type="button" data-step="1" class="cpv-step-btn flex flex-col items-center gap-1.5 pb-2">
+            <span class="cpv-step-num w-8 h-8 rounded-full bg-[#D80621] text-white text-xs font-bold flex items-center justify-center shadow-sm">1</span>
+            <span class="cpv-step-lbl text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#D80621]">Service</span>
+          </button>
+          <button type="button" data-step="2" class="cpv-step-btn flex flex-col items-center gap-1.5 pb-2">
+            <span class="cpv-step-num w-8 h-8 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">2</span>
+            <span class="cpv-step-lbl text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Schedule</span>
+          </button>
+          <button type="button" data-step="3" class="cpv-step-btn flex flex-col items-center gap-1.5 pb-2">
+            <span class="cpv-step-num w-8 h-8 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">3</span>
+            <span class="cpv-step-lbl text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Details</span>
+          </button>
+          <button type="button" data-step="4" class="cpv-step-btn flex flex-col items-center gap-1.5 pb-2">
+            <span class="cpv-step-num w-8 h-8 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center">4</span>
+            <span class="cpv-step-lbl text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Fees</span>
+          </button>
         </div>
       </div>
 
-      <form id="passportRenewalForm" class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Left Column: Applicant & Service Details -->
-        <div class="lg:col-span-7 space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="prCountry" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Issuing Country</label>
-              <select id="prCountry" required
-                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
-                <option value="India">India (ICAC / Alhind — consularsevainuae.com)</option>
-                <option value="Pakistan">Pakistan (Consulate Dubai)</option>
-                <option value="Philippines">Philippines (Consulate / VFS)</option>
-                <option value="Egypt">Egypt (Consulate Dubai)</option>
-                <option value="Bangladesh">Bangladesh (Consulate Dubai)</option>
-                <option value="Sri Lanka">Sri Lanka (Consulate Dubai)</option>
-                <option value="Nepal">Nepal (Embassy Abu Dhabi)</option>
-                <option value="United Kingdom">United Kingdom (HMPO Online)</option>
-                <option value="United States">United States (Consulate Dubai)</option>
-                <option value="Canada">Canada (Consulate / IRCC)</option>
-                <option value="UAE">UAE (ICP / GDRFA)</option>
-                <option value="Other">Other Nationality</option>
-              </select>
-            </div>
-            <div>
-              <label for="prService" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Renewal Service Type</label>
-              <select id="prService" required
-                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
-                <option value="Standard Renewal">Standard Passport Renewal</option>
-                <option value="Urgent / Tatkal">Urgent / Tatkal Express</option>
-                <option value="Damaged / Lost">Damaged / Lost Replacement</option>
-                <option value="Newborn / Child">Newborn / Minor Passport</option>
-                <option value="Page / Name Update">Extra Pages / Name Correction</option>
-              </select>
-            </div>
-          </div>
+      <!-- Main 2-Column Portal Layout -->
+      <div class="p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 8 Cols: Accordion Steps -->
+        <div class="lg:col-span-8 space-y-4">
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label for="prDate" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Preferred Date</label>
-              <input id="prDate" type="date" required
-                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none" />
-            </div>
-            <div>
-              <label for="prApplicants" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Applicants</label>
-              <select id="prApplicants"
-                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
-                <option value="1">1 Applicant</option>
-                <option value="2">2 Applicants</option>
-                <option value="3">3 Applicants</option>
-                <option value="4">4 Applicants</option>
-                <option value="5">5+ Family Group</option>
-              </select>
-            </div>
-            <div>
-              <label for="prMode" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Visit Mode</label>
-              <select id="prMode"
-                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
-                <option value="Dubai Office Visit">Dubai Office Visit</option>
-                <option value="Pickup &amp; Drop-Off">UAE Pickup &amp; Drop-Off</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- India ICAC Centre & Booklet Size (consularsevainuae.com aligned) -->
-          <div id="prIcacRow" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="prCentre" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Preferred ICAC Centre (India)</label>
-              <select id="prCentre"
-                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
-                <option value="Dubai - Bur Dubai">Dubai – Bur Dubai (UW Mall, Al Mankhool)</option>
-                <option value="Abu Dhabi - Al Danah">Abu Dhabi – Al Danah (Al Ghaith Tower)</option>
-                <option value="Abu Dhabi - Bada Zayed">Abu Dhabi – Bada Zayed (Madinat Zayed)</option>
-                <option value="Abu Dhabi - Ghayathi">Abu Dhabi – Ghayathi (Ghayathi Mall)</option>
-                <option value="Sharjah - Rolla">Sharjah – Rolla (Indian Association)</option>
-                <option value="Ajman - Al Jurf">Ajman – Al Jurf (Indian Association)</option>
-                <option value="Al Ain">Al Ain (Al Khibeesi)</option>
-                <option value="Al Fujairah">Al Fujairah (Al Faseel)</option>
-                <option value="Ras Al Khaimah">Ras Al Khaimah (Al Mamourah Rd)</option>
-                <option value="Umm Al Quwain">Umm Al Quwain (Al Ramlah 2)</option>
-                <option value="Kalba">Kalba (Social &amp; Cultural Club)</option>
-                <option value="Khor Fakkan">Khor Fakkan (Zarouni Bldg)</option>
-              </select>
-            </div>
-            <div>
-              <label for="prBooklet" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Booklet Page Count</label>
-              <select id="prBooklet"
-                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
-                <option value="36 Pages">36 Pages (Standard)</option>
-                <option value="60 Pages">60 Pages (Frequent Flyer)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Interactive Live Time-Slot Grid -->
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-ocean-900">Select Available Time Slot (UAE Time)</span>
-              <span id="prSelectedSlotBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-ocean-900">Choose a slot</span>
-            </div>
-            <div id="prTimeSlots" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-            <div>
-              <label for="prFullName" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Full Name</label>
-              <input id="prFullName" type="text" required placeholder="As per passport"
-                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
-            </div>
-            <div>
-              <label for="prPhone" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Mobile / WhatsApp</label>
-              <input id="prPhone" type="tel" required placeholder="+971 50 XXX XXXX"
-                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
-            </div>
-            <div>
-              <label for="prEmail" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Email (Optional)</label>
-              <input id="prEmail" type="email" placeholder="you@example.com"
-                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Live Checklist & Confirm -->
-        <div class="lg:col-span-5 flex flex-col justify-between bg-white rounded-2xl border border-sky-200 p-5 sm:p-6 shadow-sm">
-          <div>
-            <div class="flex items-center justify-between gap-2 pb-3 border-b border-sky-100">
-              <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Country Requirements</p>
-                <h3 id="prChecklistTitle" class="font-serif text-xl font-bold text-ocean-900">India Passport Renewal</h3>
+          <!-- STEP 1: SERVICE & CENTRE -->
+          <div id="cpvStepCard1" class="rounded-2xl bg-white border-2 border-[#D80621]/70 shadow-sm overflow-hidden">
+            <button type="button" data-toggle="1" class="cpv-acc-hdr w-full px-5 py-4 flex items-center justify-between text-left bg-white hover:bg-sky-50/40">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-[#D80621] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base text-ocean-900">Service</h3>
+                  <p id="cpvStep1Sub" class="text-[11px] text-ocean-700">1 Service · 1 Applicant</p>
+                </div>
               </div>
-              <span id="prEstTime" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold">7–15 days</span>
-            </div>
-            <ul id="prChecklistItems" class="mt-4 space-y-2 text-xs sm:text-sm text-ocean-800"></ul>
+              <span class="cpv-chevron text-ocean-700 text-sm font-bold">▲</span>
+            </button>
+            <div id="cpvStepBody1" class="px-5 pb-5 space-y-5 border-t border-slate-100 pt-4">
+              <!-- Category Tabs -->
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-2">Category</p>
+                <div id="cpvCatTabs" class="flex flex-wrap gap-2"></div>
+              </div>
 
-            <div class="mt-5 p-3.5 rounded-xl bg-[#EFF8FF] border border-sky-200 text-xs text-ocean-800 space-y-1">
-              <div class="flex justify-between"><span>Selected Date:</span><strong id="prSummaryDate" class="text-ocean-900">—</strong></div>
-              <div class="flex justify-between"><span>Time Slot:</span><strong id="prSummarySlot" class="text-ocean-900">Not selected</strong></div>
-              <div class="flex justify-between"><span>Service Mode:</span><strong id="prSummaryMode" class="text-ocean-900">Dubai Office Visit</strong></div>
+              <!-- Service Dropdown -->
+              <div>
+                <label for="cpvServiceSelect" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Service</label>
+                <select id="cpvServiceSelect"
+                  class="w-full rounded-xl bg-white border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none"></select>
+              </div>
+
+              <!-- Age & Booklet Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cpvAgeSelect" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Age Group</label>
+                  <select id="cpvAgeSelect"
+                    class="w-full rounded-xl bg-white border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
+                    <option value="Adult (> 18 yrs)">Adult: Age &gt; 18 years</option>
+                    <option value="Minor (< 18 yrs)">Minor: Age &lt; 18 years</option>
+                    <option value="Senior Citizen (60+)">Senior Citizen: 60+ years</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cpvBookletSelect" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Booklet Page Count</label>
+                  <select id="cpvBookletSelect"
+                    class="w-full rounded-xl bg-white border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
+                    <option value="36 Pages">36 Pages</option>
+                    <option value="60 Pages">60 Pages</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Processing & Applicants Stepper -->
+              <div class="flex flex-wrap items-center gap-6">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Processing</p>
+                  <button type="button" id="cpvTatkalToggle"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-slate-300 bg-white text-xs font-bold text-ocean-900 transition-all">
+                    <span id="cpvTatkalDot" class="w-3.5 h-3.5 rounded-full border-2 border-slate-400 inline-block"></span>
+                    <span>⚡ Tatkal</span>
+                  </button>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Applicants</p>
+                  <div class="inline-flex items-center gap-3 px-2 py-1 rounded-full border border-slate-300 bg-white">
+                    <button type="button" id="cpvAppMinus" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-ocean-900 font-bold text-sm flex items-center justify-center">−</button>
+                    <span id="cpvAppCount" class="text-sm font-bold text-ocean-900 w-5 text-center">1</span>
+                    <button type="button" id="cpvAppPlus" class="w-7 h-7 rounded-full bg-red-50 hover:bg-red-100 text-[#D80621] font-bold text-sm flex items-center justify-center">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Official Limit Notices -->
+              <div class="space-y-1.5">
+                <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] text-amber-900">
+                  <strong>Appointment limit:</strong> A maximum of 4 active appointments is allowed for this service.
+                </div>
+                <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] text-amber-900">
+                  <strong>Applicant limit:</strong> A maximum of 4 applicants is allowed per appointment.
+                </div>
+              </div>
+
+              <!-- Centre Grid (All 12 Official UAE Centres) -->
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-ocean-900">Select a centre to check slot availability</h4>
+                <p class="text-[11px] text-ocean-700 mb-3">One centre will be used for all services in this booking.</p>
+                <div id="cpvCentresGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+              </div>
+
+              <div class="flex justify-end pt-2">
+                <button type="button" data-next="2" class="cpv-next-btn px-6 py-2.5 rounded-xl bg-[#12345C] hover:bg-[#0E294A] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                  Continue to Schedule →
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="mt-5 space-y-2.5">
-            <button type="submit"
-              class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#12345C] to-[#2563EB] hover:from-[#0E294A] hover:to-[#1D4ED8] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
-              <i data-lucide="calendar-plus" class="w-4 h-4"></i>
-              Confirm Appointment Slot
+          <!-- STEP 2: SCHEDULE -->
+          <div id="cpvStepCard2" class="rounded-2xl bg-white border border-sky-200 shadow-sm overflow-hidden">
+            <button type="button" data-toggle="2" class="cpv-acc-hdr w-full px-5 py-4 flex items-center justify-between text-left bg-white hover:bg-sky-50/40">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-slate-200 text-ocean-900 text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base text-ocean-900">Schedule</h3>
+                  <p id="cpvStep2Sub" class="text-[11px] text-ocean-700">Pick a date and time slot</p>
+                </div>
+              </div>
+              <span class="cpv-chevron text-ocean-700 text-sm font-bold">▼</span>
             </button>
-            <p class="text-[11px] text-center text-ocean-700">
-              Instant confirmation ref + .ics calendar invite + WhatsApp desk handoff. No online card payment needed.
-            </p>
+            <div id="cpvStepBody2" class="hidden px-5 pb-5 space-y-4 border-t border-slate-100 pt-4">
+              <div class="rounded-xl bg-sky-50 border border-sky-200 px-3.5 py-2.5 text-[11px] text-ocean-800">
+                <strong class="text-[#12345C]">Walk-In Hours (Mon–Sat, 9:00 AM–1:00 PM):</strong> First come, first served for Tatkal, Newborn cases, Emergency Certificate (EC), Senior Citizens (60+), and Persons of Determination.
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cpvDateInput" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Preferred Appointment Date</label>
+                  <input id="cpvDateInput" type="date"
+                    class="w-full rounded-xl bg-white border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                </div>
+                <div>
+                  <label for="cpvVisitMode" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Assistance Mode</label>
+                  <select id="cpvVisitMode"
+                    class="w-full rounded-xl bg-white border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
+                    <option value="In-Centre Assisted Slot">Centre Visit (Form Ready)</option>
+                    <option value="Ascent Dubai Office Typing">Ascent Dubai Office Typing</option>
+                    <option value="UAE Doorstep Pickup & Drop-Off">UAE Doorstep Pickup &amp; Drop-Off</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-2">Available Time Slots (UAE Time)</p>
+                <div id="cpvSlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+              </div>
+              <div class="flex justify-between pt-2">
+                <button type="button" data-next="1" class="cpv-next-btn px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ocean-900 text-xs font-bold">← Back</button>
+                <button type="button" data-next="3" class="cpv-next-btn px-6 py-2.5 rounded-xl bg-[#12345C] hover:bg-[#0E294A] text-white text-xs sm:text-sm font-bold shadow-sm">Continue to Details →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: APPLICANT DETAILS -->
+          <div id="cpvStepCard3" class="rounded-2xl bg-white border border-sky-200 shadow-sm overflow-hidden">
+            <button type="button" data-toggle="3" class="cpv-acc-hdr w-full px-5 py-4 flex items-center justify-between text-left bg-white hover:bg-sky-50/40">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-slate-200 text-ocean-900 text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base text-ocean-900">Details</h3>
+                  <p id="cpvStep3Sub" class="text-[11px] text-ocean-700">0/1 applicants complete</p>
+                </div>
+              </div>
+              <span class="cpv-chevron text-ocean-700 text-sm font-bold">▼</span>
+            </button>
+            <div id="cpvStepBody3" class="hidden px-5 pb-5 space-y-4 border-t border-slate-100 pt-4">
+              <div id="cpvApplicantsWrap" class="space-y-4"></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-100">
+                <div>
+                  <label for="cpvContactPhone" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1">Primary Mobile / WhatsApp *</label>
+                  <input id="cpvContactPhone" type="tel" placeholder="+971 50 XXX XXXX"
+                    class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 text-xs sm:text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                </div>
+                <div>
+                  <label for="cpvContactEmail" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1">Email Address (Optional)</label>
+                  <input id="cpvContactEmail" type="email" placeholder="you@example.com"
+                    class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 text-xs sm:text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                </div>
+              </div>
+              <div class="flex justify-between pt-2">
+                <button type="button" data-next="2" class="cpv-next-btn px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ocean-900 text-xs font-bold">← Back</button>
+                <button type="button" data-next="4" class="cpv-next-btn px-6 py-2.5 rounded-xl bg-[#12345C] hover:bg-[#0E294A] text-white text-xs sm:text-sm font-bold shadow-sm">Review Fees →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: FEES & CONFIRM -->
+          <div id="cpvStepCard4" class="rounded-2xl bg-white border border-sky-200 shadow-sm overflow-hidden">
+            <button type="button" data-toggle="4" class="cpv-acc-hdr w-full px-5 py-4 flex items-center justify-between text-left bg-white hover:bg-sky-50/40">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-slate-200 text-ocean-900 text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base text-ocean-900">Fees</h3>
+                  <p class="text-[11px] text-ocean-700">Review indicative fees &amp; confirm slot</p>
+                </div>
+              </div>
+              <span class="cpv-chevron text-ocean-700 text-sm font-bold">▼</span>
+            </button>
+            <div id="cpvStepBody4" class="hidden px-5 pb-5 space-y-4 border-t border-slate-100 pt-4">
+              <div id="cpvFeeTable" class="rounded-xl bg-[#EFF8FF] border border-sky-200 p-4 space-y-2 text-xs sm:text-sm text-ocean-900"></div>
+              <p class="text-[11px] text-ocean-700">
+                Indicative fee estimate in AED. No online card charge today — Ascent Travel reviews your documents, prepares your forms, and confirms the official appointment slot with you directly.
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="button" data-next="3" class="cpv-next-btn px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ocean-900 text-xs font-bold">← Back</button>
+                <button type="button" id="cpvConfirmBtn"
+                  class="px-7 py-3 rounded-xl bg-gradient-to-r from-[#D80621] to-[#B91C1C] hover:from-[#B91C1C] hover:to-[#991B1B] text-white text-xs sm:text-sm font-bold shadow-md transition-all">
+                  Confirm Appointment Booking
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-      </form>
+
+        <!-- Right 4 Cols: Sticky Live Booking Summary Card -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 rounded-2xl bg-white border border-sky-200 shadow-md p-5 space-y-4">
+          <div class="flex items-start gap-3 pb-3 border-b border-slate-100">
+            <span class="w-9 h-9 rounded-xl bg-red-50 text-[#D80621] flex items-center justify-center shrink-0">
+              <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <h4 class="font-bold text-sm text-ocean-900">Confirm Your Booking</h4>
+              <p class="text-[11px] text-ocean-700">Review the details below and confirm your appointment.</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="flex items-start gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-red-50 text-[#D80621] flex items-center justify-center shrink-0 text-[11px] font-bold">C</span>
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Category</span>
+                <strong id="cpvSumCat" class="text-ocean-900">Passport</strong>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-red-50 text-[#D80621] flex items-center justify-center shrink-0 text-[11px] font-bold">S</span>
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Service</span>
+                <strong id="cpvSumSvc" class="text-ocean-900 leading-snug block">—</strong>
+                <span id="cpvSumMeta" class="text-[11px] text-ocean-700"></span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center shrink-0 text-[11px] font-bold">L</span>
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Centre</span>
+                <strong id="cpvSumCentre" class="text-ocean-900">Select a centre</strong>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 text-[11px] font-bold">T</span>
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Schedule</span>
+                <strong id="cpvSumSchedule" class="text-ocean-900">Not selected</strong>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-800 flex items-center justify-center shrink-0 text-[11px] font-bold">A</span>
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Applicants</span>
+                <strong id="cpvSumApps" class="text-ocean-900">Total: 1</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-ocean-700">Est. Total</span>
+            <span id="cpvSumTotal" class="font-serif text-xl font-bold text-[#12345C]">AED 0</span>
+          </div>
+          <p class="text-[10px] text-slate-500 leading-snug">
+            Booked via Ascent Travel &amp; Tourism concierge desk. Our team prepares your forms &amp; coordinates official ICAC submission.
+          </p>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <!-- Passport Renewal Confirmation Modal -->
+  <!-- Appointment Confirmation Modal -->
   <div id="prConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-sky-200 overflow-hidden">
       <div class="bg-gradient-to-r from-[#12345C] to-[#0284C7] px-6 py-5 text-white flex items-center justify-between">
@@ -1222,9 +1311,9 @@
       <div class="p-6 space-y-4">
         <div class="flex items-center justify-between rounded-2xl bg-[#EFF8FF] border border-sky-200 px-4 py-3">
           <span class="text-xs font-semibold text-ocean-700">Booking Reference</span>
-          <span id="prModalRef" class="font-mono text-base font-bold text-[#12345C]">ASC-PR-000000</span>
+          <span id="prModalRef" class="font-mono text-base font-bold text-[#12345C]">ASC-CPV-000000</span>
         </div>
-        <div id="prModalDetails" class="text-sm text-ocean-800 space-y-1.5"></div>
+        <div id="prModalDetails" class="text-xs sm:text-sm text-ocean-800 space-y-1.5"></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
           <button id="prDownloadIcsBtn" type="button"
             class="py-2.5 px-4 rounded-xl bg-white border-2 border-[#12345C] text-[#12345C] hover:bg-sky-50 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
@@ -4325,184 +4414,265 @@
     })();
 
     // =========================================================================
-    // 2. PASSPORT RENEWAL APPOINTMENT BOOKING SLOT
+    // 2. ASCENT CONSULAR & PASSPORT APPOINTMENT PORTAL (4-STEP WIZARD)
     // =========================================================================
-    (function initPassportRenewal() {
-      const CHECKLISTS = {
-        "India": {
-          est: "7–15 days (Tatkal: 3–5d)",
-          items: [
-            "Original current passport + front/back color copies",
-            "Valid UAE Residence Visa & Emirates ID (front/back)",
-            "Two recent white-background photos (51×51 mm)",
-            "Official portal registration on consularsevainuae.com (Alhind ICAC — we assist you)"
-          ]
-        },
-        "Pakistan": {
-          est: "10–25 days (Urgent: 5–8d)",
-          items: [
-            "Original expired/expiring passport + copy",
-            "Valid CNIC / NICOP original & color copy",
-            "Valid Emirates ID & UAE residence visa copy",
-            "Live biometric capture at Consulate (appointment assisted)"
-          ]
-        },
-        "Philippines": {
-          est: "4–6 weeks",
-          items: [
-            "Original current ePassport + bio-page photocopy",
-            "Confirmed DFA / Consulate Dubai appointment slip",
-            "Valid Emirates ID & UAE visa copy",
-            "Marriage certificate (if updating surname)"
-          ]
-        },
-        "Egypt": {
-          est: "3–6 weeks",
-          items: [
-            "Original passport + copy of photo & visa pages",
-            "Valid Egyptian National ID (original + copy)",
-            "3 recent white-background passport photos",
-            "Military service / student proof (if applicable)"
-          ]
-        },
-        "Bangladesh": {
-          est: "3–5 weeks",
-          items: [
-            "Original MRP / e-Passport + bio-page copy",
-            "Bangladesh NID / Birth Registration copy",
-            "Valid Emirates ID & UAE residence visa",
-            "Online e-Passport registration printout"
-          ]
-        },
-        "Sri Lanka": {
-          est: "4–8 weeks",
-          items: [
-            "Original passport + photocopies",
-            "Original Birth Certificate & Sri Lankan NIC copy",
-            "Valid Emirates ID & UAE residence visa",
-            "Dual citizenship certificate (if applicable)"
-          ]
-        },
-        "Nepal": {
-          est: "3–6 weeks",
-          items: [
-            "Original passport + citizenship certificate copy",
-            "Valid National ID (NIN) registration number",
-            "Valid Emirates ID & UAE residence visa",
-            "Pre-enrollment appointment slip (assisted by Ascent)"
-          ]
-        },
-        "United Kingdom": {
-          est: "3–6 weeks",
-          items: [
-            "Original current British passport (do not cut corners)",
-            "Digital passport photo meeting HMPO rules",
-            "Proof of UAE address (Ejari / utility bill)",
-            "Courier dispatch & tracking included"
-          ]
-        },
-        "United States": {
-          est: "4–6 weeks",
-          items: [
-            "Original current US passport (DS-82 / DS-11)",
-            "One 2×2 inch white-background photo",
-            "Valid Emirates ID copy",
-            "Consulate interview / courier drop-off coordination"
-          ]
-        },
-        "Canada": {
-          est: "4–8 weeks",
-          items: [
-            "Original Canadian passport + guarantor details",
-            "Two identical signed passport photos (50×70 mm)",
-            "Completed PPTC renewal form (reviewed by Ascent)",
-            "Valid UAE residence visa copy"
-          ]
-        },
-        "UAE": {
-          est: "1–3 working days",
-          items: [
-            "Original Emirates ID & current UAE passport",
-            "Digital UAE Pass / ICP login verification",
-            "White-background digital photo",
-            "Express delivery via Empost / courier"
-          ]
-        },
-        "Other": {
-          est: "Varies by Embassy",
-          items: [
-            "Original passport + valid UAE residence visa",
-            "Emirates ID copy (front & back)",
-            "2–4 recent white-background photographs",
-            "Embassy-specific forms prepared by Ascent desk"
-          ]
-        }
+    (function initConsularPortal() {
+      const CATEGORIES = {
+        "Passport": [
+          { name: "Renewal / Re-issue of Passport for Adults - (36 Pages)", fee: 285, svc: 45 },
+          { name: "Renewal / Re-issue of Passport for Adults - (60 Pages)", fee: 380, svc: 45 },
+          { name: "Newborn / Minor Passport Issue & Re-issue", fee: 190, svc: 45 },
+          { name: "Lost / Damaged Passport Replacement", fee: 570, svc: 65 },
+          { name: "Emergency Certificate (EC)", fee: 75, svc: 40 }
+        ],
+        "Visa": [
+          { name: "Tourist Visa (e-Visa / Sticker Assistance)", fee: 220, svc: 55 },
+          { name: "Business / Entry Visa Application", fee: 390, svc: 65 },
+          { name: "Medical / Conference Visa", fee: 310, svc: 55 }
+        ],
+        "Attestation": [
+          { name: "Educational Certificate Attestation", fee: 110, svc: 40 },
+          { name: "Marriage / Birth Certificate Attestation", fee: 110, svc: 40 },
+          { name: "Commercial / Power of Attorney Attestation", fee: 215, svc: 55 }
+        ],
+        "OCI": [
+          { name: "New OCI Card Application", fee: 1015, svc: 95 },
+          { name: "OCI Miscellaneous / Re-issue Service", fee: 120, svc: 60 }
+        ],
+        "Passport Misc": [
+          { name: "Police Clearance Certificate (PCC)", fee: 105, svc: 45 },
+          { name: "Change of Address / Spouse Name Addition", fee: 285, svc: 45 },
+          { name: "Life Certificate / Birth Registration", fee: 85, svc: 35 }
+        ]
       };
 
+      const CENTRES = [
+        { id: "abudhabi-aldanah", name: "Abu Dhabi - Al Danah", addr: "Al Ghaith Tower, 1205 Hamdan Bin Mohammed St, Al Danah, Zone 1", dates: "" },
+        { id: "abudhabi-badazayed", name: "Abu Dhabi - Bada Zayed", addr: "Alhind Global Services LLC ICAC, Madinat Zayed, Abu Dhabi", dates: "" },
+        { id: "abudhabi-ghayathi", name: "Abu Dhabi - Ghayathi", addr: "Shop G15, 16 Alhind Global Services, Ghayathi Mall, Abu Dhabi", dates: "18 Dec, 22 Dec" },
+        { id: "ajman-aljurf", name: "Ajman - Al Jurf", addr: "Ajman Indian Association, MBR Rd, Al Jerf Industrial 3, Ajman", dates: "19 Dec, 23 Dec" },
+        { id: "al-ain", name: "Al Ain", addr: "Al Hind Indian Social Service Centre, Bldg 14, St 1, Al Khibeesi", dates: "" },
+        { id: "al-fujairah", name: "Al Fujairah", addr: "Al Hind Indian Social Club, Al Faseel, Fujairah", dates: "" },
+        { id: "dubai-burdubai", name: "Dubai - Bur Dubai", addr: "UW Mall Al Mankhool, Khalid Bin Al Waleed Rd, 317-11B St, Dubai", dates: "18 Dec, 19 Dec" },
+        { id: "kalba", name: "Kalba", addr: "Indian Social and Cultural Club, Kalba, Sharjah", dates: "" },
+        { id: "khor-fakkan", name: "Khor Fakkan", addr: "Room 203, Bridi 670 Zarouni Bldg, Shk Khalid Rd, Sharjah", dates: "" },
+        { id: "rak", name: "Ras Al Khaimah", addr: "Indian Relief Committee, Al Mamourah Rd, Ras Al Khaimah", dates: "" },
+        { id: "sharjah-rolla", name: "Sharjah - Rolla", addr: "Sharjah Indian Assoc. Bldg, Al Estiqlal St, Al Manakh, Sharjah", dates: "20 Dec, 22 Dec" },
+        { id: "uaq", name: "Umm Al Quwain", addr: "Alhind CPV Office, Indian Assoc. Compound, Al Ramlah 2, UAQ", dates: "" }
+      ];
+
       const SLOTS = [
-        { time: "09:30 AM", period: "Morning", left: 3 },
-        { time: "10:30 AM", period: "Morning", left: 2 },
+        { time: "09:00 AM", period: "Morning", left: 3 },
+        { time: "10:15 AM", period: "Morning", left: 2 },
         { time: "11:30 AM", period: "Morning", left: 4 },
         { time: "01:00 PM", period: "Afternoon", left: 3 },
         { time: "02:30 PM", period: "Afternoon", left: 1 },
         { time: "03:45 PM", period: "Afternoon", left: 4 },
         { time: "05:00 PM", period: "Evening", left: 2 },
         { time: "06:15 PM", period: "Evening", left: 3 },
-        { time: "07:30 PM", period: "Evening", left: 2 }
+        { time: "07:15 PM", period: "Evening", left: 2 }
       ];
 
-      let selectedSlot = "";
-      let lastBooking = null;
+      const catTabs = document.getElementById('cpvCatTabs');
+      const svcSel = document.getElementById('cpvServiceSelect');
+      const ageSel = document.getElementById('cpvAgeSelect');
+      const bookSel = document.getElementById('cpvBookletSelect');
+      const tatkalBtn = document.getElementById('cpvTatkalToggle');
+      const tatkalDot = document.getElementById('cpvTatkalDot');
+      const appMinus = document.getElementById('cpvAppMinus');
+      const appPlus = document.getElementById('cpvAppPlus');
+      const appCountEl = document.getElementById('cpvAppCount');
+      const centresGrid = document.getElementById('cpvCentresGrid');
+      const dateInput = document.getElementById('cpvDateInput');
+      const modeSel = document.getElementById('cpvVisitMode');
+      const slotsGrid = document.getElementById('cpvSlotsGrid');
+      const applicantsWrap = document.getElementById('cpvApplicantsWrap');
+      const feeTable = document.getElementById('cpvFeeTable');
+      const confirmBtn = document.getElementById('cpvConfirmBtn');
+      if (!catTabs || !centresGrid) return;
 
-      const countryEl = document.getElementById('prCountry');
-      const serviceEl = document.getElementById('prService');
-      const dateEl = document.getElementById('prDate');
-      const applicantsEl = document.getElementById('prApplicants');
-      const modeEl = document.getElementById('prMode');
-      const slotsWrap = document.getElementById('prTimeSlots');
-      const form = document.getElementById('passportRenewalForm');
-      if (!form || !slotsWrap) return;
+      const state = {
+        step: 1,
+        cat: "Passport",
+        svcIndex: 0,
+        tatkal: false,
+        applicants: 1,
+        centreId: "dubai-burdubai",
+        date: "",
+        slot: "",
+        lastBooking: null
+      };
 
-      // Default date = tomorrow
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
-      const isoToday = new Date().toISOString().split('T')[0];
-      const isoTomorrow = tomorrow.toISOString().split('T')[0];
-      dateEl.min = isoToday;
-      dateEl.value = isoTomorrow;
-      document.getElementById('prSummaryDate').textContent = isoTomorrow;
+      dateInput.min = new Date().toISOString().split('T')[0];
+      dateInput.value = tomorrow.toISOString().split('T')[0];
+      state.date = dateInput.value;
 
-      function renderChecklist() {
-        const c = countryEl.value;
-        const info = CHECKLISTS[c] || CHECKLISTS["Other"];
-        document.getElementById('prChecklistTitle').textContent = `${c} Passport Renewal`;
-        document.getElementById('prEstTime').textContent = info.est;
-        document.getElementById('prChecklistItems').innerHTML = info.items.map(item =>
-          `<li class="flex items-start gap-2"><span class="mt-1 w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span><span>${item}</span></li>`
-        ).join('');
+      function setStep(n) {
+        state.step = n;
+        for (let i = 1; i <= 4; i++) {
+          const body = document.getElementById(`cpvStepBody${i}`);
+          const card = document.getElementById(`cpvStepCard${i}`);
+          const chev = card.querySelector('.cpv-chevron');
+          const numBadge = card.querySelector('.cpv-acc-hdr > div > span');
+          const stepBtn = document.querySelector(`.cpv-step-btn[data-step="${i}"]`);
+          const open = i === n;
+          body.classList.toggle('hidden', !open);
+          card.classList.toggle('border-2', open);
+          card.classList.toggle('border-[#D80621]/70', open);
+          card.classList.toggle('border', !open);
+          card.classList.toggle('border-sky-200', !open);
+          if (chev) chev.textContent = open ? '▲' : '▼';
+          if (numBadge) {
+            numBadge.className = open
+              ? 'w-7 h-7 rounded-full bg-[#D80621] text-white text-xs font-bold flex items-center justify-center shrink-0'
+              : (i < n
+                ? 'w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0'
+                : 'w-7 h-7 rounded-full bg-slate-200 text-ocean-900 text-xs font-bold flex items-center justify-center shrink-0');
+          }
+          if (stepBtn) {
+            const sn = stepBtn.querySelector('.cpv-step-num');
+            const sl = stepBtn.querySelector('.cpv-step-lbl');
+            sn.className = open
+              ? 'cpv-step-num w-8 h-8 rounded-full bg-[#D80621] text-white text-xs font-bold flex items-center justify-center shadow-sm'
+              : (i < n
+                ? 'cpv-step-num w-8 h-8 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center'
+                : 'cpv-step-num w-8 h-8 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center');
+            sl.className = open
+              ? 'cpv-step-lbl text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#D80621]'
+              : 'cpv-step-lbl text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500';
+          }
+        }
+        updateSummary();
+      }
+
+      function renderCats() {
+        catTabs.innerHTML = Object.keys(CATEGORIES).map(c => {
+          const active = c === state.cat;
+          return `<button type="button" data-cat="${c}" class="cpv-cat-btn px-4 py-2 rounded-xl text-xs font-bold border-2 transition-all ${
+            active
+              ? 'bg-red-50 border-[#D80621] text-[#D80621]'
+              : 'bg-white border-slate-200 hover:border-sky-300 text-ocean-900'
+          }">${c}</button>`;
+        }).join('');
+        catTabs.querySelectorAll('.cpv-cat-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.cat = b.dataset.cat;
+            state.svcIndex = 0;
+            renderCats();
+            renderServices();
+            updateSummary();
+          });
+        });
+      }
+
+      function renderServices() {
+        const list = CATEGORIES[state.cat];
+        svcSel.innerHTML = list.map((s, idx) => `<option value="${idx}">${s.name}</option>`).join('');
+        svcSel.value = String(state.svcIndex);
+      }
+
+      function renderCentres() {
+        centresGrid.innerHTML = CENTRES.map(c => {
+          const active = c.id === state.centreId;
+          const hasDates = !!c.dates;
+          return `<button type="button" data-cid="${c.id}" class="cpv-centre-btn text-left p-3 rounded-xl border-2 transition-all ${
+            active
+              ? 'bg-emerald-50/70 border-emerald-500 shadow-sm'
+              : (hasDates ? 'bg-emerald-50/20 border-emerald-200 hover:border-emerald-400' : 'bg-white border-red-200/80 hover:border-red-300')
+          }">
+            <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-500">CENTRE</span>
+            <strong class="block text-xs font-bold text-ocean-900 mt-0.5">${c.name}</strong>
+            <span class="block text-[10px] text-slate-600 mt-1 leading-snug">${c.addr}</span>
+            ${hasDates ? `<span class="inline-block mt-1.5 text-[10px] font-bold text-emerald-700">${c.dates}</span>` : ''}
+          </button>`;
+        }).join('');
+        centresGrid.querySelectorAll('.cpv-centre-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.centreId = b.dataset.cid;
+            renderCentres();
+            updateSummary();
+          });
+        });
       }
 
       function renderSlots() {
-        slotsWrap.innerHTML = SLOTS.map(s => {
-          const active = selectedSlot === s.time;
-          return `<button type="button" data-slot="${s.time}"
-            class="pr-slot-btn rounded-xl border-2 px-3 py-2.5 text-left transition-all ${
-              active
-                ? 'bg-[#12345C] border-[#12345C] text-white shadow-md'
-                : 'bg-white border-sky-200 hover:border-sky-400 text-ocean-900'
-            }">
-            <span class="block text-xs sm:text-sm font-bold">${s.time}</span>
+        slotsGrid.innerHTML = SLOTS.map(s => {
+          const active = state.slot === s.time;
+          return `<button type="button" data-slot="${s.time}" class="cpv-slot-btn rounded-xl border-2 px-3 py-2 text-left transition-all ${
+            active ? 'bg-[#12345C] border-[#12345C] text-white shadow-sm' : 'bg-white border-sky-200 hover:border-sky-400 text-ocean-900'
+          }">
+            <span class="block text-xs font-bold">${s.time}</span>
             <span class="block text-[10px] ${active ? 'text-sky-200' : 'text-emerald-700 font-semibold'}">${s.period} · ${s.left} left</span>
           </button>`;
         }).join('');
-        slotsWrap.querySelectorAll('.pr-slot-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            selectedSlot = btn.getAttribute('data-slot');
-            document.getElementById('prSelectedSlotBadge').textContent = selectedSlot;
-            document.getElementById('prSummarySlot').textContent = selectedSlot;
+        slotsGrid.querySelectorAll('.cpv-slot-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.slot = b.dataset.slot;
             renderSlots();
+            updateSummary();
           });
         });
+      }
+
+      function renderApplicants() {
+        let htmlStr = '';
+        for (let i = 1; i <= state.applicants; i++) {
+          htmlStr += `
+            <div class="rounded-xl bg-[#EFF8FF]/70 border border-sky-200 p-3.5 space-y-2.5">
+              <p class="text-xs font-bold text-[#12345C]">Applicant ${i}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input type="text" data-app-field="name" data-app-idx="${i}" placeholder="Full Name (as per passport) *"
+                  class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                <input type="text" data-app-field="passport" data-app-idx="${i}" placeholder="Current Passport No. *"
+                  class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                <input type="date" data-app-field="expiry" data-app-idx="${i}" title="Passport Expiry Date"
+                  class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+              </div>
+            </div>`;
+        }
+        applicantsWrap.innerHTML = htmlStr;
+        applicantsWrap.querySelectorAll('.cpv-app-inp').forEach(inp => inp.addEventListener('input', updateSummary));
+      }
+
+      function getCompletedApplicants() {
+        let done = 0;
+        for (let i = 1; i <= state.applicants; i++) {
+          const name = applicantsWrap.querySelector(`[data-app-field="name"][data-app-idx="${i}"]`)?.value.trim();
+          const pass = applicantsWrap.querySelector(`[data-app-field="passport"][data-app-idx="${i}"]`)?.value.trim();
+          if (name && pass) done++;
+        }
+        return done;
+      }
+
+      function updateSummary() {
+        const svc = CATEGORIES[state.cat][state.svcIndex] || CATEGORIES[state.cat][0];
+        const centre = CENTRES.find(c => c.id === state.centreId);
+        const tatkalFee = state.tatkal ? 550 : 0;
+        const unitTotal = svc.fee + svc.svc + tatkalFee;
+        const grandTotal = unitTotal * state.applicants;
+
+        document.getElementById('cpvStep1Sub').textContent = `1 Service · ${state.applicants} Applicant${state.applicants > 1 ? 's' : ''}`;
+        document.getElementById('cpvStep2Sub').textContent = state.slot ? `${state.date} · ${state.slot}` : 'Pick a date and time slot';
+        document.getElementById('cpvStep3Sub').textContent = `${getCompletedApplicants()}/${state.applicants} applicants complete`;
+
+        document.getElementById('cpvSumCat').textContent = state.cat;
+        document.getElementById('cpvSumSvc').textContent = svc.name;
+        document.getElementById('cpvSumMeta').textContent = `${ageSel.value} · ${bookSel.value}${state.tatkal ? ' · ⚡ Tatkal' : ''}`;
+        document.getElementById('cpvSumCentre').textContent = centre ? centre.name : 'Select a centre';
+        document.getElementById('cpvSumSchedule').textContent = state.slot ? `${state.date} at ${state.slot}` : 'Not selected';
+        document.getElementById('cpvSumApps').textContent = `Total: ${state.applicants}`;
+        document.getElementById('cpvSumTotal').textContent = `AED ${grandTotal.toLocaleString()}`;
+
+        feeTable.innerHTML = `
+          <div class="flex justify-between"><span>Consular / Base Fee (${state.applicants}× AED ${svc.fee})</span><strong>AED ${(svc.fee * state.applicants).toLocaleString()}</strong></div>
+          <div class="flex justify-between"><span>Ascent Typing &amp; Concierge Fee (${state.applicants}× AED ${svc.svc})</span><strong>AED ${(svc.svc * state.applicants).toLocaleString()}</strong></div>
+          ${state.tatkal ? `<div class="flex justify-between text-[#D80621]"><span>Tatkal Express Surcharge (${state.applicants}× AED 550)</span><strong>AED ${(550 * state.applicants).toLocaleString()}</strong></div>` : ''}
+          <div class="flex justify-between pt-2 border-t border-sky-200 text-sm sm:text-base font-bold text-[#12345C]">
+            <span>Estimated Total (Pay at Desk/Centre)</span><span>AED ${grandTotal.toLocaleString()}</span>
+          </div>
+        `;
       }
 
       function loadSavedBadge() {
@@ -4510,71 +4680,94 @@
           const saved = JSON.parse(localStorage.getItem('ascent_pr_last') || 'null');
           if (saved && saved.ref) {
             document.getElementById('prActiveBadge').classList.remove('hidden');
-            document.getElementById('prActiveBadgeText').textContent = `${saved.ref} · ${saved.country} (${saved.date}, ${saved.slot})`;
+            document.getElementById('prActiveBadgeText').textContent = `${saved.ref} · ${saved.centre} (${saved.date}, ${saved.slot})`;
           }
         } catch (e) {}
       }
 
-      const toggleCentresBtn = document.getElementById('toggleIcacCentresBtn');
-      const centresGrid = document.getElementById('icacCentresGrid');
-      if (toggleCentresBtn && centresGrid) {
-        toggleCentresBtn.addEventListener('click', () => {
-          centresGrid.classList.toggle('hidden');
-          toggleCentresBtn.textContent = centresGrid.classList.contains('hidden')
-            ? 'View All 12 UAE Centres'
-            : 'Hide 12 UAE Centres';
-        });
-      }
-      function syncIcacVisibility() {
-        const row = document.getElementById('prIcacRow');
-        if (row) row.classList.toggle('hidden', countryEl.value !== 'India');
-      }
-      countryEl.addEventListener('change', () => { renderChecklist(); syncIcacVisibility(); });
-      syncIcacVisibility();
-      dateEl.addEventListener('change', () => {
-        document.getElementById('prSummaryDate').textContent = dateEl.value || '—';
-      });
-      modeEl.addEventListener('change', () => {
-        document.getElementById('prSummaryMode').textContent = modeEl.value;
+      // Wire events
+      document.querySelectorAll('.cpv-acc-hdr').forEach(btn => btn.addEventListener('click', () => setStep(Number(btn.dataset.toggle))));
+      document.querySelectorAll('.cpv-step-btn').forEach(btn => btn.addEventListener('click', () => setStep(Number(btn.dataset.step))));
+      document.querySelectorAll('.cpv-next-btn').forEach(btn => btn.addEventListener('click', () => setStep(Number(btn.dataset.next))));
+
+      svcSel.addEventListener('change', () => { state.svcIndex = Number(svcSel.value); updateSummary(); });
+      ageSel.addEventListener('change', updateSummary);
+      bookSel.addEventListener('change', updateSummary);
+      dateInput.addEventListener('change', () => { state.date = dateInput.value; updateSummary(); });
+      modeSel.addEventListener('change', updateSummary);
+
+      tatkalBtn.addEventListener('click', () => {
+        state.tatkal = !state.tatkal;
+        tatkalBtn.className = state.tatkal
+          ? 'inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-[#D80621] bg-red-50 text-xs font-bold text-[#D80621] transition-all'
+          : 'inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-slate-300 bg-white text-xs font-bold text-ocean-900 transition-all';
+        tatkalDot.className = state.tatkal
+          ? 'w-3.5 h-3.5 rounded-full bg-[#D80621] border-2 border-[#D80621] inline-block'
+          : 'w-3.5 h-3.5 rounded-full border-2 border-slate-400 inline-block';
+        updateSummary();
       });
 
-      renderChecklist();
-      renderSlots();
-      loadSavedBadge();
+      appMinus.addEventListener('click', () => {
+        if (state.applicants > 1) {
+          state.applicants--;
+          appCountEl.textContent = state.applicants;
+          renderApplicants();
+          updateSummary();
+        }
+      });
+      appPlus.addEventListener('click', () => {
+        if (state.applicants < 4) {
+          state.applicants++;
+          appCountEl.textContent = state.applicants;
+          renderApplicants();
+          updateSummary();
+        } else if (typeof showToast === 'function') {
+          showToast('Maximum 4 applicants allowed per appointment.');
+        }
+      });
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!selectedSlot) {
-          if (typeof showToast === 'function') showToast('Please select an available time slot first.');
+      confirmBtn.addEventListener('click', () => {
+        if (!state.slot) {
+          if (typeof showToast === 'function') showToast('Please pick a date and time slot in Step 2.');
+          setStep(2);
           return;
         }
-        const ref = 'ASC-PR-' + Math.floor(100000 + Math.random() * 900000);
-        lastBooking = {
-          ref,
-          country: countryEl.value,
-          service: serviceEl.value,
-          date: dateEl.value,
-          slot: selectedSlot,
-          applicants: applicantsEl.value,
-          mode: modeEl.value,
-          centre: document.getElementById('prCentre')?.value || '',
-          booklet: document.getElementById('prBooklet')?.value || '',
-          name: document.getElementById('prFullName').value.trim(),
-          phone: document.getElementById('prPhone').value.trim(),
-          email: document.getElementById('prEmail').value.trim()
+        const phone = document.getElementById('cpvContactPhone').value.trim();
+        if (!phone) {
+          if (typeof showToast === 'function') showToast('Please enter your mobile / WhatsApp number in Step 3.');
+          setStep(3);
+          return;
+        }
+        const applicantsList = [];
+        for (let i = 1; i <= state.applicants; i++) {
+          applicantsList.push({
+            name: applicantsWrap.querySelector(`[data-app-field="name"][data-app-idx="${i}"]`)?.value.trim() || `Applicant ${i}`,
+            passport: applicantsWrap.querySelector(`[data-app-field="passport"][data-app-idx="${i}"]`)?.value.trim() || 'Pending'
+          });
+        }
+        const svc = CATEGORIES[state.cat][state.svcIndex];
+        const centre = CENTRES.find(c => c.id === state.centreId);
+        const total = (svc.fee + svc.svc + (state.tatkal ? 550 : 0)) * state.applicants;
+        const ref = 'ASC-CPV-' + Math.floor(100000 + Math.random() * 900000);
+        state.lastBooking = {
+          ref, cat: state.cat, service: svc.name, age: ageSel.value, booklet: bookSel.value,
+          tatkal: state.tatkal, centre: centre.name, date: state.date, slot: state.slot,
+          mode: modeSel.value, applicants: state.applicants, list: applicantsList,
+          phone, email: document.getElementById('cpvContactEmail').value.trim(), total
         };
-        try { localStorage.setItem('ascent_pr_last', JSON.stringify(lastBooking)); } catch (err) {}
+        try { localStorage.setItem('ascent_pr_last', JSON.stringify(state.lastBooking)); } catch (e) {}
         loadSavedBadge();
 
         document.getElementById('prModalRef').textContent = ref;
         document.getElementById('prModalDetails').innerHTML = `
-          <p><strong>Applicant:</strong> ${lastBooking.name} (${lastBooking.applicants})</p>
-          <p><strong>Passport / Service:</strong> ${lastBooking.country} — ${lastBooking.service}</p>
-          <p><strong>Date &amp; Slot:</strong> ${lastBooking.date} at ${lastBooking.slot} (UAE Time)</p>
-          <p><strong>Mode:</strong> ${lastBooking.mode}</p>${lastBooking.country === 'India' ? `<p><strong>ICAC Centre:</strong> ${lastBooking.centre} · ${lastBooking.booklet}</p>` : ''}
-          <p><strong>Contact:</strong> ${lastBooking.phone}</p>
+          <p><strong>Service:</strong> ${state.cat} — ${svc.name}</p>
+          <p><strong>Options:</strong> ${ageSel.value} · ${bookSel.value}${state.tatkal ? ' · ⚡ Tatkal' : ''}</p>
+          <p><strong>Centre:</strong> ${centre.name}</p>
+          <p><strong>Schedule:</strong> ${state.date} at ${state.slot} (${modeSel.value})</p>
+          <p><strong>Applicants (${state.applicants}):</strong> ${applicantsList.map(a => `${a.name} (${a.passport})`).join(', ')}</p>
+          <p><strong>Est. Total:</strong> AED ${total.toLocaleString()}</p>
         `;
-        const waMsg = `Hello Ascent Travel & Tourism, I booked a Passport Renewal Slot.\nRef: ${ref}\nName: ${lastBooking.name}\nCountry: ${lastBooking.country}\nService: ${lastBooking.service}\nDate: ${lastBooking.date} at ${lastBooking.slot}\nApplicants: ${lastBooking.applicants}\nMode: ${lastBooking.mode}${lastBooking.country === 'India' ? '\nICAC Centre: ' + lastBooking.centre + ' (' + lastBooking.booklet + ')' : ''}\nPhone: ${lastBooking.phone}`;
+        const waMsg = `Hello Ascent Travel & Tourism, I booked a Consular/Passport Appointment.\nRef: ${ref}\nCategory: ${state.cat}\nService: ${svc.name}\nOptions: ${ageSel.value}, ${bookSel.value}${state.tatkal ? ', TATKAL' : ''}\nCentre: ${centre.name}\nDate & Slot: ${state.date} at ${state.slot}\nMode: ${modeSel.value}\nApplicants: ${applicantsList.map(a => `${a.name} (${a.passport})`).join(' | ')}\nEst. Total: AED ${total.toLocaleString()}\nPhone: ${phone}`;
         document.getElementById('prWhatsappConfirmLink').href = `https://wa.me/971503426943?text=${encodeURIComponent(waMsg)}`;
         document.getElementById('prConfirmModal').classList.remove('hidden');
       });
@@ -4584,35 +4777,38 @@
       });
 
       document.getElementById('prDownloadIcsBtn').addEventListener('click', () => {
-        if (!lastBooking) return;
-        const dClean = lastBooking.date.replace(/-/g, '');
-        const [timePart, ampm] = lastBooking.slot.split(' ');
+        const b = state.lastBooking;
+        if (!b) return;
+        const dClean = b.date.replace(/-/g, '');
+        const [timePart, ampm] = b.slot.split(' ');
         let [hh, mm] = timePart.split(':').map(Number);
         if (ampm === 'PM' && hh !== 12) hh += 12;
         if (ampm === 'AM' && hh === 12) hh = 0;
         const pad = n => String(n).padStart(2, '0');
-        const dtStart = `${dClean}T${pad(hh)}${pad(mm)}00`;
-        const dtEnd = `${dClean}T${pad(Math.min(23, hh + 1))}${pad(mm)}00`;
         const ics = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//Ascent Travel & Tourism//Passport Desk//EN',
+          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ascent Travel & Tourism//Consular Portal//EN',
           'BEGIN:VEVENT',
-          `UID:${lastBooking.ref}@ascenttraveldxb`,
-          `DTSTART:${dtStart}`,
-          `DTEND:${dtEnd}`,
-          `SUMMARY:Passport Renewal (${lastBooking.country}) - ${lastBooking.ref}`,
-          `DESCRIPTION:Service: ${lastBooking.service} | Mode: ${lastBooking.mode} | Applicants: ${lastBooking.applicants}`,
-          'LOCATION:Ascent Travel & Tourism, Dubai, UAE',
-          'END:VEVENT',
-          'END:VCALENDAR'
+          `UID:${b.ref}@ascenttraveldxb`,
+          `DTSTART:${dClean}T${pad(hh)}${pad(mm)}00`,
+          `DTEND:${dClean}T${pad(Math.min(23, hh + 1))}${pad(mm)}00`,
+          `SUMMARY:${b.cat}: ${b.centre} (${b.ref})`,
+          `DESCRIPTION:Service: ${b.service} | Applicants: ${b.applicants} | Est. AED ${b.total}`,
+          `LOCATION:${b.centre}, UAE`,
+          'END:VEVENT', 'END:VCALENDAR'
         ].join('\r\n');
-        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `${lastBooking.ref}.ics`;
+        a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+        a.download = `${b.ref}.ics`;
         a.click();
       });
+
+      renderCats();
+      renderServices();
+      renderCentres();
+      renderSlots();
+      renderApplicants();
+      loadSavedBadge();
+      setStep(1);
     })();
 
     // =========================================================================
