@@ -1222,7 +1222,7 @@
             <div id="cpvStepBody4" class="hidden px-5 pb-5 space-y-4 border-t border-slate-100 pt-4">
               <div id="cpvFeeTable" class="rounded-xl bg-[#EFF8FF] border border-sky-200 p-4 space-y-2 text-xs sm:text-sm text-ocean-900"></div>
               <p class="text-[11px] text-ocean-700">
-                Indicative fee estimate in AED. No online card charge today — Ascent Travel reviews your documents, prepares your forms, and confirms the official appointment slot with you directly.
+                To confirm your appointment slot, only Ascent Travel's flat AED 30.00 service charge per applicant is payable at booking. The remaining official fee is paid directly at the Consulate / ICAC Centre.
               </p>
               <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <button type="button" data-next="3" class="cpv-next-btn px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ocean-900 text-xs font-bold">← Back</button>
@@ -1287,8 +1287,8 @@
           </div>
 
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-bold text-ocean-700">Est. Total</span>
-            <span id="cpvSumTotal" class="font-serif text-xl font-bold text-[#12345C]">AED 0</span>
+            <span class="text-xs font-bold text-ocean-700">Pay Now (Ascent)</span>
+            <span id="cpvSumTotal" class="font-serif text-lg font-bold text-emerald-700 whitespace-nowrap">AED 30.00</span>
           </div>
           <p class="text-[10px] text-slate-500 leading-snug">
             Booked via Ascent Travel &amp; Tourism concierge desk. Our team prepares your forms &amp; coordinates official ICAC submission.
@@ -4419,7 +4419,7 @@
     (function initConsularPortal() {
       const CATEGORIES = {
         "Passport": [
-          { name: "Renewal / Re-issue of Passport for Adults - (36 Pages)", fee: 285, svc: 30 },
+          { name: "Renewal / Re-issue of Passport for Adults - (36 Pages)", govFee: 450, icwf: 8, icacSvc: 19, fee: 477, svc: 30, exact: true },
           { name: "Renewal / Re-issue of Passport for Adults - (60 Pages)", fee: 380, svc: 30 },
           { name: "Newborn / Minor Passport Issue & Re-issue", fee: 190, svc: 30 },
           { name: "Lost / Damaged Passport Replacement", fee: 570, svc: 30 },
@@ -4650,32 +4650,59 @@
         const svc = CATEGORIES[state.cat][state.svcIndex] || CATEGORIES[state.cat][0];
         const centre = CENTRES.find(c => c.id === state.centreId);
         const tatkalFee = state.tatkal ? 550 : 0;
-        const unitTotal = svc.fee + svc.svc + tatkalFee;
-        const grandTotal = unitTotal * state.applicants;
+        const n = state.applicants;
+        const ascentDueNow = 30 * n;
+        const centreUnitFee = svc.fee + tatkalFee;
+        const centreTotal = centreUnitFee * n;
+        const grandTotal = centreTotal + ascentDueNow;
 
-        document.getElementById('cpvStep1Sub').textContent = `1 Service · ${state.applicants} Applicant${state.applicants > 1 ? 's' : ''}`;
+        document.getElementById('cpvStep1Sub').textContent = `1 Service · ${n} Applicant${n > 1 ? 's' : ''}`;
         document.getElementById('cpvStep2Sub').textContent = state.slot ? `${state.date} · ${state.slot}` : 'Pick a date and time slot';
-        document.getElementById('cpvStep3Sub').textContent = `${getCompletedApplicants()}/${state.applicants} applicants complete`;
+        document.getElementById('cpvStep3Sub').textContent = `${getCompletedApplicants()}/${n} applicants complete`;
 
         document.getElementById('cpvSumCat').textContent = state.cat;
         document.getElementById('cpvSumSvc').textContent = svc.name;
         document.getElementById('cpvSumMeta').textContent = `${ageSel.value} · ${bookSel.value}${state.tatkal ? ' · ⚡ Tatkal' : ''}`;
         document.getElementById('cpvSumCentre').textContent = centre ? centre.name : 'Select a centre';
         document.getElementById('cpvSumSchedule').textContent = state.slot ? `${state.date} at ${state.slot}` : 'Not selected';
-        document.getElementById('cpvSumApps').textContent = `Total: ${state.applicants}`;
-        document.getElementById('cpvSumTotal').textContent = `AED ${grandTotal.toLocaleString()}`;
+        document.getElementById('cpvSumApps').textContent = `Total: ${n}`;
+        document.getElementById('cpvSumTotal').textContent = `AED ${ascentDueNow.toFixed(2)}`;
+
+        const breakdownRows = svc.exact ? `
+          <div class="flex justify-between"><span>Government fee (${n}× AED ${svc.govFee.toFixed(2)})</span><strong>AED ${(svc.govFee * n).toFixed(2)}</strong></div>
+          <div class="flex justify-between"><span>ICWF fee (${n}× AED ${svc.icwf.toFixed(2)})</span><strong>AED ${(svc.icwf * n).toFixed(2)}</strong></div>
+          <div class="flex justify-between"><span>ICAC Service charge (incl. VAT) (${n}× AED ${svc.icacSvc.toFixed(2)})</span><strong>AED ${(svc.icacSvc * n).toFixed(2)}</strong></div>
+        ` : `
+          <div class="flex justify-between"><span>Indicative Consular / ICAC Fee (${n}× AED ${svc.fee.toFixed(2)})*</span><strong>AED ${(svc.fee * n).toFixed(2)}</strong></div>
+        `;
 
         feeTable.innerHTML = `
-          <div class="flex justify-between"><span>Consular / Base Fee (${state.applicants}× AED ${svc.fee})</span><strong>AED ${(svc.fee * state.applicants).toLocaleString()}</strong></div>
-          <div class="flex justify-between"><span>Ascent Service Charge (Flat AED 30) (${state.applicants}× AED ${svc.svc})</span><strong>AED ${(svc.svc * state.applicants).toLocaleString()}</strong></div>
-          ${state.tatkal ? `<div class="flex justify-between text-[#D80621]"><span>Tatkal Express Surcharge (${state.applicants}× AED 550)</span><strong>AED ${(550 * state.applicants).toLocaleString()}</strong></div>` : ''}
-          <div class="flex justify-between pt-2 border-t border-sky-200 text-sm sm:text-base font-bold text-[#12345C]">
-            <span>Estimated Total (Pay at Desk/Centre)</span><span>AED ${grandTotal.toLocaleString()}</span>
+          <div class="space-y-1.5 pb-3 border-b border-sky-200">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-sky-800">Payable Directly at Consulate / ICAC Centre</p>
+            ${breakdownRows}
+            ${state.tatkal ? `<div class="flex justify-between text-[#D80621]"><span>Tatkal Express Surcharge (${n}× AED 550.00)</span><strong>AED ${(550 * n).toFixed(2)}</strong></div>` : ''}
+            <div class="flex justify-between pt-1.5 border-t border-sky-200/70 font-bold text-ocean-900">
+              <span>Balance Payable at Centre</span><span>AED ${centreTotal.toFixed(2)}</span>
+            </div>
           </div>
+          <div class="space-y-1.5 pt-2">
+            <div class="flex justify-between items-center rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-emerald-950 font-bold">
+              <span>Pay Now to Ascent (Booking Charge: ${n}× AED 30.00)</span>
+              <span class="whitespace-nowrap">AED ${ascentDueNow.toFixed(2)}</span>
+            </div>
+            <div class="flex justify-between items-center px-1 pt-1 text-xs text-ocean-700">
+              <span>Combined Estimate (Ascent + Centre)</span>
+              <strong class="text-ocean-900">AED ${grandTotal.toFixed(2)}</strong>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold text-[#D80621] pt-1">
+            Pay AED ${ascentDueNow.toFixed(2)} to Ascent Travel now to book your slot. Pay the balance fee directly at the Consulate / ICAC Centre (bring exact change in cash).
+          </p>
+          ${svc.exact ? '' : '<p class="text-[10px] text-ocean-700">*Exact government/ICAC fee varies by service &amp; desk — confirmed on receipt before submission.</p>'}
         `;
       }
 
-      function loadSavedBadge() {
+            function loadSavedBadge() {
         try {
           const saved = JSON.parse(localStorage.getItem('ascent_pr_last') || 'null');
           if (saved && saved.ref) {
@@ -4765,9 +4792,9 @@
           <p><strong>Centre:</strong> ${centre.name}</p>
           <p><strong>Schedule:</strong> ${state.date} at ${state.slot} (${modeSel.value})</p>
           <p><strong>Applicants (${state.applicants}):</strong> ${applicantsList.map(a => `${a.name} (${a.passport})`).join(', ')}</p>
-          <p><strong>Est. Total:</strong> AED ${total.toLocaleString()}</p>
+          <p><strong>Pay Now to Ascent:</strong> AED ${(30 * state.applicants).toFixed(2)} (${state.applicants}× AED 30)</p><p><strong>Balance at Consulate/Centre:</strong> AED ${((svc.fee + (state.tatkal ? 550 : 0)) * state.applicants).toFixed(2)} (cash, exact change)</p>
         `;
-        const waMsg = `Hello Ascent Travel & Tourism, I booked a Consular/Passport Appointment.\nRef: ${ref}\nCategory: ${state.cat}\nService: ${svc.name}\nOptions: ${ageSel.value}, ${bookSel.value}${state.tatkal ? ', TATKAL' : ''}\nCentre: ${centre.name}\nDate & Slot: ${state.date} at ${state.slot}\nMode: ${modeSel.value}\nApplicants: ${applicantsList.map(a => `${a.name} (${a.passport})`).join(' | ')}\nEst. Total: AED ${total.toLocaleString()}\nPhone: ${phone}`;
+        const waMsg = `Hello Ascent Travel & Tourism, I booked a Consular/Passport Appointment.\nRef: ${ref}\nCategory: ${state.cat}\nService: ${svc.name}\nOptions: ${ageSel.value}, ${bookSel.value}${state.tatkal ? ', TATKAL' : ''}\nCentre: ${centre.name}\nDate & Slot: ${state.date} at ${state.slot}\nMode: ${modeSel.value}\nApplicants: ${applicantsList.map(a => `${a.name} (${a.passport})`).join(' | ')}\nPay Now to Ascent: AED ${(30 * state.applicants).toFixed(2)} | Balance at Centre: AED ${((svc.fee + (state.tatkal ? 550 : 0)) * state.applicants).toFixed(2)}\nPhone: ${phone}`;
         document.getElementById('prWhatsappConfirmLink').href = `https://wa.me/971503426943?text=${encodeURIComponent(waMsg)}`;
         document.getElementById('prConfirmModal').classList.remove('hidden');
       });
