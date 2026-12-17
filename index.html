@@ -1006,6 +1006,55 @@
         </div>
       </div>
 
+      <!-- Official Indian Consular Portal (consularsevainuae.com) Quick-Access Strip -->
+      <div class="mx-6 sm:mx-10 mt-6 rounded-2xl bg-gradient-to-r from-amber-50 via-white to-sky-50 border border-amber-200 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-[#D80621] text-[10px] font-bold uppercase tracking-wider">
+              Official India Portal in UAE (Alhind ICAC)
+            </span>
+            <p class="text-xs sm:text-sm font-bold text-ocean-900 mt-1">
+              Booking Indian Passport Renewal directly? Official portal: <a href="https://consularsevainuae.com/" target="_blank" rel="noopener noreferrer" class="underline text-[#12345C] hover:text-sky-700">consularsevainuae.com</a> · Call Centre: <a href="tel:042149666" class="underline text-[#12345C]">04 214 9666</a>
+            </p>
+            <p class="text-[11px] text-ocean-700 mt-0.5">
+              Categories: Passport, Visa, Attestation, OCI, Passport Misc · Limits: max 4 active appointments &amp; max 4 applicants per appointment.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <a href="https://consularsevainuae.com/book-appointment" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D80621] hover:bg-red-700 text-white text-xs font-bold shadow-sm transition-colors">
+              Book Official Slot →
+            </a>
+            <button type="button" id="toggleIcacCentresBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-sky-300 hover:bg-sky-50 text-ocean-900 text-xs font-bold transition-colors">
+              View All 12 UAE Centres
+            </button>
+          </div>
+        </div>
+
+        <!-- Walk-in Services Advisory -->
+        <div class="rounded-xl bg-white/90 border border-sky-200 px-3.5 py-2.5 text-[11px] text-ocean-800 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+          <span class="shrink-0 font-bold text-[#12345C]">Walk-In Hours (Mon–Sat, 9:00 AM–1:00 PM):</span>
+          <span>First come, first served for <strong>Tatkal</strong>, <strong>Newborn cases</strong>, <strong>Emergency Certificate (EC)</strong>, <strong>Senior Citizens (60+)</strong>, and <strong>Persons of Determination</strong>.</span>
+        </div>
+
+        <!-- Collapsible 12 Official ICAC Centres Directory -->
+        <div id="icacCentresGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2">
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Abu Dhabi – Al Danah</strong><span class="text-ocean-700">Al Ghaith Tower, 1205 Hamdan Bin Mohammed St, Al Danah, Zone 1</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Abu Dhabi – Bada Zayed</strong><span class="text-ocean-700">Alhind Global Services LLC ICAC, Madinat Zayed, Abu Dhabi</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Abu Dhabi – Ghayathi</strong><span class="text-ocean-700">Shop G15, 16 Alhind Global Services, Ghayathi Mall, Abu Dhabi</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Ajman – Al Jurf</strong><span class="text-ocean-700">Ajman Indian Association, MBR Rd, Al Jerf Industrial 3, Ajman</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Al Ain</strong><span class="text-ocean-700">Al Hind Indian Social Service Centre, Bldg 14, St 1, Al Khibeesi</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Al Fujairah</strong><span class="text-ocean-700">Al Hind Indian Social Club, Al Faseel, Fujairah</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Dubai – Bur Dubai</strong><span class="text-ocean-700">UW Mall Al Mankhool, Khalid Bin Al Waleed Rd, 317-11B St</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Kalba</strong><span class="text-ocean-700">Indian Social and Cultural Club, Kalba, Sharjah</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Khor Fakkan</strong><span class="text-ocean-700">Room 203, Bridi 670 Zarouni Bldg, Shk Khalid Rd, Sharjah</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Ras Al Khaimah</strong><span class="text-ocean-700">Indian Relief Committee, Al Mamourah Rd, Ras Al Khaimah</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Sharjah – Rolla</strong><span class="text-ocean-700">Sharjah Indian Assoc. Bldg, Al Estiqlal St, Al Manakh, Sharjah</span></div>
+          <div class="p-3 rounded-xl bg-white border border-sky-200 text-[11px]"><strong class="text-ocean-900 block">Umm Al Quwain</strong><span class="text-ocean-700">Alhind CPV Office, Indian Assoc. Compound, Al Ramlah 2, UAQ</span></div>
+        </div>
+      </div>
+
       <form id="passportRenewalForm" class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <!-- Left Column: Applicant & Service Details -->
         <div class="lg:col-span-7 space-y-5">
@@ -1014,7 +1063,7 @@
               <label for="prCountry" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Issuing Country</label>
               <select id="prCountry" required
                 class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
-                <option value="India">India (BLS / CGI Dubai)</option>
+                <option value="India">India (ICAC / Alhind — consularsevainuae.com)</option>
                 <option value="Pakistan">Pakistan (Consulate Dubai)</option>
                 <option value="Philippines">Philippines (Consulate / VFS)</option>
                 <option value="Egypt">Egypt (Consulate Dubai)</option>
@@ -1064,6 +1113,36 @@
                 class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
                 <option value="Dubai Office Visit">Dubai Office Visit</option>
                 <option value="Pickup &amp; Drop-Off">UAE Pickup &amp; Drop-Off</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- India ICAC Centre & Booklet Size (consularsevainuae.com aligned) -->
+          <div id="prIcacRow" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="prCentre" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Preferred ICAC Centre (India)</label>
+              <select id="prCentre"
+                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
+                <option value="Dubai - Bur Dubai">Dubai – Bur Dubai (UW Mall, Al Mankhool)</option>
+                <option value="Abu Dhabi - Al Danah">Abu Dhabi – Al Danah (Al Ghaith Tower)</option>
+                <option value="Abu Dhabi - Bada Zayed">Abu Dhabi – Bada Zayed (Madinat Zayed)</option>
+                <option value="Abu Dhabi - Ghayathi">Abu Dhabi – Ghayathi (Ghayathi Mall)</option>
+                <option value="Sharjah - Rolla">Sharjah – Rolla (Indian Association)</option>
+                <option value="Ajman - Al Jurf">Ajman – Al Jurf (Indian Association)</option>
+                <option value="Al Ain">Al Ain (Al Khibeesi)</option>
+                <option value="Al Fujairah">Al Fujairah (Al Faseel)</option>
+                <option value="Ras Al Khaimah">Ras Al Khaimah (Al Mamourah Rd)</option>
+                <option value="Umm Al Quwain">Umm Al Quwain (Al Ramlah 2)</option>
+                <option value="Kalba">Kalba (Social &amp; Cultural Club)</option>
+                <option value="Khor Fakkan">Khor Fakkan (Zarouni Bldg)</option>
+              </select>
+            </div>
+            <div>
+              <label for="prBooklet" class="block text-xs font-bold uppercase tracking-wider text-ocean-900 mb-1.5">Booklet Page Count</label>
+              <select id="prBooklet"
+                class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
+                <option value="36 Pages">36 Pages (Standard)</option>
+                <option value="60 Pages">60 Pages (Frequent Flyer)</option>
               </select>
             </div>
           </div>
@@ -4256,7 +4335,7 @@
             "Original current passport + front/back color copies",
             "Valid UAE Residence Visa & Emirates ID (front/back)",
             "Two recent white-background photos (51×51 mm)",
-            "Online Government / BLS application form (we type it for you)"
+            "Official portal registration on consularsevainuae.com (Alhind ICAC — we assist you)"
           ]
         },
         "Pakistan": {
@@ -4436,7 +4515,22 @@
         } catch (e) {}
       }
 
-      countryEl.addEventListener('change', renderChecklist);
+      const toggleCentresBtn = document.getElementById('toggleIcacCentresBtn');
+      const centresGrid = document.getElementById('icacCentresGrid');
+      if (toggleCentresBtn && centresGrid) {
+        toggleCentresBtn.addEventListener('click', () => {
+          centresGrid.classList.toggle('hidden');
+          toggleCentresBtn.textContent = centresGrid.classList.contains('hidden')
+            ? 'View All 12 UAE Centres'
+            : 'Hide 12 UAE Centres';
+        });
+      }
+      function syncIcacVisibility() {
+        const row = document.getElementById('prIcacRow');
+        if (row) row.classList.toggle('hidden', countryEl.value !== 'India');
+      }
+      countryEl.addEventListener('change', () => { renderChecklist(); syncIcacVisibility(); });
+      syncIcacVisibility();
       dateEl.addEventListener('change', () => {
         document.getElementById('prSummaryDate').textContent = dateEl.value || '—';
       });
@@ -4463,6 +4557,8 @@
           slot: selectedSlot,
           applicants: applicantsEl.value,
           mode: modeEl.value,
+          centre: document.getElementById('prCentre')?.value || '',
+          booklet: document.getElementById('prBooklet')?.value || '',
           name: document.getElementById('prFullName').value.trim(),
           phone: document.getElementById('prPhone').value.trim(),
           email: document.getElementById('prEmail').value.trim()
@@ -4475,10 +4571,10 @@
           <p><strong>Applicant:</strong> ${lastBooking.name} (${lastBooking.applicants})</p>
           <p><strong>Passport / Service:</strong> ${lastBooking.country} — ${lastBooking.service}</p>
           <p><strong>Date &amp; Slot:</strong> ${lastBooking.date} at ${lastBooking.slot} (UAE Time)</p>
-          <p><strong>Mode:</strong> ${lastBooking.mode}</p>
+          <p><strong>Mode:</strong> ${lastBooking.mode}</p>${lastBooking.country === 'India' ? `<p><strong>ICAC Centre:</strong> ${lastBooking.centre} · ${lastBooking.booklet}</p>` : ''}
           <p><strong>Contact:</strong> ${lastBooking.phone}</p>
         `;
-        const waMsg = `Hello Ascent Travel & Tourism, I booked a Passport Renewal Slot.\nRef: ${ref}\nName: ${lastBooking.name}\nCountry: ${lastBooking.country}\nService: ${lastBooking.service}\nDate: ${lastBooking.date} at ${lastBooking.slot}\nApplicants: ${lastBooking.applicants}\nMode: ${lastBooking.mode}\nPhone: ${lastBooking.phone}`;
+        const waMsg = `Hello Ascent Travel & Tourism, I booked a Passport Renewal Slot.\nRef: ${ref}\nName: ${lastBooking.name}\nCountry: ${lastBooking.country}\nService: ${lastBooking.service}\nDate: ${lastBooking.date} at ${lastBooking.slot}\nApplicants: ${lastBooking.applicants}\nMode: ${lastBooking.mode}${lastBooking.country === 'India' ? '\nICAC Centre: ' + lastBooking.centre + ' (' + lastBooking.booklet + ')' : ''}\nPhone: ${lastBooking.phone}`;
         document.getElementById('prWhatsappConfirmLink').href = `https://wa.me/971503426943?text=${encodeURIComponent(waMsg)}`;
         document.getElementById('prConfirmModal').classList.remove('hidden');
       });
