@@ -997,7 +997,7 @@
             Book a Passport &amp; Consular Appointment
           </h2>
           <p class="text-xs sm:text-sm text-sky-100/90 mt-1 max-w-2xl">
-            Select a service, choose a UAE centre, pick a date &amp; time slot, and add applicants — all inside Ascent Travel.
+            Select a service, choose a UAE centre, pick a date &amp; time slot, and add applicants — all inside Ascent Travel. <strong class="text-amber-300">Flat AED 30 service charge only.</strong>
           </p>
         </div>
         <div class="flex flex-col sm:items-end gap-2 shrink-0">
@@ -4419,30 +4419,30 @@
     (function initConsularPortal() {
       const CATEGORIES = {
         "Passport": [
-          { name: "Renewal / Re-issue of Passport for Adults - (36 Pages)", fee: 285, svc: 45 },
-          { name: "Renewal / Re-issue of Passport for Adults - (60 Pages)", fee: 380, svc: 45 },
-          { name: "Newborn / Minor Passport Issue & Re-issue", fee: 190, svc: 45 },
-          { name: "Lost / Damaged Passport Replacement", fee: 570, svc: 65 },
-          { name: "Emergency Certificate (EC)", fee: 75, svc: 40 }
+          { name: "Renewal / Re-issue of Passport for Adults - (36 Pages)", fee: 285, svc: 30 },
+          { name: "Renewal / Re-issue of Passport for Adults - (60 Pages)", fee: 380, svc: 30 },
+          { name: "Newborn / Minor Passport Issue & Re-issue", fee: 190, svc: 30 },
+          { name: "Lost / Damaged Passport Replacement", fee: 570, svc: 30 },
+          { name: "Emergency Certificate (EC)", fee: 75, svc: 30 }
         ],
         "Visa": [
-          { name: "Tourist Visa (e-Visa / Sticker Assistance)", fee: 220, svc: 55 },
-          { name: "Business / Entry Visa Application", fee: 390, svc: 65 },
-          { name: "Medical / Conference Visa", fee: 310, svc: 55 }
+          { name: "Tourist Visa (e-Visa / Sticker Assistance)", fee: 220, svc: 30 },
+          { name: "Business / Entry Visa Application", fee: 390, svc: 30 },
+          { name: "Medical / Conference Visa", fee: 310, svc: 30 }
         ],
         "Attestation": [
-          { name: "Educational Certificate Attestation", fee: 110, svc: 40 },
-          { name: "Marriage / Birth Certificate Attestation", fee: 110, svc: 40 },
-          { name: "Commercial / Power of Attorney Attestation", fee: 215, svc: 55 }
+          { name: "Educational Certificate Attestation", fee: 110, svc: 30 },
+          { name: "Marriage / Birth Certificate Attestation", fee: 110, svc: 30 },
+          { name: "Commercial / Power of Attorney Attestation", fee: 215, svc: 30 }
         ],
         "OCI": [
-          { name: "New OCI Card Application", fee: 1015, svc: 95 },
-          { name: "OCI Miscellaneous / Re-issue Service", fee: 120, svc: 60 }
+          { name: "New OCI Card Application", fee: 1015, svc: 30 },
+          { name: "OCI Miscellaneous / Re-issue Service", fee: 120, svc: 30 }
         ],
         "Passport Misc": [
-          { name: "Police Clearance Certificate (PCC)", fee: 105, svc: 45 },
-          { name: "Change of Address / Spouse Name Addition", fee: 285, svc: 45 },
-          { name: "Life Certificate / Birth Registration", fee: 85, svc: 35 }
+          { name: "Police Clearance Certificate (PCC)", fee: 105, svc: 30 },
+          { name: "Change of Address / Spouse Name Addition", fee: 285, svc: 30 },
+          { name: "Life Certificate / Birth Registration", fee: 85, svc: 30 }
         ]
       };
 
@@ -4667,7 +4667,7 @@
 
         feeTable.innerHTML = `
           <div class="flex justify-between"><span>Consular / Base Fee (${state.applicants}× AED ${svc.fee})</span><strong>AED ${(svc.fee * state.applicants).toLocaleString()}</strong></div>
-          <div class="flex justify-between"><span>Ascent Typing &amp; Concierge Fee (${state.applicants}× AED ${svc.svc})</span><strong>AED ${(svc.svc * state.applicants).toLocaleString()}</strong></div>
+          <div class="flex justify-between"><span>Ascent Service Charge (Flat AED 30) (${state.applicants}× AED ${svc.svc})</span><strong>AED ${(svc.svc * state.applicants).toLocaleString()}</strong></div>
           ${state.tatkal ? `<div class="flex justify-between text-[#D80621]"><span>Tatkal Express Surcharge (${state.applicants}× AED 550)</span><strong>AED ${(550 * state.applicants).toLocaleString()}</strong></div>` : ''}
           <div class="flex justify-between pt-2 border-t border-sky-200 text-sm sm:text-base font-bold text-[#12345C]">
             <span>Estimated Total (Pay at Desk/Centre)</span><span>AED ${grandTotal.toLocaleString()}</span>
