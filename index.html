@@ -57,6 +57,9 @@
       document.head.appendChild(script);
     })();
   </script>
+  <!-- Firebase Auth (Google & Cloud Email/Password Login) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head>
 <body class="antialiased selection:bg-terracotta-500 selection:text-white">
 
@@ -4997,7 +5000,7 @@
   </script>
 
 
-  <!-- Login / Sign Up Modal -->
+  <!-- Login / Sign Up Modal (Powered by Firebase Auth + Google Sign-In) -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-sky-200 overflow-hidden">
       <div class="bg-gradient-to-r from-[#12345C] via-[#1B497D] to-[#0284C7] px-6 py-5 text-white flex items-center justify-between">
@@ -5019,10 +5022,29 @@
         </div>
       </div>
 
+      <!-- Real Google Sign-In Button -->
+      <div class="px-6 pt-4">
+        <button id="authGoogleBtn" type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-200 text-ocean-900 text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-2.5 transition-all">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+        <div class="flex items-center gap-3 mt-3.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <span class="flex-1 h-px bg-slate-200"></span>
+          <span>or with email</span>
+          <span class="flex-1 h-px bg-slate-200"></span>
+        </div>
+      </div>
+
       <div id="authAlert" class="hidden mx-6 mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold"></div>
 
       <!-- Login Form -->
-      <form id="authLoginForm" class="p-6 pt-4 space-y-3.5">
+      <form id="authLoginForm" class="p-6 pt-3 space-y-3.5">
         <div>
           <label for="loginEmail" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-900 mb-1">Email Address</label>
           <input id="loginEmail" type="email" required placeholder="you@example.com"
@@ -5036,13 +5058,11 @@
             <button type="button" data-toggle-pw="loginPassword" class="pw-toggle-btn absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-sky-700 hover:text-[#12345C]">Show</button>
           </div>
         </div>
-        <div class="flex items-center justify-between text-xs text-ocean-700">
-          <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input id="loginRemember" type="checkbox" checked class="rounded border-sky-300" />
-            <span>Keep me signed in</span>
-          </label>
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-ocean-700">Synced securely via Firebase</span>
+          <button type="button" id="authForgotBtn" class="font-bold text-sky-700 hover:text-[#12345C] underline">Forgot password?</button>
         </div>
-        <button type="submit"
+        <button type="submit" id="authLoginSubmit"
           class="w-full py-3 rounded-xl bg-gradient-to-r from-[#12345C] to-[#2563EB] hover:from-[#0E294A] hover:to-[#1D4ED8] text-white text-sm font-bold shadow-md transition-all">
           Sign In to Ascent
         </button>
@@ -5052,7 +5072,7 @@
       </form>
 
       <!-- Sign Up Form -->
-      <form id="authSignupForm" class="hidden p-6 pt-4 space-y-3">
+      <form id="authSignupForm" class="hidden p-6 pt-3 space-y-3">
         <div>
           <label for="signupName" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-900 mb-1">Full Name</label>
           <input id="signupName" type="text" required placeholder="As per passport"
@@ -5080,7 +5100,7 @@
               class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
           </div>
         </div>
-        <button type="submit"
+        <button type="submit" id="authSignupSubmit"
           class="w-full py-3 rounded-xl bg-gradient-to-r from-[#12345C] to-[#2563EB] hover:from-[#0E294A] hover:to-[#1D4ED8] text-white text-sm font-bold shadow-md transition-all">
           Create Free Account
         </button>
@@ -5090,7 +5110,7 @@
       </form>
 
       <div class="px-6 py-3 bg-[#FFFDF8] border-t border-sky-100 text-[10px] text-center text-ocean-700">
-        Your profile is stored securely in this browser to auto-fill bookings &amp; track local appointments.
+        Secured by Google Firebase Authentication · Ascent Travel &amp; Tourism Dubai
       </div>
     </div>
   </div>
@@ -5100,7 +5120,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-sky-200 overflow-hidden">
       <div class="bg-gradient-to-r from-[#12345C] to-[#0284C7] px-6 py-5 text-white flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div id="dashAvatar" class="w-11 h-11 rounded-full bg-white/20 border border-white/40 flex items-center justify-center text-lg font-bold"></div>
+          <div id="dashAvatar" class="w-11 h-11 rounded-full bg-white/20 border border-white/40 flex items-center justify-center text-lg font-bold overflow-hidden"></div>
           <div>
             <h3 id="dashName" class="font-serif text-xl font-bold leading-tight">Member</h3>
             <p id="dashEmail" class="text-xs text-sky-100"></p>
@@ -5117,8 +5137,8 @@
             <strong id="dashSavedCount" class="font-serif text-2xl text-[#12345C]">0</strong>
           </div>
           <div class="rounded-2xl bg-[#FFFDF8] border border-amber-200 p-3 text-center">
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-700">Status</span>
-            <strong class="font-serif text-lg text-emerald-700 block mt-1">Active</strong>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-700">Sign-In Provider</span>
+            <strong id="dashProvider" class="font-serif text-base text-emerald-700 block mt-1">Firebase</strong>
           </div>
         </div>
 
@@ -5146,11 +5166,18 @@
 
   <script>
     // =========================================================================
-    // LOGIN / SIGN UP SYSTEM (Browser LocalStorage + SHA-256 Password Hash)
+    // REAL FIREBASE AUTHENTICATION (Google Sign-In + Cloud Email/Password)
     // =========================================================================
-    (function initAscentAuth() {
-      const USERS_KEY = 'ascent_users_v1';
-      const SESSION_KEY = 'ascent_session_v1';
+    (function initFirebaseAscentAuth() {
+      const firebaseConfig = {
+        apiKey: "AIzaSyC4UCkyOas_4LJXG7gbi_z5o1p9_lbmLUI",
+        authDomain: "ascent-travel.firebaseapp.com",
+        projectId: "ascent-travel",
+        storageBucket: "ascent-travel.firebasestorage.app",
+        messagingSenderId: "753407185256",
+        appId: "1:753407185256:web:e455f7b9f6ce2ee9f1c6dd",
+        measurementId: "G-4WYBDSQVGH"
+      };
 
       const headerBtn = document.getElementById('authHeaderBtn');
       const headerAvatar = document.getElementById('authHeaderAvatar');
@@ -5164,44 +5191,20 @@
       const tabSignup = document.getElementById('authTabSignup');
       const loginForm = document.getElementById('authLoginForm');
       const signupForm = document.getElementById('authSignupForm');
-
+      const googleBtn = document.getElementById('authGoogleBtn');
+      const forgotBtn = document.getElementById('authForgotBtn');
       const dashModal = document.getElementById('memberDashModal');
       if (!headerBtn || !authModal || !dashModal) return;
 
-      async function hashPw(pw) {
-        if (window.crypto && crypto.subtle) {
-          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ascent::' + pw));
-          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      let fbAuth = null;
+      let currentUser = null;
+      try {
+        if (typeof firebase !== 'undefined') {
+          if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+          fbAuth = firebase.auth();
         }
-        // Fallback deterministic hash for non-HTTPS contexts
-        let h = 2166136261;
-        for (let i = 0; i < pw.length; i++) {
-          h ^= pw.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
-        return 'fb_' + (h >>> 0).toString(16);
-      }
-
-      function getUsers() {
-        try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch (e) { return {}; }
-      }
-      function saveUsers(u) {
-        try { localStorage.setItem(USERS_KEY, JSON.stringify(u)); } catch (e) {}
-      }
-      function getSession() {
-        try {
-          return JSON.parse(localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || 'null');
-        } catch (e) { return null; }
-      }
-      function saveSession(user, remember) {
-        const data = JSON.stringify({ name: user.name, email: user.email, phone: user.phone || '' });
-        try {
-          if (remember) { localStorage.setItem(SESSION_KEY, data); sessionStorage.removeItem(SESSION_KEY); }
-          else { sessionStorage.setItem(SESSION_KEY, data); localStorage.removeItem(SESSION_KEY); }
-        } catch (e) {}
-      }
-      function clearSession() {
-        try { localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+      } catch (err) {
+        console.warn('Firebase init note:', err);
       }
 
       function showAlert(msg, isError) {
@@ -5209,6 +5212,18 @@
         authAlert.className = isError
           ? 'mx-6 mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-50 border border-red-200 text-[#D80621]'
           : 'mx-6 mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+      }
+
+      function friendlyError(err) {
+        const c = (err && err.code) || '';
+        if (c === 'auth/user-not-found' || c === 'auth/invalid-credential') return 'Invalid email or password. Try again or Sign Up.';
+        if (c === 'auth/wrong-password') return 'Incorrect password. Please try again.';
+        if (c === 'auth/email-already-in-use') return 'This email is already registered. Please Login instead.';
+        if (c === 'auth/weak-password') return 'Password must be at least 6 characters.';
+        if (c === 'auth/popup-closed-by-user') return 'Google sign-in popup was closed.';
+        if (c === 'auth/unauthorized-domain') return 'Domain not authorized in Firebase yet. Add ascenttraveldxb-ctrl.github.io in Authentication → Settings → Authorized domains.';
+        if (c === 'auth/operation-not-allowed') return 'Enable this sign-in method in Firebase Console → Authentication → Sign-in method.';
+        return (err && err.message) || 'Authentication error. Please try again.';
       }
 
       function setMode(mode) {
@@ -5225,23 +5240,31 @@
           : 'py-2 rounded-lg text-xs font-bold text-ocean-800 hover:bg-white/70 transition-all';
       }
 
-      function syncHeaderUI() {
-        const s = getSession();
-        if (s && s.email) {
-          const initial = (s.name || s.email)[0].toUpperCase();
-          const first = (s.name || s.email.split('@')[0]).split(' ')[0];
-          headerAvatar.textContent = initial;
+      function syncHeaderUI(user) {
+        currentUser = user;
+        if (user && user.email) {
+          const display = user.displayName || user.email.split('@')[0];
+          const first = display.split(' ')[0];
+          if (user.photoURL) {
+            headerAvatar.innerHTML = `<img src="${user.photoURL}" alt="" class="w-5 h-5 rounded-full object-cover" />`;
+          } else {
+            headerAvatar.textContent = display[0].toUpperCase();
+          }
           headerAvatar.classList.remove('hidden');
           headerAvatar.classList.add('inline-flex');
           headerLabel.textContent = first;
           if (mobileBtn) mobileBtn.textContent = `Account (${first})`;
 
-          // Auto-fill Consular Portal contact fields if empty
-          const pEl = document.getElementById('cpvContactPhone');
+          // Auto-fill Consular Portal contact email & saved phone
           const eEl = document.getElementById('cpvContactEmail');
-          if (pEl && !pEl.value && s.phone) pEl.value = s.phone;
-          if (eEl && !eEl.value && s.email) eEl.value = s.email;
+          const pEl = document.getElementById('cpvContactPhone');
+          if (eEl && !eEl.value) eEl.value = user.email;
+          try {
+            const savedPhone = localStorage.getItem('ascent_phone_' + user.uid);
+            if (pEl && !pEl.value && savedPhone) pEl.value = savedPhone;
+          } catch (e) {}
         } else {
+          headerAvatar.innerHTML = '';
           headerAvatar.classList.add('hidden');
           headerAvatar.classList.remove('inline-flex');
           headerLabel.textContent = 'Login';
@@ -5249,13 +5272,21 @@
         }
       }
 
-      function openDashboard(s) {
-        const initial = (s.name || s.email)[0].toUpperCase();
-        document.getElementById('dashAvatar').textContent = initial;
-        document.getElementById('dashName').textContent = s.name || 'Member';
-        document.getElementById('dashEmail').textContent = s.email + (s.phone ? ` · ${s.phone}` : '');
-        const sc = document.getElementById('savedCount')?.textContent || '0';
-        document.getElementById('dashSavedCount').textContent = sc;
+      function openDashboard(user) {
+        const display = user.displayName || user.email.split('@')[0];
+        const dashAvatar = document.getElementById('dashAvatar');
+        if (user.photoURL) {
+          dashAvatar.innerHTML = `<img src="${user.photoURL}" alt="" class="w-full h-full object-cover" />`;
+        } else {
+          dashAvatar.textContent = display[0].toUpperCase();
+        }
+        document.getElementById('dashName').textContent = display;
+        let savedPhone = '';
+        try { savedPhone = localStorage.getItem('ascent_phone_' + user.uid) || ''; } catch (e) {}
+        document.getElementById('dashEmail').textContent = user.email + (savedPhone ? ` · ${savedPhone}` : '');
+        document.getElementById('dashSavedCount').textContent = document.getElementById('savedCount')?.textContent || '0';
+        const prov = (user.providerData && user.providerData[0] && user.providerData[0].providerId) || 'password';
+        document.getElementById('dashProvider').textContent = prov === 'google.com' ? 'Google' : 'Email';
 
         const wrap = document.getElementById('dashLastBooking');
         try {
@@ -5271,9 +5302,12 @@
         dashModal.classList.remove('hidden');
       }
 
+      if (fbAuth) {
+        fbAuth.onAuthStateChanged((user) => syncHeaderUI(user));
+      }
+
       function openAuthOrDash() {
-        const s = getSession();
-        if (s && s.email) openDashboard(s);
+        if (currentUser) openDashboard(currentUser);
         else { setMode('login'); authModal.classList.remove('hidden'); }
       }
 
@@ -5302,55 +5336,94 @@
         });
       });
 
+      // Continue with Google
+      googleBtn.addEventListener('click', async () => {
+        if (!fbAuth) { showAlert('Firebase SDK failed to load. Check internet connection.', true); return; }
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          const res = await fbAuth.signInWithPopup(provider);
+          authModal.classList.add('hidden');
+          const first = ((res.user && res.user.displayName) || 'Traveler').split(' ')[0];
+          if (typeof showToast === 'function') showToast(`Welcome, ${first}! Signed in with Google.`);
+        } catch (err) {
+          showAlert(friendlyError(err), true);
+        }
+      });
+
+      // Forgot Password
+      forgotBtn.addEventListener('click', async () => {
+        if (!fbAuth) return;
+        const email = document.getElementById('loginEmail').value.trim();
+        if (!email) { showAlert('Enter your email above first, then click Forgot password.', true); return; }
+        try {
+          await fbAuth.sendPasswordResetEmail(email);
+          showAlert(`Password reset link sent to ${email}. Check your inbox.`, false);
+        } catch (err) {
+          showAlert(friendlyError(err), true);
+        }
+      });
+
+      // Sign Up with Email / Password
       signupForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (!fbAuth) { showAlert('Firebase SDK failed to load. Check internet connection.', true); return; }
         const name = document.getElementById('signupName').value.trim();
         const phone = document.getElementById('signupPhone').value.trim();
-        const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+        const email = document.getElementById('signupEmail').value.trim();
         const pw = document.getElementById('signupPassword').value;
         const confirm = document.getElementById('signupConfirm').value;
 
         if (pw !== confirm) { showAlert('Passwords do not match.', true); return; }
-        const users = getUsers();
-        if (users[email]) { showAlert('An account with this email already exists. Please login.', true); return; }
-
-        const pwHash = await hashPw(pw);
-        users[email] = { name, phone, email, pwHash, createdAt: Date.now() };
-        saveUsers(users);
-        saveSession(users[email], true);
-        syncHeaderUI();
-        authModal.classList.add('hidden');
-        if (typeof showToast === 'function') showToast(`Welcome to Ascent Travel, ${name.split(' ')[0]}!`);
+        const btn = document.getElementById('authSignupSubmit');
+        btn.disabled = true;
+        btn.textContent = 'Creating account...';
+        try {
+          const cred = await fbAuth.createUserWithEmailAndPassword(email, pw);
+          if (name && cred.user) await cred.user.updateProfile({ displayName: name });
+          if (phone && cred.user) {
+            try { localStorage.setItem('ascent_phone_' + cred.user.uid, phone); } catch (er) {}
+          }
+          syncHeaderUI(cred.user);
+          authModal.classList.add('hidden');
+          if (typeof showToast === 'function') showToast(`Welcome to Ascent Travel, ${name.split(' ')[0]}!`);
+        } catch (err) {
+          showAlert(friendlyError(err), true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Create Free Account';
+        }
       });
 
+      // Login with Email / Password
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        if (!fbAuth) { showAlert('Firebase SDK failed to load. Check internet connection.', true); return; }
+        const email = document.getElementById('loginEmail').value.trim();
         const pw = document.getElementById('loginPassword').value;
-        const remember = document.getElementById('loginRemember').checked;
-
-        const users = getUsers();
-        const u = users[email];
-        if (!u) { showAlert('No account found for this email. Click Sign Up to create one.', true); return; }
-        const pwHash = await hashPw(pw);
-        if (u.pwHash !== pwHash) { showAlert('Incorrect password. Please try again.', true); return; }
-
-        saveSession(u, remember);
-        syncHeaderUI();
-        authModal.classList.add('hidden');
-        if (typeof showToast === 'function') showToast(`Signed in as ${u.name.split(' ')[0]}!`);
+        const btn = document.getElementById('authLoginSubmit');
+        btn.disabled = true;
+        btn.textContent = 'Signing in...';
+        try {
+          const cred = await fbAuth.signInWithEmailAndPassword(email, pw);
+          authModal.classList.add('hidden');
+          const first = ((cred.user && cred.user.displayName) || email.split('@')[0]).split(' ')[0];
+          if (typeof showToast === 'function') showToast(`Signed in as ${first}!`);
+        } catch (err) {
+          showAlert(friendlyError(err), true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Sign In to Ascent';
+        }
       });
 
-      document.getElementById('authLogoutBtn').addEventListener('click', () => {
-        clearSession();
-        syncHeaderUI();
+      // Log Out
+      document.getElementById('authLogoutBtn').addEventListener('click', async () => {
+        if (fbAuth) await fbAuth.signOut();
+        syncHeaderUI(null);
         dashModal.classList.add('hidden');
         if (typeof showToast === 'function') showToast('You have been logged out.');
       });
-
-      syncHeaderUI();
     })();
   </script>
-
 </body>
 </html>
