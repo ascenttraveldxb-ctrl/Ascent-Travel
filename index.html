@@ -4466,16 +4466,22 @@
       ];
 
       const SLOTS = [
-        { time: "09:00 AM", period: "Morning", left: 3 },
-        { time: "10:15 AM", period: "Morning", left: 2 },
-        { time: "11:30 AM", period: "Morning", left: 4 },
-        { time: "01:00 PM", period: "Afternoon", left: 3 },
-        { time: "02:30 PM", period: "Afternoon", left: 1 },
-        { time: "03:45 PM", period: "Afternoon", left: 4 },
-        { time: "05:00 PM", period: "Evening", left: 2 },
-        { time: "06:15 PM", period: "Evening", left: 3 },
-        { time: "07:15 PM", period: "Evening", left: 2 }
-      ];
+        { time: "08:00 AM", period: "Morning", left: 2 },
+        { time: "08:40 AM", period: "Morning", left: 3 },
+        { time: "09:20 AM", period: "Morning", left: 2 },
+        { time: "10:00 AM", period: "Morning", left: 4 },
+        { time: "10:40 AM", period: "Morning", left: 3 },
+        { time: "11:20 AM", period: "Morning", left: 2 },
+        { time: "12:00 PM", period: "Afternoon", left: 3 },
+        { time: "01:00 PM", period: "Afternoon", left: 4 },
+        { time: "01:40 PM", period: "Afternoon", left: 2 },
+        { time: "02:20 PM", period: "Afternoon", left: 3 },
+        { time: "03:00 PM", period: "Afternoon", left: 2 },
+        { time: "03:40 PM", period: "Afternoon", left: 1 },
+        { time: "04:20 PM", period: "Evening", left: 2 },
+        { time: "05:00 PM", period: "Evening", left: 3 },
+        { time: "05:40 PM", period: "Evening", left: 2 }
+            ];
 
       const catTabs = document.getElementById('cpvCatTabs');
       const svcSel = document.getElementById('cpvServiceSelect');
@@ -4624,15 +4630,69 @@
         let htmlStr = '';
         for (let i = 1; i <= state.applicants; i++) {
           htmlStr += `
-            <div class="rounded-xl bg-[#EFF8FF]/70 border border-sky-200 p-3.5 space-y-2.5">
-              <p class="text-xs font-bold text-[#12345C]">Applicant ${i}</p>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <input type="text" data-app-field="name" data-app-idx="${i}" placeholder="Full Name (as per passport) *"
-                  class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
-                <input type="text" data-app-field="passport" data-app-idx="${i}" placeholder="Current Passport No. *"
-                  class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
-                <input type="date" data-app-field="expiry" data-app-idx="${i}" title="Passport Expiry Date"
-                  class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+            <div class="rounded-2xl bg-[#EFF8FF]/60 border border-sky-200 p-4 space-y-4">
+              <div class="flex items-center justify-between border-b border-sky-200 pb-2">
+                <p class="text-xs sm:text-sm font-bold text-[#12345C]">Applicant ${i} — Complete Consular Form</p>
+                <span class="text-[10px] font-semibold text-sky-700">Enter details exactly as on passport</span>
+              </div>
+
+              <!-- Personal Information -->
+              <div class="space-y-2">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700">Personal Information</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input type="text" data-app-field="firstName" data-app-idx="${i}" placeholder="First Name (Given Name) *"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="text" data-app-field="lastName" data-app-idx="${i}" placeholder="Last Name (Surname) *"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <select data-app-field="gender" data-app-idx="${i}"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none">
+                    <option value="">Select Gender *</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <input type="text" data-app-field="passport" data-app-idx="${i}" placeholder="Passport Number *"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="date" data-app-field="dob" data-app-idx="${i}" title="Date of Birth"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="text" data-app-field="arn" data-app-idx="${i}" placeholder="ARN Number (e.g. 26-000XXXXXXX)"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                </div>
+              </div>
+
+              <!-- UAE Address Details -->
+              <div class="space-y-2 pt-1 border-t border-sky-200/70">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700">UAE Address Details</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input type="text" data-app-field="uaeAddr1" data-app-idx="${i}" placeholder="UAE Address Line 1 *"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="text" data-app-field="uaeAddr2" data-app-idx="${i}" placeholder="UAE Address Line 2 (Building / Area)"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="text" data-app-field="emergName" data-app-idx="${i}" placeholder="Emergency Contact Name *"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="tel" data-app-field="emergPhone" data-app-idx="${i}" placeholder="Emergency Mobile (+971...) *"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                </div>
+              </div>
+
+              <!-- Indian Address Details -->
+              <div class="space-y-2 pt-1 border-t border-sky-200/70">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700">Indian Address Details</p>
+                <p class="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1">Note: Police station and PIN code should correspond to the address printed on the passport.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input type="tel" data-app-field="inPhone1" data-app-idx="${i}" placeholder="India Mobile Number (+91...) *"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="tel" data-app-field="inPhone2" data-app-idx="${i}" placeholder="Additional India Mobile (+91...)"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="text" data-app-field="inAddr1" data-app-idx="${i}" placeholder="Indian Address Line 1 *"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="text" data-app-field="inAddr2" data-app-idx="${i}" placeholder="Indian Address Line 2 (Post / District)"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="text" data-app-field="policeStation" data-app-idx="${i}" placeholder="Police Station Name *"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                  <input type="text" data-app-field="pinCode" data-app-idx="${i}" placeholder="PIN Code *"
+                    class="cpv-app-inp rounded-lg bg-white border border-slate-300 px-3 py-2 text-xs text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+                </div>
               </div>
             </div>`;
         }
@@ -4640,10 +4700,10 @@
         applicantsWrap.querySelectorAll('.cpv-app-inp').forEach(inp => inp.addEventListener('input', updateSummary));
       }
 
-      function getCompletedApplicants() {
+            function getCompletedApplicants() {
         let done = 0;
         for (let i = 1; i <= state.applicants; i++) {
-          const name = applicantsWrap.querySelector(`[data-app-field="name"][data-app-idx="${i}"]`)?.value.trim();
+          const name = applicantsWrap.querySelector(`[data-app-field="firstName"][data-app-idx="${i}"]`)?.value.trim();
           const pass = applicantsWrap.querySelector(`[data-app-field="passport"][data-app-idx="${i}"]`)?.value.trim();
           if (name && pass) done++;
         }
@@ -4771,9 +4831,29 @@
         }
         const applicantsList = [];
         for (let i = 1; i <= state.applicants; i++) {
+          const fn = applicantsWrap.querySelector(`[data-app-field="firstName"][data-app-idx="${i}"]`)?.value.trim() || '';
+          const ln = applicantsWrap.querySelector(`[data-app-field="lastName"][data-app-idx="${i}"]`)?.value.trim() || '';
           applicantsList.push({
-            name: applicantsWrap.querySelector(`[data-app-field="name"][data-app-idx="${i}"]`)?.value.trim() || `Applicant ${i}`,
-            passport: applicantsWrap.querySelector(`[data-app-field="passport"][data-app-idx="${i}"]`)?.value.trim() || 'Pending'
+            name: (fn + ' ' + ln).trim() || `Applicant ${i}`,
+            gender: applicantsWrap.querySelector(`[data-app-field="gender"][data-app-idx="${i}"]`)?.value || '',
+            passport: applicantsWrap.querySelector(`[data-app-field="passport"][data-app-idx="${i}"]`)?.value.trim() || 'Pending',
+            dob: applicantsWrap.querySelector(`[data-app-field="dob"][data-app-idx="${i}"]`)?.value || '',
+            arn: applicantsWrap.querySelector(`[data-app-field="arn"][data-app-idx="${i}"]`)?.value.trim() || '',
+            uaeAddr: [
+              applicantsWrap.querySelector(`[data-app-field="uaeAddr1"][data-app-idx="${i}"]`)?.value.trim(),
+              applicantsWrap.querySelector(`[data-app-field="uaeAddr2"][data-app-idx="${i}"]`)?.value.trim()
+            ].filter(Boolean).join(', '),
+            emerg: [
+              applicantsWrap.querySelector(`[data-app-field="emergName"][data-app-idx="${i}"]`)?.value.trim(),
+              applicantsWrap.querySelector(`[data-app-field="emergPhone"][data-app-idx="${i}"]`)?.value.trim()
+            ].filter(Boolean).join(' '),
+            inAddr: [
+              applicantsWrap.querySelector(`[data-app-field="inAddr1"][data-app-idx="${i}"]`)?.value.trim(),
+              applicantsWrap.querySelector(`[data-app-field="inAddr2"][data-app-idx="${i}"]`)?.value.trim(),
+              applicantsWrap.querySelector(`[data-app-field="policeStation"][data-app-idx="${i}"]`)?.value.trim(),
+              applicantsWrap.querySelector(`[data-app-field="pinCode"][data-app-idx="${i}"]`)?.value.trim()
+            ].filter(Boolean).join(', '),
+            inPhone: applicantsWrap.querySelector(`[data-app-field="inPhone1"][data-app-idx="${i}"]`)?.value.trim() || ''
           });
         }
         const svc = CATEGORIES[state.cat][state.svcIndex];
@@ -4798,7 +4878,7 @@
           <p><strong>Applicants (${state.applicants}):</strong> ${applicantsList.map(a => `${a.name} (${a.passport})`).join(', ')}</p>
           <p><strong>Pay Now to Ascent:</strong> AED ${(30 * state.applicants).toFixed(2)} (${state.applicants}× AED 30)</p><p><strong>Balance at Consulate/Centre:</strong> AED ${((svc.fee + (state.tatkal ? 550 : 0)) * state.applicants).toFixed(2)} (cash, exact change)</p>
         `;
-        const waMsg = `Hello Ascent Travel & Tourism, I booked a Consular/Passport Appointment.\nRef: ${ref}\nCategory: ${state.cat}\nService: ${svc.name}\nOptions: ${ageSel.value}, ${bookSel.value}${state.tatkal ? ', TATKAL' : ''}\nCentre: ${centre.name}\nDate & Slot: ${state.date} at ${state.slot}\nMode: ${modeSel.value}\nApplicants: ${applicantsList.map(a => `${a.name} (${a.passport})`).join(' | ')}\nPay Now to Ascent: AED ${(30 * state.applicants).toFixed(2)} | Balance at Centre: AED ${((svc.fee + (state.tatkal ? 550 : 0)) * state.applicants).toFixed(2)}\nPhone: ${phone}`;
+        const waMsg = `Hello Ascent Travel & Tourism, I booked a Consular/Passport Appointment.\nRef: ${ref}\nCategory: ${state.cat}\nService: ${svc.name}\nOptions: ${ageSel.value}, ${bookSel.value}${state.tatkal ? ', TATKAL' : ''}\nCentre: ${centre.name}\nDate & Slot: ${state.date} at ${state.slot}\nMode: ${modeSel.value}\nApplicants:\n${applicantsList.map((a, idx) => `#${idx+1} ${a.name} | ${a.gender} | PP: ${a.passport} | DOB: ${a.dob} | ARN: ${a.arn}\nUAE: ${a.uaeAddr} | Emerg: ${a.emerg}\nIndia: ${a.inAddr} | IN Mob: ${a.inPhone}`).join('\n')}\nPay Now to Ascent: AED ${(30 * state.applicants).toFixed(2)} | Balance at Centre: AED ${((svc.fee + (state.tatkal ? 550 : 0)) * state.applicants).toFixed(2)}\nPhone: ${phone}`;
         document.getElementById('prWhatsappConfirmLink').href = `https://wa.me/971503426943?text=${encodeURIComponent(waMsg)}`;
         document.getElementById('prConfirmModal').classList.remove('hidden');
       });
