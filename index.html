@@ -104,7 +104,13 @@
             <span id="savedCount" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 text-xs font-semibold rounded-full bg-ocean-900 text-white">0</span>
           </button>
 
-          <button id="openInquiryBtn" type="button"
+          <button id="authHeaderBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-[#12345C] bg-white hover:bg-[#EFF8FF] text-[#12345C] text-xs sm:text-sm font-bold transition-colors whitespace-nowrap">
+            <span id="authHeaderAvatar" class="hidden w-5 h-5 rounded-full bg-[#12345C] text-white text-[10px] font-bold items-center justify-center"></span>
+            <span id="authHeaderLabel">Login</span>
+          </button>
+
+                    <button id="openInquiryBtn" type="button"
             class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#12345C] to-[#2563EB] hover:from-[#0E294A] hover:to-[#1D4ED8] text-white text-sm font-semibold shadow-sm transition-colors">
             Plan a Trip
           </button>
@@ -125,7 +131,11 @@
         <a href="#planner" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ocean-900 hover:bg-sand-100">Trip Estimator</a>
         <a href="#testimonials" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ocean-900 hover:bg-sand-100">Stories</a>
         <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-ocean-900 hover:bg-sand-100">Contact</a>
-        <button id="mobilePlanBtn" type="button"
+        <button id="mobileAuthBtn" type="button"
+          class="w-full mt-1 px-4 py-2.5 rounded-xl border-2 border-[#12345C] bg-white text-[#12345C] text-sm font-bold">
+          Login / Sign Up
+        </button>
+                <button id="mobilePlanBtn" type="button"
           class="w-full mt-2 px-4 py-2.5 rounded-xl bg-terracotta-500 text-white text-sm font-semibold">
           Plan a Trip
         </button>
@@ -4983,6 +4993,362 @@
           micBtn.classList.remove('animate-pulse', 'bg-red-500', 'text-white');
         };
       }
+    })();
+  </script>
+
+
+  <!-- Login / Sign Up Modal -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-sky-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#12345C] via-[#1B497D] to-[#0284C7] px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200">Ascent Travel Member Portal</span>
+          <h3 id="authModalTitle" class="font-serif text-2xl font-bold mt-0.5">Welcome Back</h3>
+        </div>
+        <button id="authCloseBtn" type="button" aria-label="Close login modal"
+          class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Mode Switch Tabs -->
+      <div class="px-6 pt-5">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#EFF8FF] border border-sky-200">
+          <button id="authTabLogin" type="button"
+            class="py-2 rounded-lg text-xs font-bold bg-[#12345C] text-white shadow-sm transition-all">Login</button>
+          <button id="authTabSignup" type="button"
+            class="py-2 rounded-lg text-xs font-bold text-ocean-800 hover:bg-white/70 transition-all">Sign Up</button>
+        </div>
+      </div>
+
+      <div id="authAlert" class="hidden mx-6 mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold"></div>
+
+      <!-- Login Form -->
+      <form id="authLoginForm" class="p-6 pt-4 space-y-3.5">
+        <div>
+          <label for="loginEmail" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-900 mb-1">Email Address</label>
+          <input id="loginEmail" type="email" required placeholder="you@example.com"
+            class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-900 mb-1">Password</label>
+          <div class="relative">
+            <input id="loginPassword" type="password" required placeholder="Enter your password"
+              class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 pr-16 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+            <button type="button" data-toggle-pw="loginPassword" class="pw-toggle-btn absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-sky-700 hover:text-[#12345C]">Show</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-ocean-700">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input id="loginRemember" type="checkbox" checked class="rounded border-sky-300" />
+            <span>Keep me signed in</span>
+          </label>
+        </div>
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-[#12345C] to-[#2563EB] hover:from-[#0E294A] hover:to-[#1D4ED8] text-white text-sm font-bold shadow-md transition-all">
+          Sign In to Ascent
+        </button>
+        <p class="text-[11px] text-center text-ocean-700">
+          New to Ascent Travel? <button type="button" id="switchToSignupBtn" class="font-bold text-[#12345C] underline">Create an account</button>
+        </p>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="authSignupForm" class="hidden p-6 pt-4 space-y-3">
+        <div>
+          <label for="signupName" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-900 mb-1">Full Name</label>
+          <input id="signupName" type="text" required placeholder="As per passport"
+            class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+        </div>
+        <div>
+          <label for="signupPhone" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-900 mb-1">Mobile / WhatsApp (Optional)</label>
+          <input id="signupPhone" type="tel" placeholder="+971 50 XXX XXXX"
+            class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+        </div>
+        <div>
+          <label for="signupEmail" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-900 mb-1">Email Address</label>
+          <input id="signupEmail" type="email" required placeholder="you@example.com"
+            class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="signupPassword" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-900 mb-1">Password</label>
+            <input id="signupPassword" type="password" required minlength="6" placeholder="Min. 6 chars"
+              class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+          </div>
+          <div>
+            <label for="signupConfirm" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-900 mb-1">Confirm</label>
+            <input id="signupConfirm" type="password" required minlength="6" placeholder="Repeat password"
+              class="w-full rounded-xl bg-white border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+          </div>
+        </div>
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-[#12345C] to-[#2563EB] hover:from-[#0E294A] hover:to-[#1D4ED8] text-white text-sm font-bold shadow-md transition-all">
+          Create Free Account
+        </button>
+        <p class="text-[11px] text-center text-ocean-700">
+          Already have an account? <button type="button" id="switchToLoginBtn" class="font-bold text-[#12345C] underline">Login here</button>
+        </p>
+      </form>
+
+      <div class="px-6 py-3 bg-[#FFFDF8] border-t border-sky-100 text-[10px] text-center text-ocean-700">
+        Your profile is stored securely in this browser to auto-fill bookings &amp; track local appointments.
+      </div>
+    </div>
+  </div>
+
+  <!-- Member Dashboard Modal (Shown when Logged In) -->
+  <div id="memberDashModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-sky-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#12345C] to-[#0284C7] px-6 py-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="dashAvatar" class="w-11 h-11 rounded-full bg-white/20 border border-white/40 flex items-center justify-center text-lg font-bold"></div>
+          <div>
+            <h3 id="dashName" class="font-serif text-xl font-bold leading-tight">Member</h3>
+            <p id="dashEmail" class="text-xs text-sky-100"></p>
+          </div>
+        </div>
+        <button id="dashCloseBtn" type="button" aria-label="Close member dashboard"
+          class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs sm:text-sm text-ocean-800">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-[#EFF8FF] border border-sky-200 p-3 text-center">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-700">Saved Trips</span>
+            <strong id="dashSavedCount" class="font-serif text-2xl text-[#12345C]">0</strong>
+          </div>
+          <div class="rounded-2xl bg-[#FFFDF8] border border-amber-200 p-3 text-center">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-700">Status</span>
+            <strong class="font-serif text-lg text-emerald-700 block mt-1">Active</strong>
+          </div>
+        </div>
+
+        <div id="dashLastBooking" class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-xs space-y-1"></div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <a href="#passport-renewal" id="dashGoPortalBtn"
+            class="py-2.5 px-3 rounded-xl bg-[#12345C] hover:bg-[#0E294A] text-white text-center font-bold text-xs">
+            Book Appointment
+          </a>
+          <a href="https://wa.me/971503426943?text=Hello%20Ascent%20Travel%20%26%20Tourism%2C%20I%20am%20logged%20in%20as%20a%20member%20and%20need%20assistance."
+            target="_blank" rel="noopener noreferrer"
+            class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-center font-bold text-xs">
+            WhatsApp Desk
+          </a>
+        </div>
+
+        <button id="authLogoutBtn" type="button"
+          class="w-full py-2.5 rounded-xl border-2 border-red-200 bg-red-50 hover:bg-red-100 text-[#D80621] text-xs font-bold transition-colors">
+          Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // LOGIN / SIGN UP SYSTEM (Browser LocalStorage + SHA-256 Password Hash)
+    // =========================================================================
+    (function initAscentAuth() {
+      const USERS_KEY = 'ascent_users_v1';
+      const SESSION_KEY = 'ascent_session_v1';
+
+      const headerBtn = document.getElementById('authHeaderBtn');
+      const headerAvatar = document.getElementById('authHeaderAvatar');
+      const headerLabel = document.getElementById('authHeaderLabel');
+      const mobileBtn = document.getElementById('mobileAuthBtn');
+
+      const authModal = document.getElementById('authModal');
+      const authTitle = document.getElementById('authModalTitle');
+      const authAlert = document.getElementById('authAlert');
+      const tabLogin = document.getElementById('authTabLogin');
+      const tabSignup = document.getElementById('authTabSignup');
+      const loginForm = document.getElementById('authLoginForm');
+      const signupForm = document.getElementById('authSignupForm');
+
+      const dashModal = document.getElementById('memberDashModal');
+      if (!headerBtn || !authModal || !dashModal) return;
+
+      async function hashPw(pw) {
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ascent::' + pw));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback deterministic hash for non-HTTPS contexts
+        let h = 2166136261;
+        for (let i = 0; i < pw.length; i++) {
+          h ^= pw.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fb_' + (h >>> 0).toString(16);
+      }
+
+      function getUsers() {
+        try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch (e) { return {}; }
+      }
+      function saveUsers(u) {
+        try { localStorage.setItem(USERS_KEY, JSON.stringify(u)); } catch (e) {}
+      }
+      function getSession() {
+        try {
+          return JSON.parse(localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || 'null');
+        } catch (e) { return null; }
+      }
+      function saveSession(user, remember) {
+        const data = JSON.stringify({ name: user.name, email: user.email, phone: user.phone || '' });
+        try {
+          if (remember) { localStorage.setItem(SESSION_KEY, data); sessionStorage.removeItem(SESSION_KEY); }
+          else { sessionStorage.setItem(SESSION_KEY, data); localStorage.removeItem(SESSION_KEY); }
+        } catch (e) {}
+      }
+      function clearSession() {
+        try { localStorage.removeItem(SESSION_KEY); sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+      }
+
+      function showAlert(msg, isError) {
+        authAlert.textContent = msg;
+        authAlert.className = isError
+          ? 'mx-6 mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-50 border border-red-200 text-[#D80621]'
+          : 'mx-6 mt-3 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+      }
+
+      function setMode(mode) {
+        authAlert.className = 'hidden';
+        const isLogin = mode === 'login';
+        loginForm.classList.toggle('hidden', !isLogin);
+        signupForm.classList.toggle('hidden', isLogin);
+        authTitle.textContent = isLogin ? 'Welcome Back' : 'Create Your Account';
+        tabLogin.className = isLogin
+          ? 'py-2 rounded-lg text-xs font-bold bg-[#12345C] text-white shadow-sm transition-all'
+          : 'py-2 rounded-lg text-xs font-bold text-ocean-800 hover:bg-white/70 transition-all';
+        tabSignup.className = !isLogin
+          ? 'py-2 rounded-lg text-xs font-bold bg-[#12345C] text-white shadow-sm transition-all'
+          : 'py-2 rounded-lg text-xs font-bold text-ocean-800 hover:bg-white/70 transition-all';
+      }
+
+      function syncHeaderUI() {
+        const s = getSession();
+        if (s && s.email) {
+          const initial = (s.name || s.email)[0].toUpperCase();
+          const first = (s.name || s.email.split('@')[0]).split(' ')[0];
+          headerAvatar.textContent = initial;
+          headerAvatar.classList.remove('hidden');
+          headerAvatar.classList.add('inline-flex');
+          headerLabel.textContent = first;
+          if (mobileBtn) mobileBtn.textContent = `Account (${first})`;
+
+          // Auto-fill Consular Portal contact fields if empty
+          const pEl = document.getElementById('cpvContactPhone');
+          const eEl = document.getElementById('cpvContactEmail');
+          if (pEl && !pEl.value && s.phone) pEl.value = s.phone;
+          if (eEl && !eEl.value && s.email) eEl.value = s.email;
+        } else {
+          headerAvatar.classList.add('hidden');
+          headerAvatar.classList.remove('inline-flex');
+          headerLabel.textContent = 'Login';
+          if (mobileBtn) mobileBtn.textContent = 'Login / Sign Up';
+        }
+      }
+
+      function openDashboard(s) {
+        const initial = (s.name || s.email)[0].toUpperCase();
+        document.getElementById('dashAvatar').textContent = initial;
+        document.getElementById('dashName').textContent = s.name || 'Member';
+        document.getElementById('dashEmail').textContent = s.email + (s.phone ? ` · ${s.phone}` : '');
+        const sc = document.getElementById('savedCount')?.textContent || '0';
+        document.getElementById('dashSavedCount').textContent = sc;
+
+        const wrap = document.getElementById('dashLastBooking');
+        try {
+          const last = JSON.parse(localStorage.getItem('ascent_pr_last') || 'null');
+          if (last && last.ref) {
+            wrap.innerHTML = `<p class="font-bold text-[#12345C]">Latest Appointment Request</p><p>${last.ref} · ${last.cat || 'Passport'} (${last.centre || ''})</p><p class="text-ocean-700">${last.date || ''} at ${last.slot || ''}</p>`;
+          } else {
+            wrap.innerHTML = `<p class="font-bold text-ocean-900">No appointments booked yet</p><p class="text-ocean-700">Use our 4-Step Consular Portal to reserve your slot with flat AED 30 booking charge.</p>`;
+          }
+        } catch (e) {
+          wrap.innerHTML = `<p class="text-ocean-700">No appointments booked yet.</p>`;
+        }
+        dashModal.classList.remove('hidden');
+      }
+
+      function openAuthOrDash() {
+        const s = getSession();
+        if (s && s.email) openDashboard(s);
+        else { setMode('login'); authModal.classList.remove('hidden'); }
+      }
+
+      headerBtn.addEventListener('click', openAuthOrDash);
+      if (mobileBtn) mobileBtn.addEventListener('click', () => {
+        document.getElementById('mobileMenu')?.classList.add('hidden');
+        openAuthOrDash();
+      });
+
+      document.getElementById('authCloseBtn').addEventListener('click', () => authModal.classList.add('hidden'));
+      document.getElementById('dashCloseBtn').addEventListener('click', () => dashModal.classList.add('hidden'));
+      document.getElementById('dashGoPortalBtn').addEventListener('click', () => dashModal.classList.add('hidden'));
+
+      tabLogin.addEventListener('click', () => setMode('login'));
+      tabSignup.addEventListener('click', () => setMode('signup'));
+      document.getElementById('switchToSignupBtn').addEventListener('click', () => setMode('signup'));
+      document.getElementById('switchToLoginBtn').addEventListener('click', () => setMode('login'));
+
+      authModal.querySelectorAll('.pw-toggle-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const inp = document.getElementById(b.dataset.togglePw);
+          if (!inp) return;
+          const isPw = inp.type === 'password';
+          inp.type = isPw ? 'text' : 'password';
+          b.textContent = isPw ? 'Hide' : 'Show';
+        });
+      });
+
+      signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value.trim();
+        const phone = document.getElementById('signupPhone').value.trim();
+        const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+        const pw = document.getElementById('signupPassword').value;
+        const confirm = document.getElementById('signupConfirm').value;
+
+        if (pw !== confirm) { showAlert('Passwords do not match.', true); return; }
+        const users = getUsers();
+        if (users[email]) { showAlert('An account with this email already exists. Please login.', true); return; }
+
+        const pwHash = await hashPw(pw);
+        users[email] = { name, phone, email, pwHash, createdAt: Date.now() };
+        saveUsers(users);
+        saveSession(users[email], true);
+        syncHeaderUI();
+        authModal.classList.add('hidden');
+        if (typeof showToast === 'function') showToast(`Welcome to Ascent Travel, ${name.split(' ')[0]}!`);
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        const pw = document.getElementById('loginPassword').value;
+        const remember = document.getElementById('loginRemember').checked;
+
+        const users = getUsers();
+        const u = users[email];
+        if (!u) { showAlert('No account found for this email. Click Sign Up to create one.', true); return; }
+        const pwHash = await hashPw(pw);
+        if (u.pwHash !== pwHash) { showAlert('Incorrect password. Please try again.', true); return; }
+
+        saveSession(u, remember);
+        syncHeaderUI();
+        authModal.classList.add('hidden');
+        if (typeof showToast === 'function') showToast(`Signed in as ${u.name.split(' ')[0]}!`);
+      });
+
+      document.getElementById('authLogoutBtn').addEventListener('click', () => {
+        clearSession();
+        syncHeaderUI();
+        dashModal.classList.add('hidden');
+        if (typeof showToast === 'function') showToast('You have been logged out.');
+      });
+
+      syncHeaderUI();
     })();
   </script>
 
