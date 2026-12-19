@@ -706,6 +706,74 @@
       </div>
     </section>
 
+    <!-- Live Flight Radar & Flightradar24 Tracker (Right Above Interactive 3D Globe) -->
+    <section id="liveFlightRadar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-2">
+      <div class="rounded-3xl bg-white border border-sky-200 shadow-lg overflow-hidden">
+        <!-- Header + Flightradar24 Live Flight Number Search -->
+        <div class="bg-gradient-to-r from-[#091F3A] via-[#12345C] to-[#1B497D] text-white p-5 sm:p-7">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-1.5 max-w-xl">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-100 text-[11px] font-bold uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Live Flight Radar · Dubai (DXB)
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
+                Track Any Flight Live
+              </h2>
+              <p class="text-xs sm:text-sm text-sky-100">
+                Enter a flight number to open live status on <strong>Flightradar24</strong>, or explore aircraft flying live over Dubai &amp; the UAE below.
+              </p>
+            </div>
+
+            <!-- Flightradar24 Search Form -->
+            <form id="fr24SearchForm" class="w-full lg:w-auto lg:min-w-[390px] space-y-2.5">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="fr24FlightInput" type="text" placeholder="Flight no. (e.g. EK531, IX412, FZ123)"
+                  aria-label="Flight number for Flightradar24"
+                  class="flex-1 rounded-xl bg-white text-[#091F3A] placeholder:text-slate-400 px-4 py-2.5 text-sm font-bold uppercase tracking-wide border-2 border-transparent focus:border-amber-400 focus:outline-none shadow-sm" />
+                <button type="submit"
+                  class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#091F3A] text-xs sm:text-sm font-black shadow-md transition-colors whitespace-nowrap shrink-0">
+                  <i data-lucide="radar" class="w-4 h-4"></i>
+                  <span>Track Live →</span>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <span class="text-sky-200 font-semibold">Live Airport Boards:</span>
+                <a href="https://www.flightradar24.com/data/airports/dxb" target="_blank" rel="noopener noreferrer"
+                  class="px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold transition-colors">DXB Dubai</a>
+                <a href="https://www.flightradar24.com/data/airports/shj" target="_blank" rel="noopener noreferrer"
+                  class="px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold transition-colors">SHJ Sharjah</a>
+                <a href="https://www.flightradar24.com/data/airports/auh" target="_blank" rel="noopener noreferrer"
+                  class="px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold transition-colors">AUH Abu Dhabi</a>
+                <a href="https://www.flightradar24.com/data/airports/cok" target="_blank" rel="noopener noreferrer"
+                  class="px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold transition-colors">COK Cochin</a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Free Live ADS-B Radar Map Widget (AvioADSB — No API key, No cookies) -->
+        <div class="bg-[#F5FAFF] relative">
+          <iframe
+            src="https://avioadsb.org/embed/map?lat=25.25&amp;lon=55.36&amp;zoom=7"
+            width="100%"
+            height="420"
+            style="border:0;max-width:100%;display:block;"
+            title="Live flight tracker map by AvioADSB"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="px-4 py-2 bg-white border-t border-sky-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-ocean-700">
+            <span>
+              <a href="https://avioadsb.org/flight-tracker-widget" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#12345C] hover:underline">Free flight tracker widget</a> by AvioADSB · Tap any aircraft for callsign, altitude &amp; speed.
+            </span>
+            <a href="#globeExplorerSection" class="font-bold text-[#0284C7] hover:underline whitespace-nowrap">
+              Explore Interactive 3D Globe ↓
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive 3D World Globe Explorer (Full-Width Unclipped 3D Earth) -->
     <section id="globeExplorerSection" class="w-full py-10 sm:py-14 overflow-x-clip">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -5862,6 +5930,23 @@
         syncHeaderUI(null);
         dashModal.classList.add('hidden');
         if (typeof showToast === 'function') showToast('You have been logged out.');
+      });
+    })();
+  </script>
+  <script>
+    (function initFR24Tracker() {
+      const form = document.getElementById('fr24SearchForm');
+      const inp = document.getElementById('fr24FlightInput');
+      if (!form || !inp) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = inp.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!code) {
+          inp.focus();
+          if (typeof showToast === 'function') showToast('Please enter a flight number (e.g. EK531 or IX412).');
+          return;
+        }
+        window.open(`https://www.flightradar24.com/${encodeURIComponent(code)}`, '_blank', 'noopener,noreferrer');
       });
     })();
   </script>
