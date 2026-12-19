@@ -6,7 +6,7 @@
   <title>Ascent Travel &amp; Tourism — Your Journey, Perfectly Managed</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -31,8 +31,8 @@
             }
           },
           fontFamily: {
-            sans: ['Constantia', 'Caladea', 'Georgia', 'serif'],
-            serif: ['Constantia', 'Caladea', 'Georgia', 'serif'],
+            sans: ['Lato', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Arial', 'sans-serif'],
+            serif: ['Lato', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Arial', 'sans-serif'],
           }
         }
       }
@@ -40,12 +40,17 @@
   </script>
   <style>
     body {
-      font-family: 'Constantia', 'Caladea', 'Georgia', serif;
+      font-family: 'Lato', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
       background: linear-gradient(180deg, #F5FAFF 0%, #FFFFFF 45%, #FFFDF8 100%);
       color: #12345C;
     }
     h1, h2, h3, h4, .font-serif, .font-sans {
-      font-family: 'Constantia', 'Caladea', 'Georgia', serif;
+      font-family: 'Lato', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+    /* flydubai-style crisp Lato typography with straight-aligned lining tabular numerals */
+    html, body, input, select, textarea, button, table, td, th, span, p, div, a, li, dd, dt, strong, h1, h2, h3, h4, h5, h6 {
+      font-variant-numeric: lining-nums tabular-nums !important;
+      font-feature-settings: "lnum" 1, "tnum" 1 !important;
     }
   </style>
   <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
@@ -1065,25 +1070,26 @@
               <span class="cpv-chevron text-ocean-700 text-sm font-bold">▲</span>
             </button>
             <div id="cpvStepBody1" class="px-5 pb-5 space-y-5 border-t border-slate-100 pt-4">
-              <!-- Category Tabs -->
+              <!-- Category Tabs (Always visible first) -->
               <div>
                 <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-2">Category</p>
                 <div id="cpvCatTabs" class="flex flex-wrap gap-2"></div>
               </div>
 
-              <!-- Service Dropdown -->
-              <div>
+              <!-- Service Dropdown (Revealed after Category is selected) -->
+              <div id="cpvServiceWrap" class="hidden">
                 <label for="cpvServiceSelect" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Service</label>
                 <select id="cpvServiceSelect"
                   class="w-full rounded-xl bg-white border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none"></select>
               </div>
 
-              <!-- Age & Booklet Row -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Age & Booklet Row (Revealed after Service is selected for Passport) -->
+              <div id="cpvAgeBookWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="cpvAgeSelect" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Age Group</label>
                   <select id="cpvAgeSelect"
                     class="w-full rounded-xl bg-white border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
+                    <option value="">Select age group...</option>
                     <option value="Adult (> 18 yrs)">Adult: Age &gt; 18 years</option>
                     <option value="Minor (< 18 yrs)">Minor: Age &lt; 18 years</option>
                     <option value="Senior Citizen (60+)">Senior Citizen: 60+ years</option>
@@ -1093,50 +1099,58 @@
                   <label for="cpvBookletSelect" class="block text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Booklet Page Count</label>
                   <select id="cpvBookletSelect"
                     class="w-full rounded-xl bg-white border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ocean-900 focus:border-[#12345C] focus:outline-none">
+                    <option value="">Select booklet page count...</option>
                     <option value="36 Pages">36 Pages</option>
                     <option value="60 Pages">60 Pages</option>
                   </select>
                 </div>
               </div>
 
-              <!-- Processing & Applicants Stepper -->
-              <div class="flex flex-wrap items-center gap-6">
-                <div>
-                  <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Processing</p>
-                  <button type="button" id="cpvTatkalToggle"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-slate-300 bg-white text-xs font-bold text-ocean-900 transition-all">
-                    <span id="cpvTatkalDot" class="w-3.5 h-3.5 rounded-full border-2 border-slate-400 inline-block"></span>
-                    <span>⚡ Tatkal</span>
-                  </button>
+              <!-- Amber Hint when Booklet Page Count not yet selected -->
+              <div id="cpvBookletHint" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs font-medium text-amber-900">
+                Please select booklet page count above before choosing a service centre.
+              </div>
+
+              <!-- Processing & Applicants Stepper + Limits (Revealed after Booklet selected or non-Passport service chosen) -->
+              <div id="cpvOptsWrap" class="hidden space-y-4">
+                <div class="flex flex-wrap items-center gap-6">
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Processing</p>
+                    <button type="button" id="cpvTatkalToggle"
+                      class="inline-flex items-center gap-2 px-4 py-2 rounded-full border-2 border-slate-300 bg-white text-xs font-bold text-ocean-900 transition-all">
+                      <span id="cpvTatkalDot" class="w-3.5 h-3.5 rounded-full border-2 border-slate-400 inline-block"></span>
+                      <span>⚡ Tatkal (Urgent)</span>
+                    </button>
+                  </div>
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Applicants</p>
+                    <div class="inline-flex items-center gap-3 px-2 py-1 rounded-full border border-slate-300 bg-white">
+                      <button type="button" id="cpvAppMinus" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-ocean-900 font-bold text-sm flex items-center justify-center">−</button>
+                      <span id="cpvAppCount" class="text-sm font-bold text-ocean-900 w-5 text-center">1</span>
+                      <button type="button" id="cpvAppPlus" class="w-7 h-7 rounded-full bg-red-50 hover:bg-red-100 text-[#D80621] font-bold text-sm flex items-center justify-center">+</button>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-1.5">Applicants</p>
-                  <div class="inline-flex items-center gap-3 px-2 py-1 rounded-full border border-slate-300 bg-white">
-                    <button type="button" id="cpvAppMinus" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-ocean-900 font-bold text-sm flex items-center justify-center">−</button>
-                    <span id="cpvAppCount" class="text-sm font-bold text-ocean-900 w-5 text-center">1</span>
-                    <button type="button" id="cpvAppPlus" class="w-7 h-7 rounded-full bg-red-50 hover:bg-red-100 text-[#D80621] font-bold text-sm flex items-center justify-center">+</button>
+
+                <!-- Official Limit Notices -->
+                <div class="space-y-1.5">
+                  <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] text-amber-900">
+                    <strong>Appointment limit:</strong> A maximum of 4 active appointments is allowed for this service.
+                  </div>
+                  <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] text-amber-900">
+                    <strong>Applicant limit:</strong> A maximum of 4 applicants is allowed per appointment.
                   </div>
                 </div>
               </div>
 
-              <!-- Official Limit Notices -->
-              <div class="space-y-1.5">
-                <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] text-amber-900">
-                  <strong>Appointment limit:</strong> A maximum of 4 active appointments is allowed for this service.
-                </div>
-                <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] text-amber-900">
-                  <strong>Applicant limit:</strong> A maximum of 4 applicants is allowed per appointment.
-                </div>
-              </div>
-
-              <!-- Centre Grid (All 12 Official UAE Centres) -->
-              <div>
+              <!-- Centre Grid (All 12 Official UAE Centres — Revealed after Booklet selected) -->
+              <div id="cpvCentresWrap" class="hidden">
                 <h4 class="font-bold text-xs sm:text-sm text-ocean-900">Select a centre to check slot availability</h4>
                 <p class="text-[11px] text-ocean-700 mb-3">One centre will be used for all services in this booking.</p>
                 <div id="cpvCentresGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
               </div>
 
-              <div class="flex justify-end pt-2">
+              <div id="cpvStep1NextWrap" class="hidden flex justify-end pt-2">
                 <button type="button" data-next="2" class="cpv-next-btn px-6 py-2.5 rounded-xl bg-[#12345C] hover:bg-[#0E294A] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
                   Continue to Schedule →
                 </button>
@@ -1176,7 +1190,10 @@
                   </select>
                 </div>
               </div>
-              <div>
+              <div id="cpvDateHint" class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs font-medium text-amber-900">
+                Please select a preferred appointment date above to view available time slots.
+              </div>
+              <div id="cpvSlotsWrap" class="hidden">
                 <p class="text-[10px] font-bold uppercase tracking-wider text-ocean-700 mb-2">Available Time Slots (UAE Time)</p>
                 <div id="cpvSlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
               </div>
@@ -1327,6 +1344,7 @@
           <span id="prModalRef" class="font-mono text-base font-bold text-[#12345C]">ASC-CPV-000000</span>
         </div>
         <div id="prModalDetails" class="text-xs sm:text-sm text-ocean-800 space-y-1.5"></div>
+        <div id="prEmailNotifyStatus" class="hidden rounded-xl px-3 py-2 text-[11px] font-semibold"></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
           <button id="prDownloadIcsBtn" type="button"
             class="py-2.5 px-4 rounded-xl bg-white border-2 border-[#12345C] text-[#12345C] hover:bg-sky-50 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
@@ -4077,7 +4095,7 @@
             ctx.stroke();
 
             if (isActive || p.z > 0.42) {
-              ctx.font = `bold ${Math.round(12 * dpr)}px Constantia, Georgia, serif`;
+              ctx.font = `bold ${Math.round(12 * dpr)}px Lato, sans-serif`;
               const label = d.name.split(',')[0];
               const tw = ctx.measureText(label).width;
               ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
@@ -4501,25 +4519,116 @@
       const confirmBtn = document.getElementById('cpvConfirmBtn');
       if (!catTabs || !centresGrid) return;
 
+      const svcWrap = document.getElementById('cpvServiceWrap');
+      const ageBookWrap = document.getElementById('cpvAgeBookWrap');
+      const bookletHint = document.getElementById('cpvBookletHint');
+      const optsWrap = document.getElementById('cpvOptsWrap');
+      const centresWrap = document.getElementById('cpvCentresWrap');
+      const step1NextWrap = document.getElementById('cpvStep1NextWrap');
+      const dateHint = document.getElementById('cpvDateHint');
+      const slotsWrap = document.getElementById('cpvSlotsWrap');
+
       const state = {
         step: 1,
-        cat: "Passport",
-        svcIndex: 0,
+        cat: "",
+        svcIndex: -1,
+        age: "",
+        booklet: "",
         tatkal: false,
         applicants: 1,
-        centreId: "dubai-burdubai",
+        centreId: "",
         date: "",
         slot: "",
         lastBooking: null
       };
 
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
       dateInput.min = new Date().toISOString().split('T')[0];
-      dateInput.value = tomorrow.toISOString().split('T')[0];
-      state.date = dateInput.value;
+      dateInput.value = "";
+
+      function isStep1Complete() {
+        if (!state.cat || state.svcIndex < 0) return false;
+        if (state.cat === 'Passport' && !state.booklet) return false;
+        return !!state.centreId;
+      }
+
+      function updateProgressiveReveal() {
+        const hasCat = !!state.cat;
+        const hasSvc = hasCat && state.svcIndex >= 0;
+        const needsBooklet = state.cat === 'Passport';
+        const bookletReady = !needsBooklet || !!state.booklet;
+
+        if (svcWrap) svcWrap.classList.toggle('hidden', !hasCat);
+        if (ageBookWrap) ageBookWrap.classList.toggle('hidden', !(hasSvc && needsBooklet));
+        if (bookletHint) bookletHint.classList.toggle('hidden', !(hasSvc && needsBooklet && !state.booklet));
+        if (optsWrap) optsWrap.classList.toggle('hidden', !(hasSvc && bookletReady));
+        if (centresWrap) centresWrap.classList.toggle('hidden', !(hasSvc && bookletReady));
+        if (step1NextWrap) step1NextWrap.classList.toggle('hidden', !isStep1Complete());
+
+        if (dateHint) dateHint.classList.toggle('hidden', !!state.date);
+        if (slotsWrap) slotsWrap.classList.toggle('hidden', !state.date);
+      }
+
+      function validateStep(stepNum) {
+        if (stepNum === 2) {
+          if (!state.date || !state.slot) {
+            if (typeof showToast === 'function') showToast('Please select an appointment date and time slot first (*).');
+            return false;
+          }
+        }
+        if (stepNum === 3) {
+          const reqFields = ['firstName', 'lastName', 'gender', 'passport', 'dob', 'uaeAddr1', 'emergName', 'emergPhone', 'inPhone1', 'inAddr1', 'policeStation', 'pinCode'];
+          let firstBad = null;
+          let missingCount = 0;
+          applicantsWrap.querySelectorAll('.cpv-app-inp').forEach(el => {
+            el.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+          });
+          const phoneEl = document.getElementById('cpvContactPhone');
+          if (phoneEl) phoneEl.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+
+          for (let i = 1; i <= state.applicants; i++) {
+            reqFields.forEach(f => {
+              const el = applicantsWrap.querySelector(`[data-app-field="${f}"][data-app-idx="${i}"]`);
+              if (el && !el.value.trim()) {
+                el.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                if (!firstBad) firstBad = el;
+                missingCount++;
+              }
+            });
+          }
+          if (phoneEl && !phoneEl.value.trim()) {
+            phoneEl.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+            if (!firstBad) firstBad = phoneEl;
+            missingCount++;
+          }
+          if (firstBad) {
+            firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstBad.focus({ preventScroll: true });
+            if (typeof showToast === 'function') showToast(`Please fill all mandatory (*) fields (${missingCount} remaining).`);
+            return false;
+          }
+        }
+        return true;
+      }
 
       function setStep(n) {
+        // Strictly lock future steps until every preceding slot is completed
+        if (n > 1 && !isStep1Complete()) {
+          if (typeof showToast === 'function') {
+            if (!state.cat) showToast('Please select a category first.');
+            else if (state.svcIndex < 0) showToast('Please select a service first.');
+            else if (state.cat === 'Passport' && !state.booklet) showToast('Please select booklet page count first.');
+            else showToast('Please select a service centre to continue.');
+          }
+          return;
+        }
+        if (n > 2 && !validateStep(2)) {
+          if (state.step === 1) n = 2;
+          else return;
+        }
+        if (n > 3 && !validateStep(3)) {
+          if (state.step !== 3) n = 3;
+          else return;
+        }
         state.step = n;
         for (let i = 1; i <= 4; i++) {
           const body = document.getElementById(`cpvStepBody${i}`);
@@ -4569,18 +4678,30 @@
         catTabs.querySelectorAll('.cpv-cat-btn').forEach(b => {
           b.addEventListener('click', () => {
             state.cat = b.dataset.cat;
-            state.svcIndex = 0;
+            state.svcIndex = -1;
+            state.age = "";
+            state.booklet = "";
+            state.centreId = "";
+            state.date = "";
+            state.slot = "";
+            if (ageSel) ageSel.value = "";
+            if (bookSel) bookSel.value = "";
+            if (dateInput) dateInput.value = "";
             renderCats();
             renderServices();
+            renderCentres();
+            renderSlots();
+            updateProgressiveReveal();
             updateSummary();
           });
         });
       }
 
       function renderServices() {
-        const list = CATEGORIES[state.cat];
-        svcSel.innerHTML = list.map((s, idx) => `<option value="${idx}">${s.name}</option>`).join('');
-        svcSel.value = String(state.svcIndex);
+        const list = state.cat ? (CATEGORIES[state.cat] || []) : [];
+        svcSel.innerHTML = `<option value="">Select a service...</option>` +
+          list.map((s, idx) => `<option value="${idx}">${s.name}</option>`).join('');
+        svcSel.value = state.svcIndex >= 0 ? String(state.svcIndex) : "";
       }
 
       function renderCentres() {
@@ -4602,6 +4723,7 @@
           b.addEventListener('click', () => {
             state.centreId = b.dataset.cid;
             renderCentres();
+            updateProgressiveReveal();
             updateSummary();
           });
         });
@@ -4697,7 +4819,7 @@
             </div>`;
         }
         applicantsWrap.innerHTML = htmlStr;
-        applicantsWrap.querySelectorAll('.cpv-app-inp').forEach(inp => inp.addEventListener('input', updateSummary));
+        applicantsWrap.querySelectorAll('.cpv-app-inp').forEach(inp => inp.addEventListener('input', () => { inp.classList.remove('border-red-500', 'ring-2', 'ring-red-200'); updateSummary(); }));
       }
 
             function getCompletedApplicants() {
@@ -4711,26 +4833,37 @@
       }
 
       function updateSummary() {
-        const svc = CATEGORIES[state.cat][state.svcIndex] || CATEGORIES[state.cat][0];
+        const svc = (state.cat && state.svcIndex >= 0) ? CATEGORIES[state.cat][state.svcIndex] : null;
         const centre = CENTRES.find(c => c.id === state.centreId);
         const tatkalFee = state.tatkal ? 550 : 0;
         const n = state.applicants;
         const ascentDueNow = 30 * n;
-        const centreUnitFee = svc.fee + tatkalFee;
+        const centreUnitFee = (svc ? svc.fee : 0) + tatkalFee;
         const centreTotal = centreUnitFee * n;
         const grandTotal = centreTotal + ascentDueNow;
 
-        document.getElementById('cpvStep1Sub').textContent = `1 Service · ${n} Applicant${n > 1 ? 's' : ''}`;
+        document.getElementById('cpvStep1Sub').textContent = svc ? `1 Service · ${n} Applicant${n > 1 ? 's' : ''}` : 'Select Service and Centre';
         document.getElementById('cpvStep2Sub').textContent = state.slot ? `${state.date} · ${state.slot}` : 'Pick a date and time slot';
         document.getElementById('cpvStep3Sub').textContent = `${getCompletedApplicants()}/${n} applicants complete`;
 
-        document.getElementById('cpvSumCat').textContent = state.cat;
-        document.getElementById('cpvSumSvc').textContent = svc.name;
-        document.getElementById('cpvSumMeta').textContent = `${ageSel.value} · ${bookSel.value}${state.tatkal ? ' · ⚡ Tatkal' : ''}`;
+        document.getElementById('cpvSumCat').textContent = state.cat || 'Select category';
+        document.getElementById('cpvSumSvc').textContent = svc ? svc.name : '—';
+        const metaParts = [];
+        if (state.cat === 'Passport') {
+          if (ageSel.value) metaParts.push(ageSel.value);
+          if (bookSel.value) metaParts.push(bookSel.value);
+        }
+        if (state.tatkal) metaParts.push('⚡ Tatkal');
+        document.getElementById('cpvSumMeta').textContent = metaParts.join(' · ');
         document.getElementById('cpvSumCentre').textContent = centre ? centre.name : 'Select a centre';
         document.getElementById('cpvSumSchedule').textContent = state.slot ? `${state.date} at ${state.slot}` : 'Not selected';
         document.getElementById('cpvSumApps').textContent = `Total: ${n}`;
-        document.getElementById('cpvSumTotal').textContent = `AED ${ascentDueNow.toFixed(2)}`;
+        document.getElementById('cpvSumTotal').textContent = svc ? `AED ${ascentDueNow.toFixed(2)}` : '—';
+
+        if (!svc) {
+          feeTable.innerHTML = `<p class="text-xs text-ocean-700">Complete Step 1 (Service &amp; Centre) to view the indicative fee breakdown.</p>`;
+          return;
+        }
 
         const breakdownRows = svc.exact ? `
           <div class="flex justify-between"><span>Government fee (${n}× AED ${svc.govFee.toFixed(2)})</span><strong>AED ${(svc.govFee * n).toFixed(2)}</strong></div>
@@ -4781,10 +4914,38 @@
       document.querySelectorAll('.cpv-step-btn').forEach(btn => btn.addEventListener('click', () => setStep(Number(btn.dataset.step))));
       document.querySelectorAll('.cpv-next-btn').forEach(btn => btn.addEventListener('click', () => setStep(Number(btn.dataset.next))));
 
-      svcSel.addEventListener('change', () => { state.svcIndex = Number(svcSel.value); updateSummary(); });
-      ageSel.addEventListener('change', updateSummary);
-      bookSel.addEventListener('change', updateSummary);
-      dateInput.addEventListener('change', () => { state.date = dateInput.value; updateSummary(); });
+      svcSel.addEventListener('change', () => {
+        state.svcIndex = svcSel.value === "" ? -1 : Number(svcSel.value);
+        state.centreId = "";
+        state.date = "";
+        state.slot = "";
+        if (dateInput) dateInput.value = "";
+        if (state.cat === 'Passport') {
+          state.age = "";
+          state.booklet = "";
+          if (ageSel) ageSel.value = "";
+          if (bookSel) bookSel.value = "";
+        }
+        renderCentres();
+        renderSlots();
+        updateProgressiveReveal();
+        updateSummary();
+      });
+      ageSel.addEventListener('change', () => { state.age = ageSel.value; updateProgressiveReveal(); updateSummary(); });
+      bookSel.addEventListener('change', () => {
+        state.booklet = bookSel.value;
+        if (!state.booklet) state.centreId = "";
+        renderCentres();
+        updateProgressiveReveal();
+        updateSummary();
+      });
+      dateInput.addEventListener('change', () => {
+        state.date = dateInput.value;
+        state.slot = "";
+        renderSlots();
+        updateProgressiveReveal();
+        updateSummary();
+      });
       modeSel.addEventListener('change', updateSummary);
 
       tatkalBtn.addEventListener('click', () => {
@@ -4817,18 +4978,13 @@
         }
       });
 
+      // Change this email if you want automatic booking alerts sent to a different inbox (e.g. your Gmail)
+      const ASCENT_NOTIFY_EMAIL = 'info@ascenttravel.ae';
+
       confirmBtn.addEventListener('click', () => {
-        if (!state.slot) {
-          if (typeof showToast === 'function') showToast('Please pick a date and time slot in Step 2.');
-          setStep(2);
-          return;
-        }
+        if (!validateStep(2)) { setStep(2); return; }
+        if (!validateStep(3)) { setStep(3); return; }
         const phone = document.getElementById('cpvContactPhone').value.trim();
-        if (!phone) {
-          if (typeof showToast === 'function') showToast('Please enter your mobile / WhatsApp number in Step 3.');
-          setStep(3);
-          return;
-        }
         const applicantsList = [];
         for (let i = 1; i <= state.applicants; i++) {
           const fn = applicantsWrap.querySelector(`[data-app-field="firstName"][data-app-idx="${i}"]`)?.value.trim() || '';
@@ -4881,6 +5037,45 @@
         const waMsg = `Hello Ascent Travel & Tourism, I booked a Consular/Passport Appointment.\nRef: ${ref}\nCategory: ${state.cat}\nService: ${svc.name}\nOptions: ${ageSel.value}, ${bookSel.value}${state.tatkal ? ', TATKAL' : ''}\nCentre: ${centre.name}\nDate & Slot: ${state.date} at ${state.slot}\nMode: ${modeSel.value}\nApplicants:\n${applicantsList.map((a, idx) => `#${idx+1} ${a.name} | ${a.gender} | PP: ${a.passport} | DOB: ${a.dob} | ARN: ${a.arn}\nUAE: ${a.uaeAddr} | Emerg: ${a.emerg}\nIndia: ${a.inAddr} | IN Mob: ${a.inPhone}`).join('\n')}\nPay Now to Ascent: AED ${(30 * state.applicants).toFixed(2)} | Balance at Centre: AED ${((svc.fee + (state.tatkal ? 550 : 0)) * state.applicants).toFixed(2)}\nPhone: ${phone}`;
         document.getElementById('prWhatsappConfirmLink').href = `https://wa.me/971503426943?text=${encodeURIComponent(waMsg)}`;
         document.getElementById('prConfirmModal').classList.remove('hidden');
+
+        // Send AUTOMATIC silent email notification to Ascent Travel inbox (zero customer effort!)
+        const mailStatusEl = document.getElementById('prEmailNotifyStatus');
+        if (mailStatusEl) {
+          mailStatusEl.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold bg-sky-50 border border-sky-200 text-sky-900';
+          mailStatusEl.textContent = 'Sending automatic booking notification to Ascent Desk email...';
+        }
+        fetch(`https://formsubmit.co/ajax/${ASCENT_NOTIFY_EMAIL}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `New Passport/Consular Booking ${ref} — ${centre.name}`,
+            _template: 'table',
+            Reference: ref,
+            Category: state.cat,
+            Service: svc.name,
+            Options: `${ageSel.value} | ${bookSel.value}${state.tatkal ? ' | TATKAL' : ''}`,
+            Centre: centre.name,
+            Schedule: `${state.date} at ${state.slot}`,
+            Mode: modeSel.value,
+            PayNow_Ascent: `AED ${(30 * state.applicants).toFixed(2)}`,
+            Balance_At_Centre: `AED ${((svc.fee + (state.tatkal ? 550 : 0)) * state.applicants).toFixed(2)}`,
+            Contact_Phone: phone,
+            Contact_Email: state.lastBooking.email || 'Not provided',
+            Applicants_Details: applicantsList.map((a, idx) => `#${idx+1} ${a.name} | ${a.gender} | PP: ${a.passport} | DOB: ${a.dob} | ARN: ${a.arn} | UAE: ${a.uaeAddr} | Emerg: ${a.emerg} | India: ${a.inAddr} | IN Mob: ${a.inPhone}`).join(' || ')
+          })
+        }).then(r => r.ok ? r.json() : Promise.reject(r.status))
+          .then(() => {
+            if (mailStatusEl) {
+              mailStatusEl.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900';
+              mailStatusEl.textContent = `Automatic booking alert sent to ${ASCENT_NOTIFY_EMAIL}.`;
+            }
+          })
+          .catch(() => {
+            if (mailStatusEl) {
+              mailStatusEl.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold bg-amber-50 border border-amber-200 text-amber-900';
+              mailStatusEl.textContent = 'Click "Confirm on WhatsApp" below to send details instantly (email activates after first-time inbox confirmation).';
+            }
+          });
       });
 
       document.getElementById('prCloseModalBtn').addEventListener('click', () => {
@@ -4919,6 +5114,7 @@
       renderSlots();
       renderApplicants();
       loadSavedBadge();
+      updateProgressiveReveal();
       setStep(1);
     })();
 
