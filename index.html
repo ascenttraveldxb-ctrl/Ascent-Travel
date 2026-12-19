@@ -721,7 +721,7 @@
                 Track Any Flight Live
               </h2>
               <p class="text-xs sm:text-sm text-sky-100">
-                Enter a flight number to open live status on <strong>Flightradar24</strong>, or explore aircraft flying live over Dubai &amp; the UAE below.
+                Check live departure, arrival, terminal, gate &amp; delay status <strong>right here on Ascent Travel</strong> — plus explore live aircraft over Dubai &amp; the UAE below.
               </p>
             </div>
 
@@ -734,7 +734,7 @@
                 <button type="submit"
                   class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#091F3A] text-xs sm:text-sm font-black shadow-md transition-colors whitespace-nowrap shrink-0">
                   <i data-lucide="radar" class="w-4 h-4"></i>
-                  <span>Track Live →</span>
+                  <span>Check Status</span>
                 </button>
               </div>
               <div class="flex flex-wrap items-center gap-2 text-[11px]">
@@ -751,6 +751,9 @@
             </form>
           </div>
         </div>
+
+        <!-- In-Page Live Flight Status Card (Keeps Customers on Ascent Travel!) -->
+        <div id="fr24StatusCard" class="hidden border-b border-sky-200 bg-gradient-to-br from-[#F5FAFF] via-white to-[#EFF8FF] p-5 sm:p-6"></div>
 
         <!-- Free Live ADS-B Radar Map Widget (AvioADSB — No API key, No cookies) -->
         <div class="bg-[#F5FAFF] relative">
@@ -5937,8 +5940,142 @@
     (function initFR24Tracker() {
       const form = document.getElementById('fr24SearchForm');
       const inp = document.getElementById('fr24FlightInput');
-      if (!form || !inp) return;
-      form.addEventListener('submit', (e) => {
+      const card = document.getElementById('fr24StatusCard');
+      if (!form || !inp || !card) return;
+
+      const API_BASE = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL) ? BACKEND_URL : 'https://ascent-travel.onrender.com';
+
+      function esc(s) {
+        return String(s ?? '—').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      }
+
+      function statusBadge(statusRaw, delayMin) {
+        const s = String(statusRaw || 'scheduled').toLowerCase();
+        if (s.includes('cancel')) return { label: 'CANCELLED', cls: 'bg-red-100 text-red-800 border-red-300' };
+        if (s.includes('land') || s.includes('arriv')) return { label: 'LANDED', cls: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
+        if (s.includes('active') || s.includes('air') || s.includes('en-route')) return { label: delayMin > 10 ? `IN FLIGHT · +${delayMin}m DELAY` : 'IN FLIGHT · ON TIME', cls: delayMin > 10 ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-sky-100 text-sky-900 border-sky-300' };
+        if (delayMin && Number(delayMin) > 10) return { label: `DELAYED +${delayMin} MIN`, cls: 'bg-amber-100 text-amber-900 border-amber-300' };
+        return { label: s.toUpperCase() || 'SCHEDULED', cls: 'bg-emerald-50 text-emerald-800 border-emerald-300' };
+      }
+
+      function fmtTime(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return esc(iso);
+        return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+      }
+
+      function renderResult(code, data) {
+        const delay = Number(data.delayMinutes || data.departure?.delay || data.arrival?.delay || 0);
+        const badge = statusBadge(data.status, delay);
+        const dep = data.departure || {};
+        const arr = data.arrival || {};
+        const airline = data.airline || 'Airline';
+        const depCode = dep.iata || 'DEP';
+        const arrCode = arr.iata || 'ARR';
+        const shareText = `Live Flight Status for ${code} (${depCode} → ${arrCode}): ${badge.label}. Checked on Ascent Travel & Tourism: ${window.location.href.split('#')[0]}#liveFlightRadar`;
+        const progressPct = badge.label === 'LANDED' ? 100 : badge.label.startsWith('IN FLIGHT') ? 58 : badge.label === 'CANCELLED' ? 0 : 12;
+
+        card.innerHTML = `
+          <div class="rounded-2xl bg-white border border-sky-200 shadow-md p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xl sm:text-2xl font-black text-[#091F3A] tracking-tight">${esc(code)}</span>
+                  <span class="text-xs sm:text-sm font-bold text-ocean-700">${esc(airline)}</span>
+                  ${data.aircraft ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-semibold text-slate-700">${esc(data.aircraft)}</span>` : ''}
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Live status displayed on Ascent Travel &amp; Tourism${data.updatedAt ? ' · Updated ' + esc(fmtTime(data.updatedAt)) : ''}${data.cached ? ' (cached)' : ''}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-black tracking-wide ${badge.cls}">
+                  <span class="w-2 h-2 rounded-full bg-current"></span>
+                  ${esc(badge.label)}
+                </span>
+                <button type="button" id="fr24CloseCardBtn" aria-label="Close flight status"
+                  class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center">✕</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <div class="md:col-span-4 space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Departure</span>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl sm:text-3xl font-black text-[#12345C]">${esc(depCode)}</span>
+                  <span class="text-xs font-bold text-ocean-700 truncate">${esc(dep.airport || '')}</span>
+                </div>
+                <p class="text-sm font-bold text-[#091F3A]">${fmtTime(dep.estimated || dep.scheduled)} <span class="text-[11px] font-medium text-slate-500">${fmtDate(dep.estimated || dep.scheduled)}</span></p>
+                <div class="flex flex-wrap gap-2 text-[11px] text-ocean-800 font-semibold">
+                  <span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200">Terminal: ${esc(dep.terminal || 'TBA')}</span>
+                  <span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200">Gate: ${esc(dep.gate || 'TBA')}</span>
+                </div>
+              </div>
+
+              <div class="md:col-span-4 px-2 py-2 flex flex-col items-center justify-center">
+                <div class="w-full h-2 rounded-full bg-sky-100 relative overflow-hidden">
+                  <div class="h-full rounded-full bg-gradient-to-r from-[#12345C] to-[#0284C7]" style="width:${progressPct}%;"></div>
+                </div>
+                <span class="mt-2 text-[11px] font-bold text-[#12345C]">${esc(depCode)} ✈ ${esc(arrCode)}</span>
+              </div>
+
+              <div class="md:col-span-4 md:text-right space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Arrival</span>
+                <div class="flex items-baseline md:justify-end gap-2">
+                  <span class="text-xs font-bold text-ocean-700 truncate">${esc(arr.airport || '')}</span>
+                  <span class="text-2xl sm:text-3xl font-black text-[#12345C]">${esc(arrCode)}</span>
+                </div>
+                <p class="text-sm font-bold text-[#091F3A]">${fmtTime(arr.estimated || arr.scheduled)} <span class="text-[11px] font-medium text-slate-500">${fmtDate(arr.estimated || arr.scheduled)}</span></p>
+                <div class="flex flex-wrap md:justify-end gap-2 text-[11px] text-ocean-800 font-semibold">
+                  <span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200">Terminal: ${esc(arr.terminal || 'TBA')}</span>
+                  <span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200">Gate: ${esc(arr.gate || 'TBA')}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+              <a href="https://wa.me/?text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                <span>Share Live Status on WhatsApp</span>
+              </a>
+              <div class="flex items-center gap-3 text-xs">
+                <a href="https://wa.me/971503426943?text=${encodeURIComponent('Hi Ascent Travel, I need assistance with flight ' + code)}" target="_blank" rel="noopener noreferrer"
+                  class="font-bold text-[#12345C] hover:underline">Need Rebooking Help?</a>
+                <a href="https://www.flightradar24.com/${encodeURIComponent(code)}" target="_blank" rel="noopener noreferrer"
+                  class="text-slate-500 hover:text-[#12345C] hover:underline">External Radar ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('fr24CloseCardBtn')?.addEventListener('click', () => card.classList.add('hidden'));
+      }
+
+      function renderFallback(code, reason) {
+        card.innerHTML = `
+          <div class="rounded-2xl bg-white border border-amber-200 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-sm font-black text-[#091F3A]">Live status for <span class="text-[#D80621]">${esc(code)}</span> isn't connected yet</p>
+              <p class="text-xs text-ocean-700">${esc(reason)} Our 24/7 Dubai desk can confirm live gate, delay &amp; rebooking details instantly.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a href="https://wa.me/971503426943?text=${encodeURIComponent('Hi Ascent Travel, please check live status for flight ' + code)}" target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Ask Desk on WhatsApp</a>
+              <a href="https://www.flightradar24.com/${encodeURIComponent(code)}" target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[#12345C] text-xs font-bold">Open External Radar ↗</a>
+              <button type="button" id="fr24CloseCardBtn" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">✕</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('fr24CloseCardBtn')?.addEventListener('click', () => card.classList.add('hidden'));
+      }
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const code = inp.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
         if (!code) {
@@ -5946,7 +6083,22 @@
           if (typeof showToast === 'function') showToast('Please enter a flight number (e.g. EK531 or IX412).');
           return;
         }
-        window.open(`https://www.flightradar24.com/${encodeURIComponent(code)}`, '_blank', 'noopener,noreferrer');
+        card.classList.remove('hidden');
+        card.innerHTML = `<div class="rounded-2xl bg-white border border-sky-200 p-5 text-center text-sm font-bold text-[#12345C]">Checking live status for ${esc(code)}...</div>`;
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        try {
+          const res = await fetch(`${API_BASE}/api/flight-status?flight=${encodeURIComponent(code)}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data && data.departure) {
+            renderResult(code, data);
+          } else {
+            renderFallback(code, 'No active schedule was returned for this flight number right now.');
+          }
+        } catch (err) {
+          renderFallback(code, 'Add the /api/flight-status route & free AviationStack key on your Render backend to display live updates here.');
+        }
       });
     })();
   </script>
