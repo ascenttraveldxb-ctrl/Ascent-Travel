@@ -1774,9 +1774,9 @@
 
   <!-- Agency Location & Interactive Map Section -->
   <section id="location" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-    <div class="rounded-3xl bg-white border border-sky-200 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-      <!-- Location Details -->
-      <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-gradient-to-br from-[#F5FAFF] via-white to-[#EFF8FF] space-y-6">
+    <div class="rounded-3xl bg-white border border-sky-200 shadow-xl overflow-hidden flex flex-col">
+      <!-- Location Details (Full-Width Clean Header Bar Above Larger Map) -->
+      <div class="p-6 sm:p-8 lg:p-9 bg-gradient-to-r from-[#F5FAFF] via-white to-[#EFF8FF] border-b border-sky-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-4">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#12345C]/10 text-[#12345C] text-xs font-bold uppercase tracking-wider">
             <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#D80621]"></i>
@@ -1839,12 +1839,12 @@
         </div>
       </div>
 
-      <!-- Free Embedded Google Map (Zero API Key Required) -->
-      <div class="lg:col-span-7 min-h-[320px] sm:min-h-[380px] bg-sky-50 relative">
+      <!-- Free Embedded Google Map (Large Full-Width — Zero API Key Required) -->
+      <div class="w-full h-[460px] sm:h-[540px] lg:h-[600px] bg-sky-50 relative">
         <iframe
           title="Ascent Travel & Tourism Dubai Location Map"
           src="https://maps.google.com/maps?q=25.2622317,55.431004&z=16&output=embed"
-          class="w-full h-full min-h-[320px] sm:min-h-[380px] border-0"
+          class="w-full h-full border-0 block"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen></iframe>
