@@ -1839,11 +1839,22 @@
         </div>
       </div>
 
-      <!-- Free Embedded Google Map (Large Full-Width — Zero API Key Required) -->
-      <div class="w-full h-[460px] sm:h-[540px] lg:h-[600px] bg-sky-50 relative">
+      <!-- Free Embedded Google Map (Ultra-Realistic Satellite Hybrid View — Zero API Key Required) -->
+      <div class="w-full h-[460px] sm:h-[540px] lg:h-[600px] bg-[#091F3A] relative">
+        <div class="absolute top-3 right-3 z-10 inline-flex items-center gap-1 p-1 rounded-xl bg-[#091F3A]/85 backdrop-blur-md border border-white/25 shadow-lg">
+          <button type="button" id="locSatelliteBtn"
+            class="px-3 py-1.5 rounded-lg bg-amber-400 text-[#091F3A] text-xs font-black transition-colors whitespace-nowrap">
+            Satellite
+          </button>
+          <button type="button" id="locStreetBtn"
+            class="px-3 py-1.5 rounded-lg text-white hover:bg-white/15 text-xs font-bold transition-colors whitespace-nowrap">
+            Street Map
+          </button>
+        </div>
         <iframe
-          title="Ascent Travel & Tourism Dubai Location Map"
-          src="https://maps.google.com/maps?q=25.2622317,55.431004&z=16&output=embed"
+          id="ascentLocationMap"
+          title="Ascent Travel & Tourism Dubai Satellite Location Map"
+          src="https://maps.google.com/maps?q=25.2622317,55.431004&z=18&t=h&output=embed"
           class="w-full h-full border-0 block"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
@@ -6099,6 +6110,28 @@
         } catch (err) {
           renderFallback(code, 'Add the /api/flight-status route & free AviationStack key on your Render backend to display live updates here.');
         }
+      });
+    })();
+  </script>
+  <script>
+    (function initLocationMapToggle() {
+      const iframe = document.getElementById('ascentLocationMap');
+      const satBtn = document.getElementById('locSatelliteBtn');
+      const strBtn = document.getElementById('locStreetBtn');
+      if (!iframe || !satBtn || !strBtn) return;
+
+      const activeCls = 'px-3 py-1.5 rounded-lg bg-amber-400 text-[#091F3A] text-xs font-black transition-colors whitespace-nowrap';
+      const idleCls = 'px-3 py-1.5 rounded-lg text-white hover:bg-white/15 text-xs font-bold transition-colors whitespace-nowrap';
+
+      satBtn.addEventListener('click', () => {
+        iframe.src = 'https://maps.google.com/maps?q=25.2622317,55.431004&z=18&t=h&output=embed';
+        satBtn.className = activeCls;
+        strBtn.className = idleCls;
+      });
+      strBtn.addEventListener('click', () => {
+        iframe.src = 'https://maps.google.com/maps?q=25.2622317,55.431004&z=16&t=m&output=embed';
+        strBtn.className = activeCls;
+        satBtn.className = idleCls;
       });
     })();
   </script>
