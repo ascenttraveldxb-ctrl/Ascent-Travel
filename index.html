@@ -1886,7 +1886,7 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <p class="text-[11px] text-slate-500">Reviews appear immediately on this browser. Want to help us grow past 246 Google reviews? Post on Google Maps after submitting too!</p>
+              <p class="text-[11px] text-slate-500">Submitting saves your review here and automatically copies the text so you can paste &amp; post on Google Maps in 5 seconds.</p>
               <button type="submit"
                 class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md transition-colors">
                 Submit Review
@@ -1895,13 +1895,20 @@
           </form>
 
           <div id="revSuccessBanner" class="hidden mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="text-xs sm:text-sm text-emerald-950 font-semibold">
-              Thank you! Your review is now live above. Also share it on Google Maps to help more travelers find us!
+            <div class="text-xs sm:text-sm text-emerald-950">
+              <div id="revCopyStatus" class="font-bold">Thank you! Your review is live above &amp; copied to your clipboard.</div>
+              <div class="text-[11px] sm:text-xs text-emerald-800 mt-0.5">Tap below, select your stars on Google Maps, paste your review &amp; tap Post.</div>
             </div>
-            <a href="https://maps.app.goo.gl/G5pDmwMKgPFkWnAk7" target="_blank" rel="noopener noreferrer"
-              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap shrink-0">
-              Post on Google Maps ★
-            </a>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="revCopyAgainBtn"
+                class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold whitespace-nowrap transition-colors">
+                Copy Again
+              </button>
+              <a href="https://maps.app.goo.gl/G5pDmwMKgPFkWnAk7" target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap transition-colors">
+                Paste &amp; Post on Google Maps ★
+              </a>
+            </div>
           </div>
         </div>
 
@@ -6686,6 +6693,48 @@
         b.addEventListener('click', () => paintStars(Number(b.dataset.star)));
       });
 
+      const copyStatusEl = document.getElementById('revCopyStatus');
+      const copyAgainBtn = document.getElementById('revCopyAgainBtn');
+      let lastCopiedReviewText = '';
+
+      function copyReviewText(str) {
+        if (!str) return Promise.resolve(false);
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(str).then(() => true).catch(() => fallbackCopy(str));
+        }
+        return Promise.resolve(fallbackCopy(str));
+      }
+
+      function fallbackCopy(str) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = str;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      if (copyAgainBtn) {
+        copyAgainBtn.addEventListener('click', () => {
+          copyReviewText(lastCopiedReviewText).then(ok => {
+            if (copyStatusEl) {
+              copyStatusEl.textContent = ok
+                ? 'Copied again! Now tap Google Maps, paste & tap Post.'
+                : 'Please copy your review text manually from above to post on Google Maps.';
+            }
+          });
+        });
+      }
+
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('revName').value.trim();
@@ -6702,12 +6751,20 @@
         const list = loadReviews();
         list.unshift(entry);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50))); } catch {}
+        lastCopiedReviewText = text;
+        copyReviewText(text).then(ok => {
+          if (copyStatusEl) {
+            copyStatusEl.textContent = ok
+              ? 'Thank you! Your review is live above & copied to your clipboard.'
+              : 'Thank you! Your review is live above. Copy it below to share on Google Maps too.';
+          }
+        });
         form.reset();
         paintStars(5);
         form.classList.add('hidden');
         banner.classList.remove('hidden');
         renderReviews();
-        wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
 
       paintStars(5);
