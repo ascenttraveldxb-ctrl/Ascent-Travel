@@ -1825,6 +1825,86 @@
           </article>
         </div>
 
+        <!-- Live In-Site Customer Reviews Added on Ascent Travel -->
+        <div id="inSiteReviewsWrap" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-[#12345C]">Latest Reviews Submitted on Our Website</h3>
+            <span id="inSiteReviewCount" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">0 new</span>
+          </div>
+          <div id="inSiteReviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Write a Review Directly on Ascent Travel -->
+        <div class="rounded-3xl bg-white border-2 border-sky-200 shadow-md p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#12345C]">Write a Review on Our Website</h3>
+              <p class="text-xs sm:text-sm text-ocean-700 mt-0.5">Share your experience with flights, visas, passport renewal, or holidays — it appears instantly below!</p>
+            </div>
+            <button type="button" id="toggleReviewFormBtn"
+              class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#12345C] hover:bg-[#091F3A] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap">
+              <span>+ Write a Review</span>
+            </button>
+          </div>
+
+          <form id="ascentReviewForm" class="hidden space-y-4 pt-4 border-t border-slate-100">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="revName" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-700 mb-1">Your Name *</label>
+                <input id="revName" type="text" required placeholder="e.g. Rahul K."
+                  class="w-full rounded-xl bg-[#F5FAFF] border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none" />
+              </div>
+              <div>
+                <label for="revService" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-700 mb-1">Service Used</label>
+                <select id="revService"
+                  class="w-full rounded-xl bg-[#F5FAFF] border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none">
+                  <option value="Flight Booking">Flight Booking</option>
+                  <option value="UAE Visit / A2A Visa">UAE Visit / A2A Visa</option>
+                  <option value="Canada Multiple-Entry Visa">Canada Multiple-Entry Visa</option>
+                  <option value="Passport Renewal / Consular">Passport Renewal / Consular</option>
+                  <option value="Holiday Package">Holiday Package</option>
+                  <option value="Hotel Booking">Hotel Booking</option>
+                </select>
+              </div>
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-ocean-700 mb-1">Your Rating *</span>
+                <div id="revStarsPicker" class="flex items-center gap-1 py-1.5" role="radiogroup" aria-label="Star rating">
+                  <button type="button" data-star="1" class="text-2xl leading-none text-amber-400 hover:scale-110 transition-transform" aria-label="1 star">★</button>
+                  <button type="button" data-star="2" class="text-2xl leading-none text-amber-400 hover:scale-110 transition-transform" aria-label="2 stars">★</button>
+                  <button type="button" data-star="3" class="text-2xl leading-none text-amber-400 hover:scale-110 transition-transform" aria-label="3 stars">★</button>
+                  <button type="button" data-star="4" class="text-2xl leading-none text-amber-400 hover:scale-110 transition-transform" aria-label="4 stars">★</button>
+                  <button type="button" data-star="5" class="text-2xl leading-none text-amber-400 hover:scale-110 transition-transform" aria-label="5 stars">★</button>
+                  <span id="revStarLabel" class="ml-2 text-xs font-bold text-[#12345C]">5 / 5</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="revText" class="block text-[11px] font-bold uppercase tracking-wider text-ocean-700 mb-1">Your Review *</label>
+              <textarea id="revText" rows="3" required placeholder="Tell others about your fare, visa speed, or customer service..."
+                class="w-full rounded-xl bg-[#F5FAFF] border border-sky-200 px-3.5 py-2.5 text-sm text-ocean-900 focus:border-[#12345C] focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p class="text-[11px] text-slate-500">Reviews appear immediately on this browser. Want to help us grow past 246 Google reviews? Post on Google Maps after submitting too!</p>
+              <button type="submit"
+                class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md transition-colors">
+                Submit Review
+              </button>
+            </div>
+          </form>
+
+          <div id="revSuccessBanner" class="hidden mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm text-emerald-950 font-semibold">
+              Thank you! Your review is now live above. Also share it on Google Maps to help more travelers find us!
+            </div>
+            <a href="https://maps.app.goo.gl/G5pDmwMKgPFkWnAk7" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap shrink-0">
+              Post on Google Maps ★
+            </a>
+          </div>
+        </div>
+
         <!-- Direct Links to Highlighted Google Maps Reviews -->
         <div class="rounded-2xl bg-white border border-sky-200 px-5 py-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -6529,6 +6609,109 @@
       printBtn?.addEventListener('click', () => window.print());
       renderTabs();
       renderItems();
+    })();
+  </script>
+  <script>
+    // --- In-Site Customer Review Submission & Live Display ---
+    (function initInSiteReviews() {
+      const toggleBtn = document.getElementById('toggleReviewFormBtn');
+      const form = document.getElementById('ascentReviewForm');
+      const wrap = document.getElementById('inSiteReviewsWrap');
+      const grid = document.getElementById('inSiteReviewsGrid');
+      const countEl = document.getElementById('inSiteReviewCount');
+      const banner = document.getElementById('revSuccessBanner');
+      const starsPicker = document.getElementById('revStarsPicker');
+      const starLabel = document.getElementById('revStarLabel');
+      if (!toggleBtn || !form || !grid) return;
+
+      const STORAGE_KEY = 'ascent_site_reviews_v1';
+      let selectedRating = 5;
+
+      function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      }
+
+      function paintStars(r) {
+        selectedRating = r;
+        starsPicker.querySelectorAll('button').forEach(b => {
+          const v = Number(b.dataset.star);
+          b.className = v <= r
+            ? 'text-2xl leading-none text-amber-400 hover:scale-110 transition-transform'
+            : 'text-2xl leading-none text-slate-300 hover:scale-110 transition-transform';
+        });
+        if (starLabel) starLabel.textContent = `${r} / 5`;
+      }
+
+      function loadReviews() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+        catch { return []; }
+      }
+
+      function renderReviews() {
+        const list = loadReviews();
+        if (!list.length) {
+          wrap.classList.add('hidden');
+          return;
+        }
+        wrap.classList.remove('hidden');
+        countEl.textContent = `${list.length} new`;
+        grid.innerHTML = list.map(r => {
+          const stars = '★'.repeat(r.rating) + '☆'.repeat(Math.max(0, 5 - r.rating));
+          return `
+            <article class="bg-white rounded-2xl p-5 border-2 border-emerald-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-amber-500 text-sm tracking-tight">${stars}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-bold">Website Review</span>
+                </div>
+                <p class="text-xs sm:text-sm text-ocean-900 leading-relaxed font-medium">“${esc(r.text)}”</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                <span class="font-bold text-[#12345C]">${esc(r.name)}</span>
+                <span class="text-ocean-700">${esc(r.service)} · ${esc(r.date)}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        form.classList.toggle('hidden');
+        if (!form.classList.contains('hidden')) {
+          document.getElementById('revName')?.focus();
+        }
+      });
+
+      starsPicker?.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => paintStars(Number(b.dataset.star)));
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('revName').value.trim();
+        const service = document.getElementById('revService').value;
+        const text = document.getElementById('revText').value.trim();
+        if (!name || !text) return;
+        const entry = {
+          name,
+          service,
+          text,
+          rating: selectedRating,
+          date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+        };
+        const list = loadReviews();
+        list.unshift(entry);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50))); } catch {}
+        form.reset();
+        paintStars(5);
+        form.classList.add('hidden');
+        banner.classList.remove('hidden');
+        renderReviews();
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      paintStars(5);
+      renderReviews();
     })();
   </script>
 </body>
