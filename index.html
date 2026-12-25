@@ -91,6 +91,13 @@
             <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-300"></i>
             <span>+971 50 803 4825</span>
           </a>
+          <select id="langSelect" aria-label="Select Language"
+            class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/35 text-white text-xs font-bold focus:outline-none cursor-pointer">
+            <option value="en" class="text-[#091F3A]">EN</option>
+            <option value="ml" class="text-[#091F3A]">മലയാളം</option>
+            <option value="ar" class="text-[#091F3A]">العربية</option>
+            <option value="hi" class="text-[#091F3A]">हिन्दी</option>
+          </select>
         </div>
       </div>
     </div>
@@ -707,6 +714,46 @@
     </section>
 
     <!-- Live Flight Radar & Flightradar24 Tracker (Right Above Interactive 3D Globe) -->
+    <!-- Travel Essentials Bar: Live Dubai Clock & Instant AED Currency Converter -->
+    <section id="travelEssentialsBar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-0">
+      <div class="rounded-2xl bg-gradient-to-r from-[#091F3A] via-[#12345C] to-[#1B497D] text-white px-5 py-3.5 shadow-lg border border-sky-400/25 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center shrink-0">
+              <i data-lucide="clock" class="w-4 h-4 text-amber-300"></i>
+            </span>
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-200">Dubai Local Time (GST)</span>
+              <span id="liveDubaiClock" class="text-sm sm:text-base font-black text-white tracking-wide">--:--:--</span>
+            </div>
+          </div>
+          <span class="hidden sm:inline h-7 w-px bg-white/20"></span>
+          <span class="text-[11px] font-semibold text-emerald-200 inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Live Desk Open 24/7
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 whitespace-nowrap">Quick AED Converter:</span>
+          <input id="aedConvAmount" type="number" min="1" value="100" aria-label="Amount in AED"
+            class="w-20 rounded-lg bg-white text-[#091F3A] font-black px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          <span class="font-bold text-sky-100">AED =</span>
+          <select id="aedConvTarget" aria-label="Target currency"
+            class="rounded-lg bg-white/15 border border-white/30 text-white font-bold px-2 py-1.5 text-xs focus:outline-none cursor-pointer">
+            <option value="INR" class="text-[#091F3A]">INR (₹)</option>
+            <option value="USD" class="text-[#091F3A]">USD ($)</option>
+            <option value="EUR" class="text-[#091F3A]">EUR (€)</option>
+            <option value="GBP" class="text-[#091F3A]">GBP (£)</option>
+            <option value="CAD" class="text-[#091F3A]">CAD (C$)</option>
+            <option value="SAR" class="text-[#091F3A]">SAR (ر.س)</option>
+          </select>
+          <span id="aedConvResult" class="px-3 py-1.5 rounded-lg bg-amber-400 text-[#091F3A] font-black text-xs sm:text-sm whitespace-nowrap">₹ 2,290.00</span>
+          <span class="text-[10px] text-sky-200/80 hidden xl:inline">*Indicative</span>
+        </div>
+      </div>
+    </section>
+
     <section id="liveFlightRadar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-2">
       <div class="rounded-3xl bg-white border border-sky-200 shadow-lg overflow-hidden">
         <!-- Header + Flightradar24 Live Flight Number Search -->
@@ -1120,7 +1167,53 @@
   </section>
 
   <!-- Ascent Consular & Passport Renewal Appointment Portal (4-Step Wizard) -->
-  <section id="passport-renewal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+  <!-- Interactive Visa Document Checklist -->
+    <section id="visaChecklistSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
+      <div class="rounded-3xl bg-white border border-sky-200 shadow-lg overflow-hidden">
+        <div class="bg-gradient-to-r from-[#EFF8FF] via-white to-[#F5FAFF] px-6 sm:px-8 py-6 border-b border-sky-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#12345C]/10 text-[#12345C] text-[11px] font-black uppercase tracking-wider mb-2">
+              <i data-lucide="list-checks" class="w-3.5 h-3.5 text-[#D80621]"></i>
+              Free Self-Check Tool
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#12345C]">Interactive Visa Document Checklist</h2>
+            <p class="text-xs sm:text-sm text-ocean-700 mt-1">Tick what you already have ready — send any missing items straight to our Dubai desk on WhatsApp.</p>
+          </div>
+          <div class="min-w-[190px] rounded-2xl bg-white border border-sky-200 p-3.5 shadow-sm">
+            <div class="flex items-center justify-between text-xs font-bold text-[#12345C] mb-1.5">
+              <span>Ready Progress</span>
+              <span id="vcProgressLabel">0 / 6</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-sky-100 overflow-hidden">
+              <div id="vcProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#12345C] to-emerald-500 transition-all duration-300" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-5">
+          <div id="vcTabs" class="flex flex-wrap gap-2"></div>
+          <div id="vcItemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+            <button type="button" id="vcResetBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ocean-900 text-xs font-bold transition-colors">
+              Reset Checkboxes
+            </button>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" id="vcPrintBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-[#12345C] text-xs font-bold transition-colors">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                Print Checklist
+              </button>
+              <a id="vcWhatsAppBtn" href="https://wa.me/971503426943" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Send Status on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="passport-renewal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
     <div class="rounded-3xl bg-gradient-to-br from-[#EFF8FF] via-white to-[#FFFDF8] border border-sky-200 shadow-xl overflow-hidden">
       <!-- Portal Header -->
       <div class="bg-gradient-to-r from-[#12345C] via-[#1B497D] to-[#0284C7] px-6 sm:px-10 py-6 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -6133,6 +6226,228 @@
         strBtn.className = activeCls;
         satBtn.className = idleCls;
       });
+    })();
+  </script>
+  <script>
+    // --- Instant Language Switch (EN / മലയാളം / العربية / हिन्दी) ---
+    (function initLangSwitch() {
+      const sel = document.getElementById('langSelect');
+      if (!sel) return;
+      const I18N = {
+        en: {
+          dir: 'ltr',
+          plan: 'Plan a Trip',
+          login: 'Login',
+          svcAvail: '24/7 Service Available',
+          radarTitle: 'Track Any Flight Live',
+          chkTitle: 'Interactive Visa Document Checklist',
+          locTitle: 'Ascent Travel & Tourism'
+        },
+        ml: {
+          dir: 'ltr',
+          plan: 'യാത്ര പ്ലാൻ ചെയ്യൂ',
+          login: 'ലോഗിൻ',
+          svcAvail: '24/7 സേവനം ലഭ്യമാണ്',
+          radarTitle: 'ഫ്ലൈറ്റ് ലൈവ് ട്രാക്ക് ചെയ്യാം',
+          chkTitle: 'വിസ ഡോക്യുമെന്റ് ചെക്ക്ലിസ്റ്റ്',
+          locTitle: 'അസെന്റ് ട്രാവൽ & ടൂറിസം'
+        },
+        ar: {
+          dir: 'rtl',
+          plan: 'خطط رحلتك',
+          login: 'تسجيل الدخول',
+          svcAvail: 'خدمة متاحة 24/7',
+          radarTitle: 'تتبع أي رحلة مباشرة',
+          chkTitle: 'قائمة مستندات التأشيرة التفاعلية',
+          locTitle: 'أسينت للسياحة والسفر'
+        },
+        hi: {
+          dir: 'ltr',
+          plan: 'ट्रिप प्लान करें',
+          login: 'लॉगिन',
+          svcAvail: '24/7 सेवा उपलब्ध',
+          radarTitle: 'कोई भी फ्लाइट लाइव ट्रैक करें',
+          chkTitle: 'वीज़ा दस्तावेज़ चेकलिस्ट',
+          locTitle: 'असेंट ट्रैवल एंड टूरिज्म'
+        }
+      };
+      sel.addEventListener('change', () => {
+        const t = I18N[sel.value] || I18N.en;
+        document.documentElement.setAttribute('dir', t.dir);
+        document.documentElement.setAttribute('lang', sel.value);
+        const planBtn = document.getElementById('openInquiryBtn');
+        if (planBtn) planBtn.textContent = t.plan;
+        const authLbl = document.getElementById('authHeaderLabel');
+        if (authLbl && (authLbl.textContent === 'Login' || Object.values(I18N).some(x => x.login === authLbl.textContent))) {
+          authLbl.textContent = t.login;
+        }
+        const radarH2 = document.querySelector('#liveFlightRadar h2');
+        if (radarH2) radarH2.textContent = t.radarTitle;
+        const chkH2 = document.querySelector('#visaChecklistSection h2');
+        if (chkH2) chkH2.textContent = t.chkTitle;
+        const locH2 = document.querySelector('#location h2');
+        if (locH2) locH2.textContent = t.locTitle;
+        if (typeof showToast === 'function') {
+          showToast(sel.value === 'en' ? 'Language switched to English' : sel.value === 'ml' ? 'മലയാളത്തിലേക്ക് മാറ്റി' : sel.value === 'ar' ? 'تم التغيير إلى العربية' : 'हिन्दी में बदला गया');
+        }
+      });
+    })();
+
+    // --- Live Dubai Clock & Instant AED Currency Converter ---
+    (function initTravelEssentials() {
+      const clockEl = document.getElementById('liveDubaiClock');
+      if (clockEl) {
+        function tick() {
+          try {
+            clockEl.textContent = new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'Asia/Dubai',
+              hour: '2-digit', minute: '2-digit', second: '2-digit',
+              hour12: true
+            }).format(new Date()).toUpperCase();
+          } catch (e) {
+            clockEl.textContent = new Date().toLocaleTimeString();
+          }
+        }
+        tick();
+        setInterval(tick, 1000);
+      }
+      const amtEl = document.getElementById('aedConvAmount');
+      const tgtEl = document.getElementById('aedConvTarget');
+      const resEl = document.getElementById('aedConvResult');
+      const RATES = { INR: ['₹', 22.90], USD: ['$', 0.2723], EUR: ['€', 0.251], GBP: ['£', 0.214], CAD: ['C$', 0.378], SAR: ['SAR', 1.021] };
+      function calc() {
+        if (!amtEl || !tgtEl || !resEl) return;
+        const a = Math.max(0, parseFloat(amtEl.value) || 0);
+        const [sym, rate] = RATES[tgtEl.value] || RATES.INR;
+        const out = (a * rate).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        resEl.textContent = `${sym} ${out}`;
+      }
+      if (amtEl && tgtEl) {
+        amtEl.addEventListener('input', calc);
+        tgtEl.addEventListener('change', calc);
+        calc();
+      }
+    })();
+
+    // --- Interactive Visa Document Checklist ---
+    (function initVisaChecklist() {
+      const tabsEl = document.getElementById('vcTabs');
+      const gridEl = document.getElementById('vcItemsGrid');
+      const barEl = document.getElementById('vcProgressBar');
+      const lblEl = document.getElementById('vcProgressLabel');
+      const waBtn = document.getElementById('vcWhatsAppBtn');
+      const resetBtn = document.getElementById('vcResetBtn');
+      const printBtn = document.getElementById('vcPrintBtn');
+      if (!tabsEl || !gridEl) return;
+
+      const LISTS = {
+        'Canada Tourist': [
+          'Original Passport (6+ months validity) + old passports',
+          'Valid Emirates ID & UAE Residence Visa copy',
+          'NOC / Salary Certificate from employer (or Trade License)',
+          'Last 6 months bank statement (stamped)',
+          'Digital white-background photo (35×45 mm)',
+          'Previous travel history / valid visas (if any)'
+        ],
+        'UAE Visit / A2A': [
+          'Passport front & back copy (6+ months validity)',
+          'White-background passport-size photo',
+          'Previous UAE visa / cancellation copy (for A2A)',
+          'Confirmed return ticket hold (we can arrange)',
+          'Guarantor Emirates ID copy (if applicable)'
+        ],
+        'Schengen': [
+          'Passport (valid 3+ months beyond return date)',
+          'Valid UAE Residence Visa & Emirates ID (3+ months)',
+          'NOC letter & last 3 months payslips',
+          'Last 6 months bank statement (stamped)',
+          'Travel medical insurance (€30,000 coverage)',
+          'Hotel & flight itinerary (we can prepare)'
+        ],
+        'UK Tourist': [
+          'Current passport + previous travel passports',
+          'UAE Residence Visa & Emirates ID copy',
+          'Employment NOC / Trade License copy',
+          'Last 6 months bank statements',
+          'Accommodation & trip plan details'
+        ],
+        'USA B1/B2': [
+          'Passport (6+ months validity) & old US visas',
+          'DS-160 confirmation page (our desk prepares this)',
+          'White-background digital photo (2×2 inch)',
+          'Valid Emirates ID & Residence Visa copy',
+          'Job letter & last 6 months bank statement'
+        ],
+        'India PCC': [
+          'Original Indian Passport & copy (first/last page)',
+          'Valid UAE Residence Visa & Emirates ID copy',
+          '1 recent passport-size white-background photo',
+          'Current UAE address & Indian address with PIN',
+          'Completed PCC online application form'
+        ]
+      };
+
+      let activeKey = 'Canada Tourist';
+      const checkedMap = {};
+
+      function updateProgress() {
+        const items = LISTS[activeKey];
+        const set = checkedMap[activeKey] || new Set();
+        const done = set.size;
+        const total = items.length;
+        lblEl.textContent = `${done} / ${total}`;
+        barEl.style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+        const missing = items.filter((_, i) => !set.has(i));
+        const msg = missing.length
+          ? `Hello Ascent Travel & Tourism, I checked the ${activeKey} Visa Checklist (${done}/${total} ready). Missing items:\n- ${missing.join('\n- ')}\nPlease guide me!`
+          : `Hello Ascent Travel & Tourism, I have ALL ${total}/${total} documents ready for ${activeKey} Visa. I would like to apply!`;
+        waBtn.href = `https://wa.me/971503426943?text=${encodeURIComponent(msg)}`;
+      }
+
+      function renderTabs() {
+        tabsEl.innerHTML = Object.keys(LISTS).map(k => {
+          const active = k === activeKey;
+          return `<button type="button" data-vckey="${k}" class="px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition-all ${
+            active
+              ? 'bg-[#12345C] border-[#12345C] text-white shadow-sm'
+              : 'bg-white border-sky-200 hover:border-[#12345C] text-ocean-900'
+          }">${k}</button>`;
+        }).join('');
+        tabsEl.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            activeKey = b.dataset.vckey;
+            renderTabs();
+            renderItems();
+          });
+        });
+      }
+
+      function renderItems() {
+        const items = LISTS[activeKey];
+        const set = checkedMap[activeKey] || (checkedMap[activeKey] = new Set());
+        gridEl.innerHTML = items.map((label, idx) => {
+          const isChecked = set.has(idx);
+          return `<label class="flex items-start gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition-all ${
+            isChecked ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-[#F5FAFF] border-sky-100 hover:border-sky-300 text-ocean-900'
+          }">
+            <input type="checkbox" data-vcidx="${idx}" ${isChecked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0" />
+            <span class="text-xs sm:text-sm font-semibold ${isChecked ? 'line-through opacity-80' : ''}">${label}</span>
+          </label>`;
+        }).join('');
+        gridEl.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+          chk.addEventListener('change', () => {
+            const idx = Number(chk.dataset.vcidx);
+            if (chk.checked) set.add(idx); else set.delete(idx);
+            renderItems();
+          });
+        });
+        updateProgress();
+      }
+
+      resetBtn?.addEventListener('click', () => { checkedMap[activeKey] = new Set(); renderItems(); });
+      printBtn?.addEventListener('click', () => window.print());
+      renderTabs();
+      renderItems();
     })();
   </script>
 </body>
